@@ -48,6 +48,8 @@ pnpm dev            # http://localhost:3000
 | `pnpm generate:test && pnpm test:e2e` | Playwright and axe against the static build, using your installed Chrome |
 | `pnpm taxonomy` | Regenerate the vocabulary tables in [NEW-IDEA-CHECKLIST.md](NEW-IDEA-CHECKLIST.md) |
 | `pnpm cv:pdf` | Rebuild the downloadable CV PDF |
+| `pnpm new:linkedin "<link>" <slug>` | Create a draft idea from a LinkedIn post |
+| `pnpm purge` | Clear the Cloudflare cache for every page after a deploy (`--dry-run` to check first) |
 
 ## Writing content
 
@@ -88,37 +90,16 @@ The essay is the full example: `FunctionApproximationEssay.vue`, built from `ess
 
 ### Add a LinkedIn post
 
-On LinkedIn open the post menu, choose "Embed this post", and copy the `src` address from the code it gives you.
-Create an idea with `kind: linkedin` and `embed: <that address>`, and put it in the body with:
-
-```md
-::linkedin-embed{url="https://www.linkedin.com/embed/feed/update/urn:li:share:123" postUrl="https://www.linkedin.com/posts/..." label="26 Sep 2026"}
-::
-```
-
-Nothing from LinkedIn loads until the visitor presses the button.
+Copy the post's link on LinkedIn, then run `pnpm new:linkedin "<link>" <slug>`. It writes a draft idea with the real
+date and the embed already filled in. Nothing from LinkedIn loads until the visitor presses the button.
 
 ### Edit the CV
 
-Everything is in `content/cv.yml`. Each `id` becomes an anchor on `/cv` and a node in the graph, and the areas listed
-in an entry connect it to the matching hub.
+Everything is in `content/cv.yml`, including the headline and the one-sentence description that the home page, the
+site metadata and the RSS feed read. The downloadable PDF is a committed file, so rebuild it after every CV change.
 
-The downloadable PDF (`public/pdf/Grigory-Gulyuk-CV.pdf`) is a **committed file**, printed from the built `/cv` page, so it
-does not update by itself. **Rebuild it whenever any of these change**, and commit it with the change:
-
-- `content/cv.yml`, or `content/taxonomy.yml` (the topic tags in the PDF link to topic pages);
-- `app/pages/cv.vue` or the print styles (`@media print` in `cv.vue` and `app/assets/css/main.css`);
-- the site's fonts or colours.
-
-```bash
-pnpm generate && pnpm cv:pdf && pnpm generate
-```
-
-Use a plain `pnpm generate` here, not `generate:test`. `cv:pdf` needs the Chrome installed on the machine (nothing is
-downloaded), serves `.output/public` on a random local port, and prints `/cv`. Because Chrome writes each link's resolved
-address into the PDF, the script rewrites every link that stays on the site to `https://gulyuk.com/...` first. The second
-`generate` copies the fresh PDF into `.output/public`. `tests/unit/cv-pdf.test.ts` fails if the committed PDF still
-contains a local address (`127.0.0.1`, `localhost`) or a non-HTTPS link.
+The full routines are in [docs/updating-the-site.md](docs/updating-the-site.md): publishing, LinkedIn posts, a job
+change, shipping, and clearing the Cloudflare cache.
 
 ## Project layout
 
@@ -142,6 +123,7 @@ Railway builds the `Dockerfile` (a Node stage generates the static site, a Caddy
 
 ## Documentation
 
+- [docs/updating-the-site.md](docs/updating-the-site.md): routines for publishing, a job change, and shipping
 - [docs/design.md](docs/design.md): the design notes: concept, stack, content model, graph, visual system, sharing
 - [docs/analytics.md](docs/analytics.md): visit statistics: what is counted, the events, how to switch it on
 - [DEPLOY.md](DEPLOY.md): hosting on Railway behind Cloudflare

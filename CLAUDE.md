@@ -23,6 +23,8 @@ The owner is Grigory Gulyuk. Pushing to `main` redeploys the site.
 | `pnpm test:e2e` | Playwright + axe against the static build (installed Chrome, one worker, starts its own servers) |
 | `pnpm taxonomy` | Regenerate the vocabulary tables in `NEW-IDEA-CHECKLIST.md` (tests fail if it is stale) |
 | `pnpm cv:pdf` | Rebuild the committed CV PDF (needs Chrome) |
+| `pnpm new:linkedin "<link>" <slug>` | Draft idea from a LinkedIn post (date and embed derived from the post ID) |
+| `pnpm purge` | Purge every sitemap URL, the feeds and the CV PDF from Cloudflare (`--dry-run` first) |
 
 `pnpm typecheck` is currently broken by a `vue-tsc` / TypeScript 7 incompatibility (not investigated); rely on the tests.
 
@@ -39,6 +41,13 @@ The owner is Grigory Gulyuk. Pushing to `main` redeploys the site.
 - `Dockerfile`, `Caddyfile` (headers, CSP, caching), `DEPLOY.md` (hosting).
 
 ## Rules of the house
+
+- **Routines live in [docs/updating-the-site.md](docs/updating-the-site.md):** publishing, LinkedIn posts, a job change,
+  shipping and purging. Follow it, and update it when a routine changes.
+- **Company links come from `shared/orgs.ts` only.** `auto` names are linked everywhere they appear on the CV and in ideas
+  (a remark plugin and `linkOrgs`), always in a new tab. Never hand-write company links in `content/`.
+- **Who the owner is comes from `content/cv.yml` only.** `profile.headline` and `profile.description` feed the home page,
+  the site description and RSS; `tests/e2e/profile.spec.ts` checks it. Never hardcode role text elsewhere.
 
 - **Design:** warm paper, ink and **one** vermilion accent. No gradients, shadows, glass, glow or emoji icons. Tokens are
   in `docs/design.md`. Only `transform` and `opacity` animate. The home graph's plain list is the accessible version.
@@ -58,6 +67,8 @@ The owner is Grigory Gulyuk. Pushing to `main` redeploys the site.
 
 - **Nuxt Content caches parsed files by hash** in `.data/content/contents.sqlite`. `essays/.../build.mjs` clears it when
   the essay text changes; delete `.data/content` by hand if a Markdown copy looks stale.
+- **Editing `shared/orgs-remark.ts` does not refresh cached ideas.** The parse cache notices changes to the `ORGS` table
+  (it is passed in the plugin options) but not to the walk logic. After changing the plugin, delete `.data/content`.
 - **The essay's Markdown/`llms.txt` text** is injected at parse time by the `content:file:beforeParse` hook in
   `nuxt.config.ts` (from `essays/.../dist/essay.md`). The page itself drops that copy again (`ideas/[slug].vue`).
 - **`seo.metaDataFiles` is `false` on purpose.** Otherwise `nuxt-seo-utils` registers `public/og-image.png` by file name as
@@ -75,8 +86,7 @@ The owner is Grigory Gulyuk. Pushing to `main` redeploys the site.
   arguments. Unset means no analytics code at all. The Caddy CSP allows `https://stats.gulyuk.com`.
 - **Caddy** serves the static output with no SPA fallback (unknown URLs are real 404s). Hashed files (`/_nuxt/`, `/_og/`)
   are cached for a year; HTML is always revalidated.
-- **Cloudflare:** use the `cf` CLI. After a deploy, purge changed URLs (`cf zones list` for the zone id, then
-  `cf cache purge -z <zone> --body '{"files":[...]}'`, dry-run first). iOS browsers and Telegram cache icons and previews
+- **Cloudflare:** use the `cf` CLI. After a deploy, run `pnpm purge --dry-run`, then `pnpm purge`. iOS browsers and Telegram cache icons and previews
   on their own; Telegram's @WebpageBot refreshes a link.
 
 ## How the owner likes to work
@@ -86,7 +96,7 @@ The owner is Grigory Gulyuk. Pushing to `main` redeploys the site.
 - Never sign in or type credentials on the owner's behalf; hand those steps over.
 - Prefer a short design in chat before building anything non-trivial, and say plainly what was and was not verified.
 
-## Open items (as of 2026-10-17)
+## Open items (as of 2026-11-26)
 
 - **Visit statistics are built but not switched on.** Umami still has to be deployed on Railway and the three
   `NUXT_PUBLIC_UMAMI_*` variables set (steps in `docs/analytics.md`). Until then `/privacy` describes counting that is not
@@ -99,3 +109,4 @@ The owner is Grigory Gulyuk. Pushing to `main` redeploys the site.
 - The owner is based in Cyprus (GDPR and the Cyprus ePrivacy law apply). The contact address shown on the site is
   `grigory.gulyuk@gmail.com`.
 - Not done: a licence file for the public repository.
+- The Positronic Robotics start month in `content/cv.yml` (`2026-10`) was inferred from a LinkedIn post; confirm it.
