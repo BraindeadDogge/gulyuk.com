@@ -16,7 +16,9 @@
     "test:essay": "node --test essays/function-approximation/tests/*.test.js",
     "test:e2e": "playwright test",
     "typecheck": "pnpm essay && nuxt typecheck",
-    "cv:pdf": "node scripts/build-cv-pdf.mjs"
+    "cv:pdf": "node scripts/build-cv-pdf.mjs",
+    "new:linkedin": "node scripts/new-linkedin-post.mjs",
+    "purge": "node scripts/purge-cache.mjs"
   },
   "dependencies": {
     "@fontsource-variable/familjen-grotesk": "^5.3.0",
