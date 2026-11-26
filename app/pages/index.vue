@@ -1,10 +1,12 @@
 <script setup lang="ts">
 const data = await useHomeData()
+// The role and the one-line description come from content/cv.yml, so a job change edits only that file.
+const { data: cv } = await useCv()
 
 useHead({ titleTemplate: '%s' })
 useSeoMeta({
-  title: 'Grigory Gulyuk — software engineer, AI tooling and full-stack',
-  description: 'Notes, interactive experiments and a CV by Grigory Gulyuk, a software engineer working on AI tooling and full-stack products.',
+  title: () => cv.value ? `${cv.value.profile.name} — ${cv.value.profile.headline}` : 'Grigory Gulyuk',
+  description: () => cv.value?.profile.description,
   ogTitle: 'Grigory Gulyuk',
   ogDescription: 'Notes, interactive experiments and a CV.',
   ogType: 'website',

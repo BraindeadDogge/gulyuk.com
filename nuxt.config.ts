@@ -1,6 +1,10 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { parse } from 'yaml'
+
+// What the site says about Grigory lives in the CV only, so a job change edits content/cv.yml and nothing else.
+const cv = parse(readFileSync(resolve('content/cv.yml'), 'utf8')) as { profile: { description: string } }
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
@@ -24,7 +28,7 @@ export default defineNuxtConfig({
   site: {
     url: 'https://gulyuk.com',
     name: 'Grigory Gulyuk',
-    description: 'Notes, experiments and a CV by Grigory Gulyuk, a software engineer working on AI tooling and full-stack products.',
+    description: cv.profile.description,
     defaultLocale: 'en',
     trailingSlash: false,
   },
@@ -87,7 +91,9 @@ export default defineNuxtConfig({
     build: {
       markdown: {
         highlight: { theme: { default: 'min-light', dark: 'min-dark' } },
-        remarkPlugins: { 'remark-math': {} },
+        remarkPlugins: {
+          'remark-math': {},
+        },
         rehypePlugins: {
           'rehype-katex': { options: { output: 'mathml' } },
           // Links that leave the site open in a new tab.

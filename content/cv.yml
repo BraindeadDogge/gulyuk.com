@@ -1,21 +1,21 @@
-# Source: LinkedIn (linkedin.com/in/gulyuk), October 2026. The About text was adjusted because the
-# JetBrains internship has ended. Each id becomes an anchor on /cv (/cv#exp-1) and a node in the graph;
-# areas (ids from taxonomy.yml) connect an entry to the matching area hubs.
+# Source: LinkedIn (linkedin.com/in/gulyuk), November 2026. headline and description are the only places the site
+# states what Grigory does: the site description, the RSS feed and the home page title read them from here.
+# Each id becomes an anchor on /cv (/cv#exp-1) and a node in the graph; areas (ids from taxonomy.yml) connect an
+# entry to the matching area hubs. After editing this file, rebuild the CV PDF (see docs/updating-the-site.md).
 profile:
   name: Grigory Gulyuk
-  headline: Software engineer, AI tooling and full-stack products
+  headline: Engineer working on robotics, AI tooling and full-stack products
+  # One sentence for search results, link previews, RSS and llms.txt. Keep it under about 160 characters.
+  description: Notes, experiments and a CV by Grigory Gulyuk, an engineer working on robotics, AI tooling and full-stack products.
   location: Paphos, Cyprus
   summary: >-
-    Software engineer working on AI tooling and full-stack products. Until October 2026 I was a software
-    engineer intern at JetBrains, on MCP Steroid, an official JetBrains incubator project that connects AI
-    coding agents such as Claude Code, Codex and Gemini to JetBrains IDEs through the Model Context Protocol.
-    My work there spanned the IntelliJ Platform plugin, the Kotlin-based devrig CLI and MCP server,
-    cross-platform installation flows and automated testing.
-    Alongside it I work as the full-stack engineer at Soqra, an AI-powered platform for mathematics education:
-    a real-time backend with FastAPI, Python and PostgreSQL, and a frontend with Nuxt 4, Vue 3 and TypeScript.
-    I study Computer Science and Artificial Intelligence at Neapolis University Pafos, in a program designed
-    and delivered by JetBrains. I like working close to the product, where backend architecture, developer
-    tooling, AI systems and user experience come together, and I am looking for my next internship.
+    I am an engineering intern at Positronic Robotics, where I run experiments on robots, test hypotheses, set
+    up robots and improve the team's workflows. I also build Soqra, an AI-powered platform where students
+    practise maths and teachers run their classes, and I work across the whole product, from the server to
+    what people see on screen. Before Positronic, I was a software engineer intern at
+    JetBrains on MCP Steroid, which connects AI coding agents such as Claude Code, Codex and Gemini to
+    JetBrains IDEs through the Model Context Protocol. I study Computer Science and Artificial Intelligence at
+    Neapolis University Pafos, in a program designed and delivered by JetBrains.
   links:
     - label: LinkedIn
       url: https://www.linkedin.com/in/gulyuk
@@ -23,6 +23,13 @@ profile:
       url: https://github.com/BraindeadDogge
 
 experience:
+  - id: exp-7
+    role: Engineering Intern
+    org: Positronic Robotics
+    start: "2026-10"
+    bullets:
+      - Run experiments and test hypotheses on robots, set up robots for them, and improve the team's workflows.
+    areas: [engineering]
   - id: exp-1
     role: Full Stack Engineer
     org: Soqra

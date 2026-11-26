@@ -64,6 +64,8 @@ export default defineContentConfig({
         profile: z.object({
           name: z.string(),
           headline: z.string(),
+          // The site description (search results, link previews, RSS) is read from here, see nuxt.config.ts.
+          description: z.string().max(170),
           location: z.string(),
           summary: z.string(),
           email: z.string().optional(),
