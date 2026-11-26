@@ -20,7 +20,7 @@ useSeoMeta({
     <p>Grigory Gulyuk, <a href="mailto:grigory.gulyuk@gmail.com">grigory.gulyuk@gmail.com</a></p>
 
     <h2>Hosting</h2>
-    <p>The site is hosted by Railway and delivered through Cloudflare.</p>
+    <p>The site is hosted by <OrgLink name="Railway" /> and delivered through <OrgLink name="Cloudflare" />.</p>
 
     <h2>Content</h2>
     <p>

@@ -2,6 +2,8 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { parse } from 'yaml'
+import { ORGS } from './shared/orgs'
+import remarkOrgs from './shared/orgs-remark'
 
 // What the site says about Grigory lives in the CV only, so a job change edits content/cv.yml and nothing else.
 const cv = parse(readFileSync(resolve('content/cv.yml'), 'utf8')) as { profile: { description: string } }
@@ -93,6 +95,9 @@ export default defineNuxtConfig({
         highlight: { theme: { default: 'min-light', dark: 'min-dark' } },
         remarkPlugins: {
           'remark-math': {},
+          // Links the organisations in shared/orgs.ts. Nuxt Content runs `instance`; @nuxtjs/mdc imports `src` for its
+          // runtime parser. The table is passed only so the parse cache, keyed on this config, notices when it changes.
+          'orgs': { instance: remarkOrgs, src: resolve('shared/orgs-remark.ts'), options: { orgs: ORGS } },
         },
         rehypePlugins: {
           'rehype-katex': { options: { output: 'mathml' } },

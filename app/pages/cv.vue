@@ -41,7 +41,7 @@ useSchemaOrg([
 
     <section aria-labelledby="h-about" class="block">
       <h2 id="h-about" class="label">About</h2>
-      <p class="summary">{{ cv.profile.summary }}</p>
+      <p class="summary"><OrgText :text="cv.profile.summary" /></p>
     </section>
 
     <section id="experience" aria-labelledby="h-exp" class="block">
@@ -49,9 +49,9 @@ useSchemaOrg([
       <article v-for="e in cv.experience" :id="e.id" :key="e.id" class="entry">
         <p class="mono muted when">{{ month(e.start) }} — {{ month(e.end) }}</p>
         <div>
-          <h3>{{ e.role }} <span class="org">· {{ e.org }}</span></h3>
+          <h3>{{ e.role }} <span class="org">· <OrgText :text="e.org" /></span></h3>
           <p v-if="e.location" class="mono muted where">{{ e.location }}</p>
-          <ul><li v-for="b in e.bullets" :key="b">{{ b }}</li></ul>
+          <ul><li v-for="b in e.bullets" :key="b"><OrgText :text="b" /></li></ul>
           <ul v-if="e.areas.length" class="tags" aria-label="Areas">
             <li v-for="a in e.areas" :key="a"><NuxtLink :to="`/topics/${a}`" class="mono">{{ vocab.labels[a] ?? a }}</NuxtLink></li>
           </ul>
@@ -64,8 +64,8 @@ useSchemaOrg([
       <article v-for="e in cv.education" :id="e.id" :key="e.id" class="entry">
         <p class="mono muted when">{{ month(e.start) }} — {{ month(e.end) }}</p>
         <div>
-          <h3>{{ e.degree }} <span class="org">· {{ e.school }}</span></h3>
-          <p v-if="e.note" class="note">{{ e.note }}</p>
+          <h3>{{ e.degree }} <span class="org">· <OrgText :text="e.school" /></span></h3>
+          <p v-if="e.note" class="note"><OrgText :text="e.note" /></p>
         </div>
       </article>
     </section>
@@ -117,5 +117,7 @@ h3 { font-size: 1.2rem; }
 @media print {
   .cv { max-width: none; }
   .block { break-inside: avoid; }
+  /* Organisation names are links; in print they stay grey like the rest of the line, not black like other links. */
+  .org :deep(a) { color: inherit; }
 }
 </style>
