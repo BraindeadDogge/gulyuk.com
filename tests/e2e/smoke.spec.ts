@@ -197,6 +197,19 @@ test.describe('pages', () => {
   })
 })
 
+test.describe('search engines', () => {
+  // Legal pages repeat the owner's name, so left indexed they outrank the writing in a name search.
+  test('keeps /legal and /privacy out of search, and the writing in', async ({ request }) => {
+    const sitemap = await (await request.get('/sitemap.xml')).text()
+    for (const path of ['/legal', '/privacy']) {
+      expect(sitemap).not.toContain(`gulyuk.com${path}<`)
+      expect(await (await request.get(path)).text()).toMatch(/<meta name="robots" content="noindex/)
+    }
+    expect(sitemap).toContain('/ideas/function-approximation<')
+    expect(await (await request.get('/ideas/function-approximation')).text()).toMatch(/<meta name="robots" content="index/)
+  })
+})
+
 test.describe('accessibility (axe)', () => {
   for (const path of ['/', '/ideas', '/ideas/function-approximation', '/cv', '/topics/ai', '/topics/internships']) {
     for (const scheme of ['light', 'dark'] as const) {
