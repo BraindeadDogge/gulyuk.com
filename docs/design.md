@@ -41,16 +41,21 @@ Node 22.22+ or 24.15+, pnpm.
 
 `buildGraph(ideas, cv)` is a pure, unit-tested function in `shared/graph/`.
 
-- **Nodes:** area hubs, ideas and CV entries. Topics are tags and never become nodes, so the graph stays readable
+- **Nodes:** area hubs, ideas and one CV node. Topics are tags and never become nodes, so the graph stays readable
   however many topics there are.
-- **Edges:** idea to area, CV entry to area, and idea to idea by shared topics.
+- **Edges:** idea to area, the CV to each area its entries name, and idea to idea by shared topics.
 - **Layout:** precomputed with a seeded `d3-force` run (deterministic, coordinates rounded), so the server-rendered SVG
   already contains settled `<a>` nodes and the browser agrees with it exactly. The browser adds drag with spring release,
   cursor pull, idle drift and a pulse. All of it is pausable with a visible control and frozen under
   `prefers-reduced-motion`.
-- **Encoding:** hub = solid disc, idea = hollow ring, CV entry = small square. The accent colour appears only on
-  hover, focus and the current item. Dimmed items sit at 0.5 opacity, hit areas are at least 24 px, and a legend is
+- **Encoding:** hub = solid disc, idea = hollow ring, CV = square. Every label is written in full;
+  the browser moves a label to its node's other side if it collides. The accent colour marks the newest idea and the
+  hovered or focused node, which also shows a card with its date, area and tagline. Dimmed items sit at 0.5 opacity, hit areas are at least 24 px, and a legend is
   always visible.
+- **Plate:** the name and `profile.headline` sit above the graph and a caption bar with the legend and controls sits
+  under it, so the first screen says whose site this is.
+- **List view:** one ledger grouped by area (a newest-idea block, then each area with dated rows, then the three latest
+  CV roles). It is also the phone layout.
 - **Accessibility:** the plain list is the accessible structure and the mobile default; the SVG is `aria-hidden` with
   `tabindex="-1"`. "Make everything boring" swaps to the list (same data), remembers the choice and announces it.
   The default view is the graph on wide pointer-fine screens and the list elsewhere, decided by CSS media queries so
@@ -77,11 +82,13 @@ Node 22.22+ or 24.15+, pnpm.
 
 ## Pages
 
-- **Idea:** a 65ch column, monospace metadata, a maturity badge, topic links, maths as MathML, demos that may break out
-  of the column, related ideas and reading time.
+- **Idea:** a 65ch column, metadata in a left margin rail from 1100 px (a line above the
+  title below that), maths as MathML, demos that may break out of the column, and "Connected" ideas that say which
+  topic or area they share. Embeds and rules stop at the text column.
 - **CV:** a typeset column with a print stylesheet and a committed PDF, which must be rebuilt when the CV, the print
   styles or the fonts change (see "Edit the CV" in the [README](../README.md)).
-- **Topic:** the hub title and the list of its ideas.
+- **Ideas and topics:** a ledger grouped by year, with the date in a fixed gutter. `/ideas` has area links with
+  counts that match the area pages.
 - **404:** an orphan node and a plain link home.
 
 ## Interactive essays and embeds
