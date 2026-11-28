@@ -162,6 +162,14 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
   transform-origin: left;
 }
 .draw-link:hover { text-decoration: none; }
+/* The header marks the section you are in, idea and topic pages included, in the accent. */
+.site-header .draw-link.is-current::after { height: 2px; transform: scaleX(1); }
+
+/* Pressable buttons give way the moment they are pressed. */
+@media (prefers-reduced-motion: no-preference) {
+  button { transition: transform 100ms var(--ease-out); }
+  button:not(:disabled):active { transform: scale(0.97); }
+}
 
 /* ---------- Layout ---------- */
 
@@ -189,11 +197,37 @@ main { flex: 1; outline: none; }
 .site-header nav { display: flex; align-items: center; gap: 1.5rem; font: 500 1rem var(--font-ui); }
 
 .site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25rem 2rem;
   padding: 2.5rem 0 2rem;
   border-top: 1px solid var(--line);
   margin-top: 5rem;
 }
 .site-footer p { margin: 0; color: var(--muted); }
+
+/* ---------- Ideas ledger (/ideas and topic pages) ---------- */
+/* A year rule with the year in the left column and its ideas as dated rows. */
+
+.ledger { max-width: 70rem; }
+.ledger-year {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  gap: 0.75rem 2rem;
+  align-items: baseline;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--ink);
+}
+.ledger-year + .ledger-year { margin-top: 1.5rem; }
+.ledger-year h2 { font-size: 1.25rem; }
+.ledger-year h2 + p { margin: 0; }
+.ledger-year .rows { list-style: none; margin: 0; padding: 0; }
+.ledger-year .rows > li:first-child { padding-top: 0; }
+@media (max-width: 600px) {
+  .ledger-year { grid-template-columns: minmax(0, 1fr); }
+}
 
 /* ---------- Prose ---------- */
 

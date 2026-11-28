@@ -2,40 +2,50 @@
 import type { IdeaListItem } from '~/composables/useSiteData'
 import { formatDate } from '~~/shared/graph/build-graph'
 
-defineProps<{ idea: IdeaListItem, labels: Record<string, string> }>()
+// Rows sit under a year heading, so the date drops the year.
+defineProps<{ idea: IdeaListItem, newest?: boolean }>()
 </script>
 
 <template>
   <li class="row">
-    <p class="mono muted meta">
-      <time :datetime="idea.date">{{ formatDate(idea.date) }}</time>
-      · {{ idea.kind }} ·
-      <NuxtLink :to="`/topics/${idea.area}`" class="area">{{ labels[idea.area] ?? idea.area }}</NuxtLink>
-      · <MaturityBadge :value="idea.maturity" />
-    </p>
-    <h2 class="title"><NuxtLink :to="idea.path">{{ idea.title }}</NuxtLink></h2>
-    <p class="summary">{{ idea.summary }}</p>
-    <ul v-if="idea.topics.length" class="topics" aria-label="Topics">
-      <li v-for="t in idea.topics" :key="t"><NuxtLink :to="`/topics/${t}`" class="mono">{{ labels[t] ?? t }}</NuxtLink></li>
-    </ul>
+    <time class="mono muted date" :datetime="idea.date">{{ formatDate(idea.date).replace(/ \d{4}$/, '') }}</time>
+    <div class="text">
+      <h3 class="title">
+        <NuxtLink :to="idea.path">{{ idea.title }}</NuxtLink>
+        <span v-if="newest" class="new" role="img" aria-label="newest" />
+      </h3>
+      <p class="summary">{{ idea.summary }}</p>
+    </div>
+    <p class="mono muted meta">{{ idea.kind }} · <span :title="idea.maturity"><MaturityBadge :value="idea.maturity" /></span></p>
   </li>
 </template>
 
 <style scoped>
 .row {
   display: grid;
-  gap: 0.35rem;
-  padding: 1.5rem 0;
-  border-bottom: 1px solid var(--line);
+  grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+  gap: 0.25rem 1.25rem;
+  align-items: baseline;
+  padding: 0.9rem 0;
 }
-.meta { margin: 0; }
-.area { color: var(--ink); }
-.title { font-size: 1.6rem; }
+.title { font-size: 1.15rem; line-height: 1.3; }
 .title a { text-decoration: none; }
 .title a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
-.summary { margin: 0; max-width: 60ch; color: var(--muted); }
-.topics { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; list-style: none; margin: 0.25rem 0 0; padding: 0; }
-.topics a { text-decoration: none; color: var(--muted); }
-.topics a::before { content: '#' / ''; }
-.topics a:hover { color: var(--accent); }
+.new {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: 0.4rem;
+  vertical-align: 0.2em;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.summary { margin: 0.2rem 0 0; max-width: var(--measure); font-size: 1rem; line-height: 1.5; color: var(--muted); }
+.meta { margin: 0; white-space: nowrap; }
+/* Only the glyph: the word stays in the page for screen readers and shows on hover. */
+.meta :deep(.badge) { font-size: 0; vertical-align: -0.05em; }
+
+@media (max-width: 600px) {
+  .row { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
+}
 </style>

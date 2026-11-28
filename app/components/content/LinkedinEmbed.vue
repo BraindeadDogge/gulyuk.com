@@ -28,7 +28,7 @@ function load() {
 </script>
 
 <template>
-  <figure class="embed breakout">
+  <figure class="embed">
     <div v-if="!loaded || !embedSrc" class="placeholder">
       <p class="mono muted">This is a LinkedIn post. Loading it contacts LinkedIn, which may set cookies.</p>
       <p class="actions">
@@ -64,7 +64,7 @@ function load() {
   border: 1px solid var(--ink);
   border-radius: 2px;
   cursor: pointer;
-  transition: background-color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
+  transition: background-color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), transform 100ms var(--ease-out);
 }
 .btn:hover { background: var(--accent); border-color: var(--accent); }
 iframe { display: block; border: 0; max-width: 504px; }

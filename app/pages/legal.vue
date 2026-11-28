@@ -13,7 +13,7 @@ useSeoMeta({
     <p>
       gulyuk.com is the personal website of Grigory Gulyuk, an individual based in Cyprus. It is a personal,
       non-commercial site: it sells nothing, carries no advertising and offers no paid services. It publishes
-      writing, experiments and a CV.
+      writing, experiments and a CV. It is built by hand and by Claude.
     </p>
 
     <h2>Contact</h2>
