@@ -61,19 +61,96 @@ function edgeClass(e: { type: string; source: string; target: string }) {
   return [`edge--${e.type}`, { 'is-lit': lit, 'is-dim': !!props.activeId && !lit }]
 }
 function showLabel(n: GraphNode) {
-  return n.kind === 'topic' || n.id === 'cv:root' || props.alwaysLabel.includes(n.id) || isNear(n.id)
+  // The active idea's preview card carries its title, so the label would only repeat it.
+  if (n.id === preview.value?.n.id) return false
+  return n.kind === 'topic' || n.kind === 'cv' || props.alwaysLabel.includes(n.id) || isNear(n.id)
 }
-/** Long titles are shortened until the node is hovered, so resting labels don't collide. */
-function labelText(n: GraphNode) {
-  if (n.kind === 'topic' || n.id === 'cv:root' || isNear(n.id) || n.label.length <= 22) return n.label
-  return `${n.label.slice(0, 21).trimEnd()}…`
+const hubOf = new Map(props.graph.edges.filter(e => e.type === 'topic').map(e => [e.source, nodeById.get(e.target)]))
+/**
+ * An idea's label points away from its own hub, so it never lies on its spoke or on the hub's label; near the map's
+ * left or right edge it points inward, where there is room. This is the server's guess; settleLabels corrects it.
+ */
+function preferredSide(n: GraphNode) {
+  const w = props.graph.width
+  if (n.kind === 'idea' && n.x < w / 4) return 1
+  if (n.kind === 'idea' && n.x > (w * 3) / 4) return -1
+  return n.x < (hubOf.get(n.id)?.x ?? w / 2) ? -1 : 1
 }
+/** Labels moved to their node's other side because the preferred side had no room (see settleLabels). */
+const flipped = ref(new Set<string>())
 function labelAttrs(n: GraphNode) {
   if (n.kind === 'topic') return { x: 0, y: n.r + 18, 'text-anchor': 'middle' }
-  // Labels point outward from the middle of the map, away from the hubs that crowd it.
-  const flip = n.x < props.graph.width / 2
-  return { x: flip ? -(n.r + 10) : n.r + 10, y: 4, 'text-anchor': flip ? 'end' : 'start' }
+  const side = flipped.value.has(n.id) ? -preferredSide(n) : preferredSide(n)
+  return { x: side * (n.r + 10), y: 4, 'text-anchor': side < 0 ? 'end' : 'start' }
 }
+
+/**
+ * Labels are written in full, so on a smaller map one can run into another or out of the plate. Measure them as
+ * drawn and move each idea or CV label that does to the other side of its node, if it fits there. Hub labels stay put.
+ */
+function settleLabels() {
+  if (!svg.value) return
+  const plate = svg.value.getBoundingClientRect()
+  if (!plate.width) return
+  type Box = { left: number; right: number; top: number; bottom: number }
+  const placed: Box[] = []
+  const fits = (b: Box) => b.left >= plate.left && b.right <= plate.right && !placed.some(p => b.left < p.right && p.left < b.right && b.top < p.bottom && p.top < b.bottom)
+  const next = new Set<string>()
+  const movable = (el: Element) => !el.classList.contains('glabel--topic')
+  const labels = [...svg.value.querySelectorAll<SVGTextElement>('text.glabel')].sort((a, b) => Number(movable(a)) - Number(movable(b)))
+  for (const el of labels) {
+    const id = el.dataset.id!
+    let box: Box = el.getBoundingClientRect()
+    let onOtherSide = flipped.value.has(id)
+    if (movable(el) && !fits(box)) {
+      // The same label mirrored around its node's centre.
+      const body = el.parentElement!.querySelector('.body')!.getBoundingClientRect()
+      const cx = body.left + body.width / 2
+      const mirrored = { left: 2 * cx - box.right, right: 2 * cx - box.left, top: box.top, bottom: box.bottom }
+      if (fits(mirrored)) {
+        box = mirrored
+        onOtherSide = !onOtherSide
+      }
+    }
+    if (onOtherSide) next.add(id)
+    placed.push(box)
+  }
+  flipped.value = next
+}
+
+/** Greedy word wrap for the preview's tagline: SVG text does not wrap by itself. */
+function wrap(text: string, max = 40) {
+  const lines: string[] = []
+  for (const word of text.split(' ')) {
+    const last = lines.length - 1
+    if (last >= 0 && lines[last]!.length + 1 + word.length <= max) lines[last] += ` ${word}`
+    else lines.push(word)
+  }
+  return lines
+}
+
+// ---------- the hover preview: a card that grows out of the active idea ----------
+const preview = computed(() => {
+  const n = props.activeId ? nodeById.get(props.activeId) : undefined
+  if (n?.kind !== 'idea') return null
+  return {
+    n,
+    // Toward the middle of the map, where there is room for it.
+    side: n.x < props.graph.width / 2 ? 1 : -1,
+    caption: n.id === props.alwaysLabel[0] ? `${n.caption} · newest` : n.caption,
+    lines: wrap(n.blurb ?? ''),
+  }
+})
+const previewEl = ref<SVGGElement>()
+const previewText = ref<SVGGElement>()
+// The card is sized to its text once the text is drawn (before the browser paints it).
+const box = ref({ x: 0, y: 0, w: 0, h: 0 })
+watch(preview, () => {
+  const b = previewText.value?.getBBox()
+  if (b) box.value = { x: b.x, y: b.y, w: b.width + 28, h: b.height + 24 }
+}, { flush: 'post' })
+/** The point the card grows from: just outside the node, on the card's side. */
+const anchorOf = (n: { x: number; y: number }, side: number, r: number) => `translate(${n.x + side * (r * 1.25 + 6)} ${n.y})`
 
 // ---------- client-only physics ----------
 const svg = ref<SVGSVGElement>()
@@ -122,6 +199,10 @@ function paint() {
     line.setAttribute('x2', b.x.toFixed(2))
     line.setAttribute('y2', b.y.toFixed(2))
   })
+  // The preview card follows its node as it drifts.
+  const p = preview.value
+  const s = p && index.get(p.n.id)
+  if (s) previewEl.value?.setAttribute('transform', anchorOf(s, p.side, p.n.r))
 }
 
 function frame() {
@@ -283,6 +364,8 @@ onMounted(() => {
       // The viewBox is letterboxed, so the drawn scale is the smaller of the two ratios.
       const k = Math.min(w / props.graph.width, h / props.graph.height)
       svg.value?.style.setProperty('--k', String(Math.max(0.2, k)))
+      // Labels keep their screen size while the map scales, so check their room again once they are redrawn.
+      requestAnimationFrame(settleLabels)
     })
     ro.observe(svg.value!)
     const onVisibility = () => syncLoop()
@@ -294,6 +377,7 @@ onMounted(() => {
       syncLoop()
     })
     syncLoop()
+    document.fonts.ready.then(() => requestAnimationFrame(settleLabels))
   } catch (error) {
     emit('fail', error)
   }
@@ -359,8 +443,26 @@ onBeforeUnmount(() => {
           <rect v-else class="shape shape--cv" :x="-n.r" :y="-n.r" :width="n.r * 2" :height="n.r * 2" />
           <circle v-if="n.id === alwaysLabel[0]" class="fresh" :cx="n.r * 0.85" :cy="-n.r * 0.85" r="3.2" />
         </g>
-        <text v-if="showLabel(n)" class="glabel" :class="`glabel--${n.kind}`" v-bind="labelAttrs(n)">{{ labelText(n) }}</text>
+        <text v-if="showLabel(n)" class="glabel" :data-id="n.id" :class="`glabel--${n.kind}`" v-bind="labelAttrs(n)">{{ n.label }}<tspan v-if="n.kind === 'cv'" class="gcaption" :x="labelAttrs(n).x" dy="1.4em">{{ n.caption }}</tspan></text>
       </a>
+    </g>
+
+    <!-- Drawn last so it sits above every node. Units inside .preview-scale are screen pixels. -->
+    <g v-if="preview" ref="previewEl" class="preview-anchor" :transform="anchorOf(preview.n, preview.side, preview.n.r)">
+      <g class="preview-scale">
+        <g :key="preview.n.id" class="preview">
+          <g :transform="`translate(${preview.side < 0 ? -box.w : 0} ${-box.h / 2})`">
+            <rect class="preview-box" :width="box.w" :height="box.h" />
+            <g ref="previewText" :transform="`translate(${14 - box.x} ${12 - box.y})`">
+              <text class="pv-caption">{{ preview.caption }}</text>
+              <text class="pv-title" y="24">{{ preview.n.label }}</text>
+              <text class="pv-blurb" y="46">
+                <tspan v-for="(line, i) in preview.lines" :key="i" x="0" :dy="i ? '1.3em' : 0">{{ line }}</tspan>
+              </text>
+            </g>
+          </g>
+        </g>
+      </g>
     </g>
   </svg>
 </template>
@@ -369,8 +471,8 @@ onBeforeUnmount(() => {
 .graph {
   display: block;
   width: 100%;
-  /* Fit the first screen: the graph, the intro line and the controls are all visible at once. */
-  height: clamp(24rem, calc(100svh - 14.5rem), 50rem);
+  /* Fit the first screen: the name, the graph and its caption bar are all visible at once. */
+  height: clamp(22rem, calc(100svh - 17.5rem), 46rem);
   overflow: visible;
   --k: 1;
 }
@@ -382,9 +484,8 @@ onBeforeUnmount(() => {
   transition: stroke var(--t-mid) var(--ease-out), opacity var(--t-mid) var(--ease-out);
 }
 .edge--related { stroke-dasharray: 2 4; }
-/* CV-to-topic links are secondary: they only appear when you hover one of their ends. */
-.edge--cv-topic { stroke-dasharray: 1 5; stroke-opacity: 0; }
-.edge--cv-topic.is-lit { stroke-opacity: 1; }
+/* CV-to-area links are secondary: always there, but quieter than the ideas' own links. */
+.edge--cv-topic { stroke: var(--line); stroke-width: 1.5; }
 .edge.is-lit { stroke: var(--accent); }
 .edge.is-dim { opacity: 0.25; }
 
@@ -428,8 +529,25 @@ onBeforeUnmount(() => {
 .glabel--cv { fill: var(--muted); }
 .node.is-active .glabel { fill: var(--accent); }
 .node.is-dim .glabel { opacity: 0.4; }
+.gcaption { font: 400 calc(12px / var(--k)) var(--font-mono); fill: var(--muted); }
 /* The newest idea carries the only mark of accent at rest. */
 .fresh { fill: var(--accent); }
+
+/* The preview card: drawn at screen size whatever the graph's scale, and grown out of its node. */
+.preview-anchor { pointer-events: none; }
+.preview-scale { transform: scale(calc(1 / var(--k))); }
+.preview { animation: card-in var(--t-mid) var(--ease-out) both; }
+@keyframes card-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+.preview-box { fill: var(--bg); stroke: var(--ink); stroke-width: 1; }
+.pv-caption { font: 400 11px var(--font-mono); fill: var(--muted); }
+.pv-title { font: 600 15px var(--font-ui); fill: var(--ink); }
+.pv-blurb { font: italic 400 14px var(--font-body); fill: var(--muted); }
+@media (prefers-reduced-motion: reduce) {
+  .preview { animation: none; }
+}
 
 .pulse {
   fill: none;
@@ -451,5 +569,7 @@ onBeforeUnmount(() => {
   .shape--idea { fill: Canvas; stroke: CanvasText; }
   .edge { stroke: GrayText; }
   .glabel { fill: CanvasText; stroke: Canvas; }
+  .preview-box { fill: Canvas; stroke: CanvasText; }
+  .gcaption, .pv-caption, .pv-title, .pv-blurb { fill: CanvasText; }
 }
 </style>

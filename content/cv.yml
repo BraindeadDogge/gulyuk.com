@@ -1,7 +1,7 @@
 # Source: LinkedIn (linkedin.com/in/gulyuk), November 2026. headline and description are the only places the site
 # states what Grigory does: the site description, the RSS feed and the home page title read them from here.
-# Each id becomes an anchor on /cv (/cv#exp-1) and a node in the graph; areas (ids from taxonomy.yml) connect an
-# entry to the matching area hubs. After editing this file, rebuild the CV PDF (see docs/updating-the-site.md).
+# Each id becomes an anchor on /cv (/cv#exp-1) ; areas (ids from taxonomy.yml) connect the graph's CV
+# node to the matching area hubs. After editing this file, rebuild the CV PDF (see docs/updating-the-site.md).
 profile:
   name: Grigory Gulyuk
   headline: Engineer working on robotics, AI tooling and full-stack products

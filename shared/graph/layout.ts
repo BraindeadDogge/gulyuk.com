@@ -44,7 +44,7 @@ export function layoutGraph(graph: Graph, seed = 7): LaidOutGraph {
       'link',
       forceLink<SimNode, { source: string; target: string; type: string }>(links)
         .id(d => d.id)
-        .distance(l => (l.type === 'related' ? 190 : l.type === 'cv' ? 64 : l.type === 'cv-topic' ? 260 : 125))
+        .distance(l => (l.type === 'related' ? 190 : l.type === 'cv-topic' ? 260 : 125))
         .strength(l => (l.type === 'related' ? 0.04 : l.type === 'cv-topic' ? 0.015 : 0.45)),
     )
     .force('charge', forceManyBody<SimNode>().strength(d => (d.kind === 'topic' ? -720 : d.kind === 'idea' ? -260 : -70)))

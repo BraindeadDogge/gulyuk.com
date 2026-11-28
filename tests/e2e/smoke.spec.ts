@@ -50,13 +50,13 @@ test.describe('home', () => {
     expect(await page.locator('svg.graph a[tabindex="-1"]').count()).toBe(nodes)
   })
 
-  test('pause motion keeps its name and reports state with aria-pressed', async ({ page }) => {
+  test('the motion button says what a press will do, and announces the change', async ({ page }) => {
     await page.goto('/')
-    const button = page.getByRole('button', { name: 'pause motion' })
-    await button.click()
-    await expect(button).toHaveAttribute('aria-pressed', 'true')
-    await button.click()
-    await expect(button).toHaveAttribute('aria-pressed', 'false')
+    await page.getByRole('button', { name: 'pause motion' }).click()
+    await expect(page.getByRole('status').filter({ hasText: 'motion paused' })).toHaveCount(1)
+    await page.getByRole('button', { name: 'resume motion' }).click()
+    await expect(page.getByRole('status').filter({ hasText: 'motion on' })).toHaveCount(1)
+    await expect(page.getByRole('button', { name: 'pause motion' })).toBeVisible()
   })
 
   test('tabbing into the hidden list reveals it so focus is visible', async ({ page }) => {

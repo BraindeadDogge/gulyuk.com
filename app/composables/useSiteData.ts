@@ -1,10 +1,11 @@
-import { buildGraph } from '~~/shared/graph/build-graph'
+import { buildGraph, formatSpan } from '~~/shared/graph/build-graph'
 import { layoutGraph } from '~~/shared/graph/layout'
 import type { IdeaInput } from '~~/shared/graph/types'
 
 /** Idea rows as the lists and the graph use them. `area` and `topics` are ids from content/taxonomy.yml. */
 export interface IdeaListItem extends IdeaInput {
   path: string
+  tagline: string
   kind: string
   maturity: string
 }
@@ -29,7 +30,7 @@ async function fetchIdeas() {
   if (!canQueryContent) return []
   const rows = await queryCollection('ideas')
     .where('draft', '=', false)
-    .select('path', 'title', 'summary', 'date', 'area', 'topics', 'kind', 'maturity')
+    .select('path', 'title', 'summary', 'tagline', 'date', 'area', 'topics', 'kind', 'maturity')
     .order('date', 'DESC')
     .all()
   return rows.map<IdeaListItem>(r => ({
@@ -37,6 +38,7 @@ async function fetchIdeas() {
     slug: r.path.split('/').pop()!,
     title: r.title,
     summary: r.summary,
+    tagline: r.tagline,
     date: String(r.date).slice(0, 10),
     area: r.area,
     topics: r.topics,
@@ -88,7 +90,7 @@ export function groupByArea(ideas: IdeaListItem[], areas: TaxonomyArea[]): AreaG
     .filter(g => g.ideas.length > 0)
 }
 
-/** Everything the home page needs: the settled graph layout, the list, and the newest ideas. */
+/** Everything the home page needs: who the owner is, the settled graph layout, the list, and the newest ideas. */
 export async function useHomeData() {
   // One useAsyncData, so Nuxt never loses its context across an await. The layout is computed
   // once (on the server, at build time) and then travels in the page payload.
@@ -101,8 +103,13 @@ export async function useHomeData() {
         buildGraph(list, cv ? { experience: cv.experience, skills: cv.skills } : null, labels),
       ),
       groups,
-      labels,
-      newest: list.slice(0, 3).map(i => `idea:${i.slug}`),
+      profile: { name: cv?.profile.name ?? '', headline: cv?.profile.headline ?? '' },
+      // The CV group of the list shows the first roles as the CV orders them (current ones first).
+      roles: (cv?.experience ?? []).slice(0, 3).map(e => ({ id: e.id, title: `${e.role} · ${e.org}`, when: formatSpan(e.start, e.end) })),
+      roleCount: cv?.experience.length ?? 0,
+      // The graph labels these at rest; the first is the newest and carries the accent.
+      newest: list.slice(0, 6).map(i => `idea:${i.slug}`),
+      latest: list[0] ?? null,
       count: { ideas: list.length, areas: groups.length },
     }
   })

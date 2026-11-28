@@ -1,12 +1,15 @@
 <script setup lang="ts">
 import type { LaidOutGraph } from '~~/shared/graph/types'
-import type { AreaGroup } from '~/composables/useSiteData'
+import type { AreaGroup, IdeaListItem } from '~/composables/useSiteData'
 
 defineProps<{
   graph: LaidOutGraph
   groups: AreaGroup[]
-  labels: Record<string, string>
+  profile: { name: string; headline: string }
+  roles: { id: string; title: string; when: string }[]
+  roleCount: number
   newest: string[]
+  latest: IdeaListItem | null
   count: { ideas: number; areas: number }
 }>()
 
@@ -117,10 +120,13 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="explorer" :class="{ 'is-entering': entering, 'is-leaving': switching === 'out', 'is-arriving': switching === 'in' }">
-    <!-- Visible in the list view and on phones; visually hidden when the graph is the page. -->
-    <div class="title-block">
-      <h1>Grigory Gulyuk<span class="visually-hidden">: notes, experiments and CV</span></h1>
-      <p class="blurb">Software engineer. Notes, experiments and a CV.</p>
+    <!-- The plate's heading, in both views: who wrote all this, from content/cv.yml. -->
+    <div class="plate-head">
+      <div>
+        <h1>{{ profile.name }}</h1>
+        <p class="headline">{{ profile.headline }}</p>
+      </div>
+      <p class="mono muted counts">{{ count.ideas }} ideas · {{ count.areas }} areas</p>
     </div>
 
     <section id="graph-panel" class="graph-panel" aria-label="Map of ideas, topics and CV">
@@ -135,29 +141,25 @@ onBeforeUnmount(() => {
     </section>
 
     <div id="list-panel" class="list-panel" @focusin="onFocusIn" @focusout="onFocusOut">
-      <ClassicNav :groups="groups" :labels="labels" />
+      <ClassicNav :groups="groups" :latest="latest" :roles="roles" :role-count="roleCount" />
     </div>
 
-    <footer class="stage-footer">
-      <div class="intro">
-        <div class="graph-only">
-          <p class="blurb">Notes, experiments and a CV. Every shape is a page.</p>
-          <p class="mono muted legend">
-            <span class="key"><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" class="k-hub" /></svg>area</span>
-            <span class="key"><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="4.5" class="k-idea" /></svg>idea</span>
-            <span class="key"><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" class="k-cv" /></svg>cv</span>
-            <span class="key"><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="3" class="k-new" /></svg>newest</span>
-            <span class="count">{{ count.ideas }} ideas · {{ count.areas }} areas</span>
-          </p>
-          <p class="mono muted hint">Hover to trace connections. Drag to rearrange. Keyboard and screen readers: the list of every page opens as you tab.</p>
-        </div>
-      </div>
+    <!-- The plate's caption: the key on the left, the controls on the right. -->
+    <div class="caption">
+      <p class="mono muted legend graph-only">
+        <span class="lede">Every shape is a page.</span>
+        <span class="key"><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" class="k-hub" /></svg>area</span>
+        <span class="key"><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="4.5" class="k-idea" /></svg>idea</span>
+        <span class="key"><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" class="k-cv" /></svg>cv</span>
+        <span class="key"><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="3" class="k-new" /></svg>newest</span>
+      </p>
 
       <ClientOnly>
         <div class="controls no-print">
           <span class="status-line mono muted" aria-hidden="true">{{ status }}</span>
-          <button v-if="graphShown" type="button" class="ctl" :aria-pressed="paused" @click="toggleMotion">
-            pause motion
+          <!-- The name says what a press will do, so it changes with the state; aria-pressed would contradict it. -->
+          <button v-if="graphShown" type="button" class="ctl" @click="toggleMotion">
+            {{ paused ? 'resume motion' : 'pause motion' }}
           </button>
           <button
             type="button"
@@ -171,7 +173,7 @@ onBeforeUnmount(() => {
           <span id="view-toggle-help" class="visually-hidden">Switches between the interactive graph and a plain list of the same pages.</span>
         </div>
       </ClientOnly>
-    </footer>
+    </div>
 
     <p class="visually-hidden" role="status" aria-live="polite">{{ status }}</p>
   </div>
@@ -210,10 +212,7 @@ html[data-view='list'] .list-panel {
   position: static; width: auto; height: auto; margin: 0; overflow: visible; clip-path: none; white-space: normal;
 }
 
-.graph-panel {
-  min-height: 24rem;
-  padding: 0.5rem 0 0;
-}
+.graph-panel { padding: 0.25rem 0 0; }
 
 /* ---- Switching animation: edges let go, shapes shrink, then the other view arrives ---- */
 .is-leaving :deep(.edge) { opacity: 0 !important; transition: opacity 300ms var(--ease-in-out); }
@@ -224,27 +223,38 @@ html[data-view='list'] .list-panel {
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes grow { from { transform: scale(0.15); } to { transform: scale(1); } }
 
-/* ---- Footer strip under the stage ---- */
-.stage-footer {
+/* ---- The plate's heading and caption ---- */
+.plate-head {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 1.25rem 2rem;
-  padding: 1rem 0 0;
+  gap: 0.5rem 2rem;
+  padding: 1.25rem 0 0.5rem;
 }
-.intro { max-width: 46rem; }
-.blurb { margin: 0; font-style: italic; font-size: 1.25rem; line-height: 1.4; }
-.legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; margin: 0.6rem 0 0; }
+.headline { margin: 0.35rem 0 0; font-style: italic; font-size: 1.25rem; line-height: 1.4; }
+.counts { margin: 0; }
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  margin-top: 0.5rem;
+  padding: 0.75rem 0 0;
+  border-top: 1px solid var(--ink);
+}
+.legend { flex-wrap: wrap; align-items: center; gap: 0.4rem 1.1rem; margin: 0; }
+.lede { color: var(--ink); }
 .key { display: inline-flex; align-items: center; gap: 0.4rem; }
 .key svg { width: 0.9rem; height: 0.9rem; }
 .k-hub { fill: var(--ink); }
 .k-idea { fill: var(--bg); stroke: var(--ink); stroke-width: 1.5; }
 .k-cv { fill: var(--muted); }
-.count { margin-left: 0.4rem; }
-.hint { margin: 0.4rem 0 0; max-width: 60ch; }
+.k-new { fill: var(--accent); }
 
-.controls { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-left: auto; }
 .ctl {
   font: 500 0.9rem var(--font-mono);
   padding: 0.55rem 0.9rem;
@@ -254,43 +264,29 @@ html[data-view='list'] .list-panel {
   border: 1px solid var(--ink);
   border-radius: 2px;
   cursor: pointer;
-  transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
+  transition: color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), transform 100ms var(--ease-out);
 }
 .ctl:hover { border-color: var(--accent); color: var(--accent); }
+/* Buttons answer the press itself, not the release. */
+.ctl:active { transform: scale(0.97); }
 .ctl--main { font-weight: 700; }
 .ctl--main::after { content: ' →' / ''; }
-.ctl[aria-pressed='true'] { border-style: dashed; }
+@media (prefers-reduced-motion: reduce) {
+  .ctl { transition: none; }
+  .ctl:active { transform: none; }
+}
 
-.controls { align-items: center; }
 .status-line { min-width: 12ch; text-align: right; }
 .status-line:not(:empty)::before { content: '> ' / ''; color: var(--accent); }
 
-/* The title block is the list view's heading; the graph view keeps its h1 visually hidden. */
-.title-block { padding: 1.5rem 0 0.5rem; }
-.title-block .blurb { margin-top: 0.75rem; }
-@media (min-width: 760px) {
-  .title-block {
-    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
-  }
-}
-html[data-view='graph'] .title-block {
-  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
-}
-html[data-view='list'] .title-block {
-  position: static; width: auto; height: auto; margin: 0; padding: 1.5rem 0 0.5rem; overflow: visible; clip-path: none; white-space: normal;
-}
-
-/* Phones get the list only: a graph that small cannot be read or touched accurately. */
+/* Phones get the list only: a graph that small cannot be read or touched accurately, so there is nothing to caption. */
 @media (max-width: 759px) {
-  .controls { display: none; }
-  .stage-footer { padding: 0; }
-  .classic-gap { display: none; }
+  .caption { display: none; }
 }
 
-/* Legend and hint only belong with the graph: CSS follows the same view rules as the panels. */
+/* The legend only belongs with the graph: CSS follows the same view rules as the panels. */
 .graph-only { display: none; }
-@media (min-width: 760px) { .graph-only { display: block; } }
-html[data-view='graph'] .graph-only { display: block; }
+@media (min-width: 760px) { .graph-only { display: flex; } }
+html[data-view='graph'] .graph-only { display: flex; }
 html[data-view='list'] .graph-only { display: none; }
-.k-new { fill: var(--accent); }
 </style>

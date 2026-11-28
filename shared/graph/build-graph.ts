@@ -8,6 +8,18 @@ export function formatDate(iso: string): string {
   return `${d} ${MONTHS[(m ?? 1) - 1]} ${y}`
 }
 
+/** A CV role's span from "2026-06" or "2026" style dates: "Jun–Oct 2026", "Oct 2026 – now", "2017 – 2020". */
+export function formatSpan(start: string, end?: string): string {
+  const month = (s: string) => {
+    const [y, m] = s.split('-')
+    return m ? `${MONTHS[Number(m) - 1]} ${y}` : y!
+  }
+  if (!end) return `${month(start)} – now`
+  if (start.includes('-') && end.includes('-') && start.slice(0, 4) === end.slice(0, 4))
+    return `${month(start).slice(0, 3)}–${month(end)}`
+  return `${month(start)} – ${month(end)}`
+}
+
 /** Fallback label when the vocabulary has none: "ml-fundamentals" becomes "ml fundamentals". */
 export function topicLabel(slug: string): string {
   return slug.replace(/-/g, ' ')
@@ -50,7 +62,8 @@ export function buildGraph(ideas: IdeaInput[], cv: CvInput | null, labels: Recor
       id: `idea:${idea.slug}`,
       kind: 'idea',
       label: idea.title,
-      caption: [formatDate(idea.date), idea.kind].filter(Boolean).join(' · '),
+      caption: `${formatDate(idea.date)} · ${labels[idea.area] ?? topicLabel(idea.area)}`,
+      blurb: idea.tagline,
       href: `/ideas/${idea.slug}`,
       r: 6.5,
     })
@@ -67,17 +80,19 @@ export function buildGraph(ideas: IdeaInput[], cv: CvInput | null, labels: Recor
   }
 
   if (cv) {
-    add({ id: 'cv:root', kind: 'cv', label: 'CV', caption: 'curriculum vitae', href: '/cv', r: 9 })
-    for (const e of cv.experience) {
-      add({ id: `cv:${e.id}`, kind: 'cv', label: `${e.role}, ${e.org}`, caption: 'experience', href: `/cv#${e.id}`, r: 4.5 })
-      edges.push({ source: `cv:${e.id}`, target: 'cv:root', type: 'cv' })
-      for (const a of e.areas) edges.push({ source: `cv:${e.id}`, target: `topic:${a}`, type: 'cv-topic' })
-    }
-    for (const s of cv.skills) {
-      add({ id: `cv:${s.id}`, kind: 'cv', label: s.group, caption: 'skills', href: `/cv#${s.id}`, r: 4.5 })
-      edges.push({ source: `cv:${s.id}`, target: 'cv:root', type: 'cv' })
-      for (const a of s.areas) edges.push({ source: `cv:${s.id}`, target: `topic:${a}`, type: 'cv-topic' })
-    }
+    // One node for the whole CV, joined to every area its roles and skills belong to.
+    const roles = cv.experience.length
+    const groups = cv.skills.length
+    add({
+      id: 'cv:root',
+      kind: 'cv',
+      label: 'CV',
+      caption: `${roles} ${roles === 1 ? 'role' : 'roles'} · ${groups} ${groups === 1 ? 'skill group' : 'skill groups'}`,
+      href: '/cv',
+      r: 9,
+    })
+    const areas = new Set([...cv.experience, ...cv.skills].flatMap(item => item.areas))
+    for (const a of areas) edges.push({ source: 'cv:root', target: `topic:${a}`, type: 'cv-topic' })
   }
 
   const sorted = [...nodes.values()].sort((a, b) => (a.id < b.id ? -1 : 1))
