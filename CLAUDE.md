@@ -85,8 +85,9 @@ The owner is Grigory Gulyuk. Pushing to `main` redeploys the site.
 - **Analytics build variables** (`NUXT_PUBLIC_UMAMI_*`) are baked in at build time; the `Dockerfile` passes them as build
   arguments. Unset means no analytics code at all. The Caddy CSP allows `https://stats.gulyuk.com`.
 - **Caddy** serves the static output with no SPA fallback (unknown URLs are real 404s). Hashed files (`/_nuxt/`, `/_og/`)
-  are cached for a year; HTML is always revalidated.
-- **Cloudflare:** use the `cf` CLI. After a deploy, run `pnpm purge --dry-run`, then `pnpm purge`. iOS browsers and Telegram cache icons and previews
+  are cached for a year; HTML tells browsers to revalidate.
+- **Cloudflare:** use the `cf` CLI. A zone Cache Rule caches pages at the edge for a day, so after a deploy, always run
+  `pnpm purge --dry-run`, then `pnpm purge`. iOS browsers and Telegram cache icons and previews
   on their own; Telegram's @WebpageBot refreshes a link.
 
 ## How the owner likes to work
@@ -96,11 +97,10 @@ The owner is Grigory Gulyuk. Pushing to `main` redeploys the site.
 - Never sign in or type credentials on the owner's behalf; hand those steps over.
 - Prefer a short design in chat before building anything non-trivial, and say plainly what was and was not verified.
 
-## Open items (as of 2026-11-26)
+## Open items (as of 2026-11-28)
 
-- **Visit statistics are built but not switched on.** Umami still has to be deployed on Railway and the three
-  `NUXT_PUBLIC_UMAMI_*` variables set (steps in `docs/analytics.md`). Until then `/privacy` describes counting that is not
-  happening yet.
+- **Visit statistics are live** at `stats.gulyuk.com` (Umami, Postgres and Valkey on Railway, all three on Serverless
+  sleep since 2026-11-28 to cut idle memory; the first hit after a quiet spell can be lost while Umami wakes).
 - Before relying on `/privacy`: accept the data-processing terms with Railway and Cloudflare and confirm their transfer
   safeguards; check how often Umami's visit-identifier secret changes and that it stores no IP addresses; set up the
   13-month retention job; have a lawyer or the Cyprus data-protection commissioner read `/privacy` and `/legal`.

@@ -24,7 +24,7 @@
 	@manifest path /site.webmanifest
 	header @manifest Content-Type application/manifest+json
 
-	# HTML and payloads are revalidated, so a new deploy shows up immediately.
+	# Browsers revalidate HTML and payloads; Cloudflare keeps them a day at the edge until `pnpm purge`.
 	@pages not path /_nuxt/* /_og/* /pdf/* /favicon.svg
 	header @pages Cache-Control "public, max-age=0, must-revalidate"
 

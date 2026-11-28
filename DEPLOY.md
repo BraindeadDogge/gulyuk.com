@@ -124,8 +124,9 @@ Also open `https://gulyuk.com`, `/cv`, an idea page and `/rss.xml` in a browser.
 ## 7. After the first deploy
 
 - Want visit statistics? They are optional and off until you set them up: see [docs/analytics.md](docs/analytics.md).
-- Every push to `main` redeploys automatically. Hashed build files are cached for a year, and HTML is always
-  revalidated, so a new deploy shows up immediately without purging the Cloudflare cache.
+- Every push to `main` redeploys automatically. Hashed build files are cached for a year. A Cloudflare Cache Rule keeps
+  every other file on `gulyuk.com` at the edge for a day (browsers still revalidate), so after a deploy run
+  `pnpm purge` or visitors see the old pages for up to a day.
 - Submit `https://gulyuk.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
 - If you use email on this domain, check the `MX`, `SPF` (`TXT`), `DKIM` and `DMARC` records survived the move.
 - Optional: enable **DNSSEC** in Cloudflare and add the DS record it shows at your registrar.

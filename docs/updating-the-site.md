@@ -81,7 +81,8 @@ When a job change adds a company, do this in step 1 of [When your job changes](#
 
 2. Commit, and push to `main`. Railway builds the `Dockerfile` and deploys the site, which takes one to two minutes.
    Wait until the Railway dashboard shows the deployment as **Success**.
-3. Clear the Cloudflare cache for every page, the feeds and the CV PDF. You need the `cf` CLI signed in
+3. Clear the Cloudflare cache for every page, the feeds and the CV PDF. Do not skip this: a Cache Rule keeps pages at
+   the edge for a day. You need the `cf` CLI signed in
    (`cf auth whoami`). Check the requests first, then run them.
 
    ```bash
