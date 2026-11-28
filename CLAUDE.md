@@ -25,6 +25,7 @@ The owner is Grigory Gulyuk. Pushing to `main` redeploys the site.
 | `pnpm cv:pdf` | Rebuild the committed CV PDF (needs Chrome) |
 | `pnpm new:linkedin "<link>" <slug>` | Draft idea from a LinkedIn post (date and embed derived from the post ID) |
 | `pnpm purge` | Purge every sitemap URL, the feeds and the CV PDF from Cloudflare (`--dry-run` first) |
+| `pnpm flow` | Screen-flow map of the static build in `screen-flows/<variant>/` for design reviews (needs python3) |
 
 `pnpm typecheck` is currently broken by a `vue-tsc` / TypeScript 7 incompatibility (not investigated); rely on the tests.
 
@@ -39,6 +40,8 @@ The owner is Grigory Gulyuk. Pushing to `main` redeploys the site.
 - `brand/` logo kit; `public/` icons, manifest, `og-image.png`, fonts for share images, the CV PDF.
 - `tests/unit/`, `tests/e2e/` (`stub-umami.mjs` is the fake analytics collector).
 - `Dockerfile`, `Caddyfile` (headers, CSP, caching), `DEPLOY.md` (hosting).
+- `scripts/screen-flow.mjs` crawls the build for `pnpm flow` (rules in `screen-flow-model.mjs`); `tools/screen-flow/` is the
+  vendored, unmodified builder and viewer.
 
 ## Rules of the house
 

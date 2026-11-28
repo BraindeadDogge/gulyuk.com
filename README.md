@@ -50,6 +50,7 @@ pnpm dev            # http://localhost:3000
 | `pnpm cv:pdf` | Rebuild the downloadable CV PDF |
 | `pnpm new:linkedin "<link>" <slug>` | Create a draft idea from a LinkedIn post |
 | `pnpm purge` | Clear the Cloudflare cache for every page after a deploy (`--dry-run` to check first) |
+| `pnpm generate && pnpm flow` | Screen-flow map of every page for a design review, in `screen-flows/` (needs python3) |
 
 ## Writing content
 
@@ -112,7 +113,8 @@ change, shipping, and clearing the Cloudflare cache.
 | `shared/` | Pure, unit-tested logic: graph building, analytics rules, tagline helper |
 | `brand/` | The logo kit and usage rules |
 | `public/` | Icons, web manifest, fonts for share images, the CV PDF |
-| `scripts/` | Taxonomy table generator, CV PDF builder |
+| `scripts/` | Taxonomy table generator, CV PDF builder, screen-flow map |
+| `tools/screen-flow/` | The screen-flow builder and viewer, vendored unmodified (MIT) |
 | `tests/` | Vitest unit tests and Playwright end-to-end tests |
 | `Dockerfile`, `Caddyfile` | Static build and server (what Railway runs) |
 

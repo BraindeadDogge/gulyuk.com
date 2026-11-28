@@ -98,6 +98,20 @@ When a job change adds a company, do this in step 1 of [When your job changes](#
 Railway needs no change for content. It needs new variables only for visit statistics, as described in
 [analytics.md](analytics.md).
 
+## Review the design
+
+`pnpm flow` maps the static build as a screen flow: a screenshot of every page, grouped by area, and one arrow into each
+page showing how a visitor reaches it, on desktop and mobile, in the light and the dark theme. Every other link, button
+and file on a page is listed in its card's notes. It needs `python3`.
+
+```bash
+pnpm generate && pnpm flow
+```
+
+Open `screen-flows/<variant>/screen-flow.html`, where the variant is `desktop-light`, `desktop-dark`, `mobile-light` or
+`mobile-dark`. Claude reads `flow.json` and `screens/*.png` in the same folder. The map is drawn from the build each
+time and is not committed, so build again before a review.
+
 ## What updates by itself
 
 | You change | Updates by itself on the next build | You must also |
