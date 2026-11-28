@@ -233,7 +233,7 @@ test.describe('policy pages', () => {
 
   test('the privacy page names every item the site keeps on a visitor\'s device', async ({ request }) => {
     const html = await (await request.get('/privacy')).text()
-    for (const key of ['gulyuk-theme', 'gulyuk-view', 'ap-target', 'gulyuk-optout']) expect(html).toContain(key)
+    for (const key of ['gulyuk-theme', 'gulyuk-view', 'gulyuk-motion', 'ap-target', 'gulyuk-optout']) expect(html).toContain(key)
     expect(html).toContain('Commissioner for Personal Data Protection')
     expect(html).toContain('13 months')
   })

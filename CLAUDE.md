@@ -58,7 +58,7 @@ The owner is Grigory Gulyuk. Pushing to `main` redeploys the site.
   one `area` and 0 to 3 `topics` from `content/taxonomy.yml`. Add a topic only when none fits, then run `pnpm taxonomy`.
 - **Privacy:** no cookies. If you add or remove a browser-stored key or an analytics event, update `app/pages/privacy.vue`
   and `docs/analytics.md`; a test checks that the privacy page names every stored key
-  (`gulyuk-theme`, `gulyuk-view`, `ap-target`, `gulyuk-optout`).
+  (`gulyuk-theme`, `gulyuk-view`, `gulyuk-motion`, `ap-target`, `gulyuk-optout`).
 - **Rebuild the CV PDF when the CV changes.** `public/pdf/Grigory-Gulyuk-CV.pdf` is committed and never updates itself. After
   any change to `content/cv.yml`, `content/taxonomy.yml`, `app/pages/cv.vue`, the print CSS, or the site's fonts or colours,
   run `pnpm generate && pnpm cv:pdf && pnpm generate` (plain `generate`, not `generate:test`; needs local Chrome) and commit the

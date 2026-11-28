@@ -8,7 +8,7 @@ useSeoMeta({
 <template>
   <article class="page prose legal">
     <h1>Privacy</h1>
-    <p class="mono muted">Last updated 16 October 2026</p>
+    <p class="mono muted">Last updated 28 November 2026</p>
 
     <p>
       This site does not use cookies, has no accounts or forms, and shows no advertising. The only thing it records
@@ -62,6 +62,7 @@ useSeoMeta({
     <ul>
       <li><code>gulyuk-theme</code>: light or dark appearance;</li>
       <li><code>gulyuk-view</code>: graph or list on the home page;</li>
+      <li><code>gulyuk-motion</code>: whether the home page graph moves or is paused;</li>
       <li><code>ap-target</code>: the example function you picked in the interactive essay;</li>
       <li><code>gulyuk-optout</code>: that you asked not to be counted.</li>
     </ul>
