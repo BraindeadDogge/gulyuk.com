@@ -32,3 +32,24 @@ test.describe('copy about Grigory comes from content/cv.yml', () => {
     await expect(page.getByText(profile.headline, { exact: true })).toBeVisible()
   })
 })
+
+// One portrait, shown next to the name and named in the Person data, so search engines can tie the face to the name.
+test.describe('the portrait', () => {
+  for (const path of ['/', '/cv']) {
+    test(`${path} shows it and lists it as the Person image`, async ({ page, request }) => {
+      await page.goto(path)
+      const img = page.getByRole('img', { name: 'Grigory Gulyuk', exact: true })
+      await expect(img).toBeVisible()
+      expect(await img.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true)
+
+      const html = await (await request.get(path)).text()
+      const json = html.match(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/)?.[1] ?? '{}'
+      type Node = { '@id'?: string, '@type'?: unknown, image?: { '@id'?: string }, url?: string, contentUrl?: string }
+      const graph: Node[] = JSON.parse(json)['@graph'] ?? []
+      // The Person points at a separate ImageObject node by @id.
+      const person = graph.find(n => n['@type'] === 'Person')
+      const image = graph.find(n => n['@id'] === person?.image?.['@id'])
+      expect(image?.contentUrl ?? image?.url).toBe('https://gulyuk.com/grigory-gulyuk.jpg')
+    })
+  }
+})

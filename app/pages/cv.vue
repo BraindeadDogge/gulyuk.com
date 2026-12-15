@@ -20,6 +20,7 @@ useSchemaOrg([
   definePerson({
     name: cv.value.profile.name,
     jobTitle: cv.value.profile.headline,
+    image: '/grigory-gulyuk.jpg',
     sameAs: cv.value.profile.links.map(l => l.url),
   }),
   defineBreadcrumb({ itemListElement: [{ name: 'Home', item: '/' }, { name: 'CV' }] }),
@@ -29,6 +30,7 @@ useSchemaOrg([
 <template>
   <div v-if="cv" class="page cv">
     <header class="head">
+      <img class="portrait" src="/grigory-gulyuk.jpg" :alt="cv.profile.name" width="800" height="800">
       <h1>{{ cv.profile.name }}</h1>
       <p class="headline">{{ cv.profile.headline }}</p>
       <p class="mono muted contact">
@@ -82,7 +84,8 @@ useSchemaOrg([
 
 <style scoped>
 .cv { max-width: 62rem; }
-.head { padding: 2rem 0 1.5rem; }
+.head { padding: 2rem 0 1.5rem; display: flow-root; }
+.portrait { float: right; width: 7.5rem; height: 7.5rem; margin: 0 0 1rem 1.5rem; }
 .headline { margin: 0.5rem 0 0; font-size: 1.35rem; font-style: italic; }
 .contact { margin: 0.75rem 0 0; }
 .pdf { display: inline-block; margin-top: 0.75rem; }

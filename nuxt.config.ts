@@ -156,6 +156,7 @@ export default defineNuxtConfig({
       type: 'Person',
       name: 'Grigory Gulyuk',
       url: 'https://gulyuk.com',
+      image: '/grigory-gulyuk.jpg',
       sameAs: ['https://www.linkedin.com/in/gulyuk', 'https://github.com/BraindeadDogge'],
     },
   },

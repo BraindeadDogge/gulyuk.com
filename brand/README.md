@@ -24,9 +24,9 @@ One accent, no gradients, no shadows. In one-colour use (`*-mono`, `*-white`) th
 | `lockup-horizontal-*.svg` | Mark and `gulyuk.com`. Headers, email signatures. |
 | `lockup-stacked-*.svg` | Mark above `gulyuk.com`. Slides, covers, square spaces. |
 | `wordmark-*.svg` | `gulyuk.com` alone, the full stop in the accent. Where the mark is already nearby. |
-| `share-card.svg` | Source of the 1200x630 link preview (`public/og-image.png`). |
+| `share-card.svg` | Source of the 1200x630 link preview (`public/og-image.png`), with the portrait from `public/grigory-gulyuk.jpg`. rsvg-convert drops that linked photo, so lay it on with ImageMagick (`-resize 390x390 -geometry +90+120 -composite`); keep the PNG under 300 KB, WhatsApp's preview limit. |
 
-All files are outlines: no live text, no strokes, no fonts needed. The wordmark is Commit Mono Bold (SIL Open Font
+All files are outlines (the share card also carries the photo): no live text, no strokes, no fonts needed. The wordmark is Commit Mono Bold (SIL Open Font
 License, free for logo use) converted to paths.
 
 The site's own icons are in `public/`: `favicon.ico` (16, 32, 48 px), `favicon.svg` (follows the system light or dark

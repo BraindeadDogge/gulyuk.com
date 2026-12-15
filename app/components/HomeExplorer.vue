@@ -122,9 +122,12 @@ onBeforeUnmount(() => {
   <div class="explorer" :class="{ 'is-entering': entering, 'is-leaving': switching === 'out', 'is-arriving': switching === 'in' }">
     <!-- The plate's heading, in both views: who wrote all this, from content/cv.yml. -->
     <div class="plate-head">
-      <div>
-        <h1>{{ profile.name }}</h1>
-        <p class="headline">{{ profile.headline }}</p>
+      <div class="who">
+        <img class="portrait" src="/grigory-gulyuk.jpg" :alt="profile.name" width="800" height="800">
+        <div>
+          <h1>{{ profile.name }}</h1>
+          <p class="headline">{{ profile.headline }}</p>
+        </div>
       </div>
       <p class="mono muted counts">{{ count.ideas }} ideas · {{ count.areas }} areas</p>
     </div>
@@ -232,6 +235,8 @@ html[data-view='list'] .list-panel {
   gap: 0.5rem 2rem;
   padding: 1.25rem 0 0.5rem;
 }
+.who { display: flex; align-items: center; gap: 1rem; }
+.portrait { width: 4.5rem; height: 4.5rem; flex: none; }
 .headline { margin: 0.35rem 0 0; font-style: italic; font-size: 1.25rem; line-height: 1.4; }
 .counts { margin: 0; }
 
