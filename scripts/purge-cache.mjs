@@ -17,8 +17,9 @@ if (!locs.length) {
   process.exit(1)
 }
 const site = new URL(locs[0])
-// Files that change with the content but are not in the sitemap: feeds, the PDF, and pages kept out of search.
-const extra = ['/rss.xml', '/sitemap.xml', '/robots.txt', '/llms.txt', '/llms-full.txt', '/pdf/Grigory-Gulyuk-CV.pdf', '/legal', '/privacy']
+// Files that change with the content but are not in the sitemap: feeds, the PDF, the site-wide share card and its
+// portrait, and pages kept out of search.
+const extra = ['/rss.xml', '/sitemap.xml', '/robots.txt', '/llms.txt', '/llms-full.txt', '/pdf/Grigory-Gulyuk-CV.pdf', '/og-image.png', '/grigory-gulyuk.jpg', '/legal', '/privacy']
 // Every page also has a Markdown copy (/cv.md, /index.md for the home page) that goes stale with it.
 const markdown = locs
   .map(l => new URL(l).pathname)

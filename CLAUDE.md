@@ -24,7 +24,7 @@ The owner is Grigory Gulyuk. Pushing to `main` redeploys the site.
 | `pnpm taxonomy` | Regenerate the vocabulary tables in `NEW-IDEA-CHECKLIST.md` (tests fail if it is stale) |
 | `pnpm cv:pdf` | Rebuild the committed CV PDF (needs Chrome) |
 | `pnpm new:linkedin "<link>" <slug>` | Draft idea from a LinkedIn post (date and embed derived from the post ID) |
-| `pnpm purge` | Purge every sitemap URL, the feeds and the CV PDF from Cloudflare (`--dry-run` first) |
+| `pnpm purge` | Purge every sitemap URL, the feeds, the CV PDF and the share card from Cloudflare (`--dry-run` first) |
 | `pnpm flow` | Screen-flow map of the static build in `screen-flows/<variant>/` for design reviews (needs python3) |
 
 `pnpm typecheck` is currently broken by a `vue-tsc` / TypeScript 7 incompatibility (not investigated); rely on the tests.
