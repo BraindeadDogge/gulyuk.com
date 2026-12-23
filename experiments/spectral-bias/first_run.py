@@ -1,4 +1,6 @@
-"""Watch a small network learn the slow wave first. Plain PyTorch, nothing from the other files. Under a minute on a laptop.
+"""Watch a small network learn the slow wave first.
+
+Plain PyTorch, nothing from the other files. Under a minute on a laptop.
 
     python first_run.py
 
@@ -13,7 +15,8 @@ SEED = 0                   # another number is another random start
 
 torch.manual_seed(SEED)
 N = 256
-x = torch.linspace(-math.pi, math.pi, N + 1)[:-1, None]  # one full period, so sin(kx) falls into Fourier coefficient k alone
+# One full period, so sin(kx) falls into Fourier coefficient k alone.
+x = torch.linspace(-math.pi, math.pi, N + 1)[:-1, None]
 y = sum(a * torch.sin(k * x) for k, a in WAVES.items())
 
 layers, d = [], 1
@@ -25,7 +28,9 @@ adam = torch.optim.Adam(net.parameters(), lr=LR)
 
 
 def off_by(k):
-    """How far wave k in the network's curve is from wave k in the target, as a share of its height. Position counts too."""
+    """How far wave k of the network is from wave k of the target.
+
+    As a share of its height in the target. The position counts too."""
     c = lambda f: torch.fft.rfft(f[:, 0])[k]
     return float((c(net(x).detach()) - c(y)).abs() / c(y).abs())
 
