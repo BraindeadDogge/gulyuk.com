@@ -109,15 +109,17 @@ export default defineNuxtConfig({
   },
 
   hooks: {
-    // The essay is a Vue component, so its source file holds only a tag. Put the plain-text build of the post
-    // (essays/function-approximation/dist/essay.md) inside that tag when the content is parsed, so /ideas/<slug>.md,
+    // An essay is a Vue component, so its source file holds only a tag. Put the plain-text build of the post
+    // (essays/<slug>/dist/essay.md) inside that tag when the content is parsed, so /ideas/<slug>.md,
     // llms.txt and search show the real text. The page itself drops these children again (see ideas/[slug].vue).
     'content:file:beforeParse': (ctx: { file: { id: string, body: string } }) => {
-      if (!ctx.file.id.endsWith('ideas/function-approximation.md')) return
+      const slug = ctx.file.id.match(/ideas\/([\w-]+)\.md$/)?.[1]
+      const tag = `::${slug}-essay\n`
+      if (!slug || !ctx.file.body.includes(`${tag}::`)) return
       let text = ''
-      try { text = readFileSync(resolve('essays/function-approximation/dist/essay.md'), 'utf8') }
+      try { text = readFileSync(resolve(`essays/${slug}/dist/essay.md`), 'utf8') }
       catch { return }
-      ctx.file.body = ctx.file.body.replace('::function-approximation-essay\n::', () => `::function-approximation-essay\n${text}\n::`)
+      ctx.file.body = ctx.file.body.replace(`${tag}::`, () => `${tag}${text}\n::`)
     },
   },
 

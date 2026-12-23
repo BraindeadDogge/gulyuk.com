@@ -4,7 +4,7 @@
   "private": true,
   "packageManager": "pnpm@10.20.0",
   "scripts": {
-    "essay": "node essays/function-approximation/build.mjs",
+    "essay": "node essays/function-approximation/build.mjs && node essays/spectral-bias/build.mjs",
     "taxonomy": "node scripts/taxonomy-doc.mjs",
     "build": "pnpm essay && nuxt build",
     "dev": "pnpm essay && nuxt dev",
@@ -13,7 +13,7 @@
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "test": "vitest run",
-    "test:essay": "node --test essays/function-approximation/tests/*.test.js",
+    "test:essay": "node --test essays/*/tests/*.test.js",
     "test:e2e": "playwright test",
     "typecheck": "pnpm essay && nuxt typecheck",
     "cv:pdf": "node scripts/build-cv-pdf.mjs",
