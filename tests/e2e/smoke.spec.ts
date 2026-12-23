@@ -77,6 +77,18 @@ test.describe('pages', () => {
     await expect(page.locator('iframe[title^="LinkedIn post"]')).toHaveAttribute('referrerpolicy', 'no-referrer')
   })
 
+  test('the film stays on this site until asked for', async ({ page }) => {
+    const outside: string[] = []
+    await page.route(/youtube|ytimg|google/, (route) => { outside.push(route.request().url()); return route.abort() })
+    await page.goto('/ideas/spectral-bias')
+    const play = page.getByRole('button', { name: /Play the film/ })
+    test.skip(await play.count() === 0, 'the film has no YouTube id yet')
+    await expect(page.locator('iframe')).toHaveCount(0)
+    expect(outside).toEqual([])
+    await play.click()
+    await expect(page.locator('iframe')).toHaveAttribute('src', /^https:\/\/www\.youtube-nocookie\.com\/embed\/[\w-]{11}\?/)
+  })
+
   test.describe('the function-approximation essay', () => {
     test('is a real article in the page source, with its math as MathML and no external scripts', async ({ request }) => {
       const html = await (await request.get('/ideas/function-approximation')).text()
@@ -130,6 +142,74 @@ test.describe('pages', () => {
       await page.getByRole('link', { name: /Machine learning is function approximation/ }).first().click()
       await expect(page.locator('#c0')).toBeVisible()
       await expect(page.locator('#gpop')).toHaveCount(1)
+      await expect(page.locator('#toc li')).toHaveCount(13)
+    })
+  })
+
+  test.describe('the spectral-bias essay', () => {
+    test('is a real article in the page source, with its results and code', async ({ request }) => {
+      const html = await (await request.get('/ideas/spectral-bias')).text()
+      for (const part of ['A friendly face', '7,141', '<math', 'id="e27"', 'torch.manual_seed']) expect(html).toContain(part)
+      const md = await (await request.get('/ideas/spectral-bias.md')).text()
+      expect(md).toContain('A friendly face')
+    })
+
+    test('runs the race, trains a network and opens an experiment with its code, without errors', async ({ page }) => {
+      const errors: string[] = []
+      page.on('pageerror', e => errors.push(e.message))
+      page.on('console', m => m.type() === 'error' && errors.push(m.text()))
+      await page.emulateMedia({ reducedMotion: 'reduce' }) // the race jumps to its end
+      await page.goto('/ideas/spectral-bias')
+      await expect(page.locator('#toc li')).toHaveCount(19)
+      await page.locator('#b-race').click()
+      await expect(page.locator('#ro-race')).toContainText('passed at step 7,141')
+      await page.locator('#b-lab').click()
+      await expect(page.locator('#ro-lab')).toContainText('big wave learned at', { timeout: 15_000 })
+      await page.locator('#ch1 a[href="#e17"]').click()
+      await expect(page.locator('#e17')).toHaveAttribute('open', '')
+      await page.locator('#e17 details.src > summary').click()
+      await expect(page.locator('#e17 details.src code')).toContainText('import')
+      expect(errors).toEqual([])
+    })
+
+    test('the chapter list stands in the margin on a wide screen, clear of the metadata, and marks the chapter', async ({ page }) => {
+      for (const width of [1100, 1440]) {
+        await page.setViewportSize({ width, height: 900 })
+        await page.goto('/ideas/spectral-bias')
+        const rail = (await page.locator('.rail').boundingBox())!, toc = (await page.locator('#toc').boundingBox())!, text = (await page.locator('#ch0').boundingBox())!
+        expect(toc.y).toBeGreaterThan(rail.y + rail.height)
+        expect(toc.x + toc.width).toBeLessThan(text.x)
+      }
+      await page.locator('#toc a[href="#ch7"]').click()
+      await expect(page.locator('#toc a[href="#ch7"]')).toHaveAttribute('aria-current', 'true')
+      await expect(page.locator('#toc')).toBeInViewport()
+    })
+
+    test('a reader draws a line in the lab and the network learns its slow part', async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      await page.goto('/ideas/spectral-bias')
+      await page.locator('#o-labtarget [data-v="own"]').click()
+      await expect(page.locator('#b-lab')).toBeDisabled()
+      const canvas = page.locator('#c-lab')
+      await canvas.scrollIntoViewIfNeeded()
+      const box = (await canvas.boundingBox())!
+      await page.mouse.move(box.x + 2, box.y + box.height * 0.8)
+      await page.mouse.down()
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height * 0.2, { steps: 10 })
+      await page.mouse.move(box.x + box.width - 2, box.y + box.height * 0.8, { steps: 10 })
+      await page.mouse.up()
+      await page.locator('#b-lab').click()
+      await expect(page.locator('#ro-lab')).toContainText('slow part learned at', { timeout: 15_000 })
+    })
+
+    test('both essays keep their own figures when a reader goes from one to the other', async ({ page }) => {
+      await page.goto('/ideas/function-approximation')
+      await expect(page.locator('#toc li')).toHaveCount(13)
+      await page.getByRole('link', { name: 'ideas', exact: true }).first().click()
+      await page.getByRole('link', { name: /Neural networks learn the slow waves first/ }).first().click()
+      await expect(page.locator('#toc li')).toHaveCount(19)
+      await page.getByRole('link', { name: 'ideas', exact: true }).first().click()
+      await page.getByRole('link', { name: /Machine learning is function approximation/ }).first().click()
       await expect(page.locator('#toc li')).toHaveCount(13)
     })
   })
@@ -211,7 +291,7 @@ test.describe('search engines', () => {
 })
 
 test.describe('accessibility (axe)', () => {
-  for (const path of ['/', '/ideas', '/ideas/function-approximation', '/cv', '/topics/ai', '/topics/internships']) {
+  for (const path of ['/', '/ideas', '/ideas/function-approximation', '/ideas/spectral-bias', '/cv', '/topics/ai', '/topics/internships']) {
     for (const scheme of ['light', 'dark'] as const) {
       test(`${path} (${scheme}) has no serious violations`, async ({ page }) => {
         // The site is light by default; its own theme switch stores the choice under this key.

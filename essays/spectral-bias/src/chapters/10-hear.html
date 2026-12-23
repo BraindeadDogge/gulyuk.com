@@ -1,0 +1,14 @@
+<section class="chapter" id="ch10" data-title="Hear it learn">
+  <h2>Hear it learn</h2>
+  <p>This is a chord of six notes, each one twice as fast as the last. A new network learns it from silence, and you hear whatever it has drawn so far. Which notes will come first?</p>
+  <figure class="figure">
+    <canvas id="c-chord" class="mid" role="img" aria-label="How much of each of the six notes the network has drawn at the chosen step"></canvas>
+    <div class="readout" id="ro-chord"></div>
+    <div class="ctrls">
+      <div class="ctrl"><label for="s-chord"><span>training step</span><output id="s-chordo"></output></label><input id="s-chord" type="range" min="0" max="{{chord_last}}" step="1" value="{{chord_start}}"></div>
+    </div>
+    <div class="row"><button type="button" class="act" id="b-goal">Hear the chord</button><button type="button" class="act" id="b-chord">Hear it learn</button></div>
+    <figcaption>Fig. {{fig}}. All six notes have the same height in the target (<a href="#e6">experiment 6</a>). When you play it, the fast ones are made quieter, so that they do not hurt. The steps speed up as it plays.</figcaption>
+  </figure>
+  <p>Low notes first. The top note took more than forty thousand steps. From the third note up, the order was the same in all five networks. The two lowest notes come almost together.</p>
+</section>

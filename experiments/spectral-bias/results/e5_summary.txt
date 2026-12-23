@@ -1,0 +1,8 @@
+ReLU network + GD (E1, seed 0): k=1 learned at step 105
+ReLU network + GD (E1, seed 0): k=20 learned at step 100000
+linear model, basis sin kx / cos kx: k=1 learned at step 22
+linear model, basis sin kx / cos kx: k=20 learned at step 22
+linear model, basis (sin kx, cos kx) / k: k=1 learned at step 22
+linear model, basis (sin kx, cos kx) / k: k=20 learned at step 9744
+sweep plain: k=1: 22, k=2: 22, k=4: 22, k=8: 22, k=12: 22, k=16: 22, k=20: 22, k=24: 22, k=32: 22, k=40: 22, k=48: 22
+sweep weighted: k=1: 22, k=2: 92, k=4: 383, k=8: 1593, k=12: 3461, k=16: 6610, k=20: 9744, k=24: 14364, k=32: 24100, k=40: 40433, k=48: 59604

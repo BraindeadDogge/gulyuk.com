@@ -55,6 +55,7 @@ useSeoMeta({
     <ul>
       <li><strong><OrgLink name="Railway" /></strong> hosts the website files and the statistics server, and <strong><OrgLink name="Cloudflare" /></strong> provides the domain name service and delivers the site. They act on my behalf under their data processing terms and may keep technical logs, including IP addresses, for security and operation. I do not use those logs for statistics. These providers may process data outside the European Economic Area; where they do, the transfer relies on the safeguards in the processing terms I have accepted with them (standard contractual clauses or the EU–US Data Privacy Framework).</li>
       <li><strong><OrgLink name="LinkedIn" /></strong> is contacted only if you press “Load LinkedIn post”. Until then nothing from <OrgLink name="LinkedIn" /> is loaded. When you do press it, your browser connects to <OrgLink name="LinkedIn" />, which may set cookies and see your IP address; see <OrgLink name="LinkedIn" />’s own privacy policy.</li>
+      <li><strong>YouTube</strong> (Google) is contacted only if you press “Play the film”. Until then nothing from YouTube is loaded. When you do press it, your browser connects to YouTube, which may set cookies and see your IP address; see Google’s own privacy policy.</li>
     </ul>
 
     <h2>What is stored on your device</h2>

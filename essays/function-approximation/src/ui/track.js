@@ -11,7 +11,7 @@
       const io = new IntersectionObserver((es) => {
         if (!es[0].isIntersecting || reached.has(s.id)) return;
         reached.add(s.id);
-        AP.emit('essay-chapter', { idea: 'function-approximation', chapter: s.id });
+        AP.emit('essay-chapter', { idea: AP.idea || 'function-approximation', chapter: s.id });
       }, { rootMargin: '-40% 0px -55% 0px' });
       io.observe(s);
       AP.defer(() => io.disconnect());

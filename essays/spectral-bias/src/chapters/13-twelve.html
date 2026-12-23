@@ -1,0 +1,18 @@
+<section class="chapter" id="ch13" data-title="Twelve points">
+  <h2>Twelve points</h2>
+  <p>What if there is almost no data? Here are twelve points. Connect them.</p>
+  <figure class="figure">
+    <canvas id="c-few" role="img" aria-label="Twelve points. You can draw your own line through them and compare it with the networks, a polynomial and the true curve."></canvas>
+    <div class="readout" id="ro-few" aria-live="polite"></div>
+    <div class="row"><span class="group" id="o-few" role="group" aria-label="Show another answer"><button type="button" data-v="nets" aria-pressed="false">Ten networks</button><button type="button" data-v="poly" aria-pressed="false">A polynomial</button><button type="button" data-v="truth" aria-pressed="false">The true curve</button></span><button type="button" id="b-few">Erase my line</button></div>
+    <figcaption>Fig. {{fig}}. Draw first, then look at the others (<a href="#e7">experiment 7</a>). The polynomial has degree 11 and goes through all twelve points exactly.</figcaption>
+  </figure>
+  <p>The polynomial goes wild. You probably drew something calm, and so did all ten networks. And you are all wrong: the true curve had ripples, and it goes through the same twelve points. When a network does not know, it guesses smooth. So do we.</p>
+  <p>Now give it all the points and wait until it has every ripple. Surely it has understood by now? Look past the edge of the data.</p>
+  <figure class="figure">
+    <canvas id="c-out" class="mid" role="img" aria-label="Five trained networks inside the range of the data, where they follow every ripple, and outside it, where they do not"></canvas>
+    <div class="row" id="o-out" role="group" aria-label="Which networks"><button type="button" data-v="relu">ReLU</button><button type="button" data-v="tanh">tanh</button><button type="button" data-v="waves">Ready-made waves</button></div>
+    <figcaption>Fig. {{fig}}. Five networks of each kind, trained only in the middle part (<a href="#e7">experiment 7</a>).</figcaption>
+  </figure>
+  <p>It has not. Out there almost no bends are left, so a ReLU network just goes on, almost straight. A tanh network flattens out. With ready-made waves you get wiggles, but not the right ones.</p>
+</section>

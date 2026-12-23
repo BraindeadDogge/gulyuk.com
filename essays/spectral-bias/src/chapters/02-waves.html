@@ -1,0 +1,27 @@
+<section class="chapter" id="ch2" data-title="What a wave is">
+  <h2>What a wave is</h2>
+  <p>Count how many waves fit across the picture. That is the <strong>frequency</strong>, and your ears already know it: slow waves are low notes, fast waves are high ones.</p>
+  <figure class="figure">
+    <canvas id="c-mix" class="mid" role="img" aria-label="A slow wave, a fast wave and their sum"></canvas>
+    <div class="readout" id="ro-mix" aria-live="polite"></div>
+    <p class="legend"><span class="c-net">Slow wave</span> · <span class="c-fast">fast wave</span> · <b>their sum</b></p>
+    <div class="ctrls">
+      <div class="ctrl"><label for="s-mixk"><span>frequency of the fast wave</span><output id="s-mixko"></output></label><input id="s-mixk" type="range" min="2" max="30" step="1" value="20"></div>
+      <div class="ctrl"><label for="s-mixa"><span>its height</span><output id="s-mixao"></output></label><input id="s-mixa" type="range" min="0" max="1" step="0.05" value="0.3"></div>
+    </div>
+    <div class="row"><button type="button" class="act" id="b-slow">Hear the slow one</button><button type="button" class="act" id="b-fast">Hear the fast one</button></div>
+    <figcaption>Fig. {{fig}}. With 20 waves at height 0.3 the sum is the target of the race. The sound is quiet, and the fast note rises with the frequency you choose.</figcaption>
+  </figure>
+  <p>Pictures have frequencies too. A soft cheek is made of slow waves. An eyebrow needs fast ones.</p>
+  <p>More than two hundred years ago Joseph Fourier claimed that any curve can be built out of plain waves. Lagrange did not believe him. Fourier was almost right. Even a city skyline can be built this way.</p>
+  <figure class="figure">
+    <canvas id="c-city" class="mid" role="img" aria-label="A city skyline and its copy built from the chosen number of waves"></canvas>
+    <div class="readout" id="ro-city" aria-live="polite"></div>
+    <div class="ctrls">
+      <div class="ctrl"><label for="s-city"><span>waves used</span><output id="s-cityo"></output></label><input id="s-city" type="range" min="1" max="100" step="1" value="10"></div>
+    </div>
+    <div class="row"><button type="button" class="act" id="b-city">Add waves</button></div>
+    <figcaption>Fig. {{fig}}. One wave is a hill. Ten waves give the tallest towers. The sharp corners and the antennas are the last to come, because they need the fastest waves.</figcaption>
+  </figure>
+  <p>So a curve is a recipe: how much of each wave, and where it starts. The list of amounts is called the <strong>spectrum</strong>.</p>
+</section>

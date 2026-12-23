@@ -1,0 +1,95 @@
+/* What the spectral-bias essay adds to essay.css: two named colours, the code blocks and the list of experiments. */
+
+/* From slow to fast: the network and slow waves, the middle, fast waves. AP.hue() blends them, so they stay hex. */
+:root { --net: #2b6c93; --mid: #77508f; --fast: #c2301a; }
+html.dark { --net: #6fc3dd; --mid: #b98ad0; --fast: #ff6b4a; }
+
+.spectral-bias .c-net { color: var(--net); font-weight: 600; }
+.spectral-bias .c-fast { color: var(--fast); font-weight: 600; }
+.spectral-bias .nb { white-space: nowrap; } /* a formula and the full stop after it */
+.spectral-bias .legend b { color: var(--ink); }
+
+.spectral-bias .figure canvas.square { height: min(420px, 92vw); }
+.spectral-bias .figure canvas.mid { height: 280px; }
+.spectral-bias .figure canvas.tall { height: 420px; }
+.spectral-bias .figure canvas.words { height: clamp(96px, 27vw, 222px); }
+.spectral-bias .group { display: inline-flex; flex-wrap: wrap; gap: 0.5rem; }
+.spectral-bias .group + .group, .spectral-bias button + .group, .spectral-bias .group + button { margin-left: 0.75rem; }
+.spectral-bias .readout.prose { font: 1rem/1.5 var(--font-body); color: var(--ink); max-width: var(--measure); min-height: 3em; }
+.spectral-bias .tablewrap table { min-width: min(100%, 34rem); }
+.spectral-bias #t-lab td { font: 0.8125rem/1.4 var(--font-mono); }
+
+/* A button that starts something is filled and carries a triangle. Black is left for the choice that is on. */
+.spectral-bias .act { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; background: var(--net); border-color: var(--net); color: var(--bg); }
+.spectral-bias .act::before { content: ''; flex: none; width: 0.6rem; height: 0.7rem; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.spectral-bias .act.on::before { clip-path: polygon(0 0, 35% 0, 35% 100%, 65% 100%, 65% 0, 100% 0, 100% 100%, 0 100%); }
+@media (hover: hover) { .essay-root.spectral-bias .act:not(:disabled):hover { background: var(--ink); border-color: var(--ink); } } /* on a phone it would stay black after a tap */
+.essay-root.spectral-bias .act:is(:hover, :disabled:hover) { color: var(--bg); }
+
+/* Plots that answer to the pointer. A finger moving up or down still scrolls the page. */
+.spectral-bias canvas.drag { cursor: ew-resize; touch-action: pan-y; }
+.spectral-bias canvas.pen, .spectral-bias #c-few { cursor: crosshair; touch-action: pan-y; }
+
+/* ---------- Contents ---------- */
+/* On a wide screen they stay in the margin while you read, so the page opens with the story. */
+/* Both class names, because essay.css is loaded after this file. */
+
+.essay-root.spectral-bias .contents a { display: block; padding: 0.2rem 0; }
+@media (max-width: 700px) {
+  .essay-root.spectral-bias .contents ol { columns: 2; column-gap: 1rem; padding-left: 2.1rem; font-size: 0.8125rem; line-height: 1.4; }
+  .essay-root.spectral-bias .contents li { break-inside: avoid; }
+  .essay-root.spectral-bias .contents a { padding: 0.45rem 0.6rem 0.45rem 0; }
+}
+@media (min-width: 68.75rem) {
+  .essay-root.spectral-bias { display: grid; grid-template-columns: 11rem minmax(0, 1fr); column-gap: 2.5rem; margin-left: -13.5rem; max-width: calc(var(--wide) + 13.5rem); }
+  .idea:has(.spectral-bias) > .rail { position: relative; z-index: 1; } /* its links stay above the empty part of that grid */
+  /* The margin clears the page's metadata, which starts higher in the same column. */
+  .essay-root.spectral-bias .contents { position: sticky; top: 1.5rem; align-self: start; max-height: calc(100vh - 3rem); overflow-y: auto; margin: 10rem 0 3rem; padding: 0.6rem 0; border-bottom: 0; }
+  .essay-root.spectral-bias .contents ol { columns: 1; padding-left: 2.2rem; font-size: 0.8125rem; line-height: 1.35; }
+  .spectral-bias .essay { grid-column: 2; }
+  /* A margin note stands beside the paragraph it belongs to. */
+  .essay-root.spectral-bias .aside:not(.flat) { margin-top: -4rem; }
+}
+
+/* ---------- Code ---------- */
+
+.spectral-bias .code { margin: 1.4rem 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); }
+.spectral-bias .chapter > .code, .spectral-bias .chapter > pre, .spectral-bias .chapter > details.src { max-width: var(--wide); }
+.spectral-bias .code .row { justify-content: space-between; margin: 0; font: 0.8125rem var(--font-mono); }
+.spectral-bias .code .copy { border-color: transparent; padding: 0 0.4rem; text-decoration: underline; text-underline-offset: 3px; }
+.spectral-bias pre { margin: 0; padding: 0.4rem 0 1rem; border: 0; background: none; overflow: auto; max-height: 34rem; font: 0.8125rem/1.6 var(--font-mono); white-space: pre; tab-size: 4; }
+.spectral-bias pre code { font: inherit; padding: 0; background: none; border: 0; }
+.spectral-bias pre i { font-style: normal; color: var(--muted); }
+.spectral-bias pre b { font-weight: 400; color: var(--net); }
+.spectral-bias pre.out { color: var(--muted); }
+
+/* ---------- The experiments ---------- */
+
+.spectral-bias .experiment { border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
+.spectral-bias .chapter > .experiment { max-width: var(--wide); margin-top: 0; }
+.spectral-bias h3 + .experiment { border-top-color: var(--ink); }
+.spectral-bias .experiment > summary { display: flex; align-items: baseline; gap: 0.75rem; padding: 0.7rem 0; min-height: 44px; cursor: pointer; font-weight: 600; }
+.spectral-bias .experiment > summary::-webkit-details-marker { display: none; }
+.spectral-bias .experiment > summary .n { flex: none; width: 2.6rem; font: 0.8125rem var(--font-mono); color: var(--muted); }
+.spectral-bias .experiment > summary .size { margin-left: auto; font: 0.8125rem var(--font-mono); color: var(--muted); text-align: right; }
+.spectral-bias .experiment > summary:hover, .spectral-bias .experiment[open] > summary { color: var(--accent); }
+.spectral-bias .experiment > :is(p, ul, h4) { max-width: var(--measure); }
+.spectral-bias .experiment img { display: block; width: 100%; max-width: 860px; height: auto; margin: 1.4rem 0; }
+.spectral-bias details.src { margin: 0 0 1rem; }
+.spectral-bias details.src > summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; font: 0.8125rem var(--font-mono); }
+.spectral-bias details.src > summary::before { content: '+'; width: 1.2rem; }
+.spectral-bias details.src[open] > summary::before { content: '−'; }
+.spectral-bias details.src > .code { margin: 0; }
+.spectral-bias li > ul, .spectral-bias li > p, .spectral-bias li > .tablewrap { margin: 0.5rem 0; }
+.spectral-bias code { overflow-wrap: anywhere; }
+.spectral-bias pre code { overflow-wrap: normal; }
+.spectral-bias .refs { font-size: 0.95rem; }
+
+@media (max-width: 700px) {
+  .spectral-bias .figure canvas.mid { height: 240px; }
+  .spectral-bias .figure canvas.tall { height: 520px; }
+  .spectral-bias .group + .group, .spectral-bias button + .group, .spectral-bias .group + button { margin-left: 0; }
+  .spectral-bias .group { flex-basis: 100%; }
+  .spectral-bias .experiment > summary { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); row-gap: 0.1rem; }
+  .spectral-bias .experiment > summary .size { grid-column: 2; margin-left: 0; text-align: left; }
+}

@@ -1,0 +1,14 @@
+ReLU width 128: |K_emp/|K_emp| - K_inf/|K_inf|| per seed [0.2257, 0.1894, 0.2155]
+ReLU width 512: |K_emp/|K_emp| - K_inf/|K_inf|| per seed [0.0735, 0.0598, 0.0859]
+ReLU width 2048: |K_emp/|K_emp| - K_inf/|K_inf|| per seed [0.0186, 0.0338, 0.0296]
+ReLU width 4096: |K_emp/|K_emp| - K_inf/|K_inf|| per seed [0.0423, 0.0188, 0.0498]
+true eigenvalues of the analytic kernel / corner law N*D/(2 pi w^2) at i = 10, 20, 40, 80, 120: 1.325, 1.133, 1.077, 1.111, 1.219; slope of eigenvalue vs index (i=5..80) -2.122
+analytic infinite-width ReLU kernel: slope of lam_k over k=3..40 -1.976, over k=41..120 -1.357
+kink: slope jump on the diagonal D = 0.00884 (min 0.00883, max 0.00884 along x); Rayleigh lam_k / corner law at k = 10, 20: 5.20, 5.26 (constant offset from the interval ends, see docstring)
+relu width 4096 (empirical, /width): slope k=3..40 -1.977, k=41..120 -1.358
+tanh width 4096 (empirical, /width): slope k=3..40 -1.973, k=41..120 -1.357
+control Gaussian exp(-d^2/2), smooth              : Rayleigh slope k=3..40 -2.11; true eigenvalue / largest at ω = 5, 10, 20: 4.2e-04, 7.9e-12, 5.6e-17
+control periodic Gaussian exp(cos d - 1), smooth  : Rayleigh slope k=3..40 -10.93; true eigenvalue / largest at ω = 5, 10, 20: 2.1e-04, 2.2e-10, 4.9e-17
+control Laplace exp(-|d|), corner                 : Rayleigh slope k=3..40 -1.94; true eigenvalue / largest at ω = 5, 10, 20: 5.2e-02, 1.3e-02, 3.1e-03
+control ReLU NTK, infinite width, corner          : Rayleigh slope k=3..40 -1.98; true eigenvalue / largest at ω = 5, 10, 20: 2.1e-03, 4.5e-04, 1.1e-04
+control tanh NTK width 512 (float64)              : Rayleigh slope k=3..40 -1.97; true eigenvalue / largest at ω = 5, 10, 20: 3.7e-07, 5.4e-14, 7.0e-17

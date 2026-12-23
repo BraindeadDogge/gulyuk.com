@@ -1,0 +1,10 @@
+line: push at x=-1.57: mean change there 6.01e-03, largest at x=-3.14, share of the grid moved the same way 100%, moved by more than half as much 51%
+line: push at x=+0.00: mean change there 2.48e-03, largest at x=-3.14, share of the grid moved the same way 100%, moved by more than half as much 100%
+line: push at x=+1.57: mean change there 6.01e-03, largest at x=+3.12, share of the grid moved the same way 100%, moved by more than half as much 48%
+line: request sin 1x -> obtained 31.8342% at that frequency (seeds 23.8375%..45.2893%)
+line: request sin 20x -> obtained 0.0787% at that frequency (seeds 0.0623%..0.1082%)
+circle: push at x=-1.57: mean change there 2.46e-03, largest at x=-1.57, share of the grid moved the same way 100%, moved by more than half as much 100%
+circle: push at x=+0.00: mean change there 2.53e-03, largest at x=+0.00, share of the grid moved the same way 100%, moved by more than half as much 100%
+circle: push at x=+1.57: mean change there 2.41e-03, largest at x=+1.57, share of the grid moved the same way 100%, moved by more than half as much 100%
+circle: request sin 1x -> obtained 5.3740% at that frequency (seeds 3.7963%..7.3099%)
+circle: request sin 20x -> obtained 0.0063% at that frequency (seeds 0.0049%..0.0083%)

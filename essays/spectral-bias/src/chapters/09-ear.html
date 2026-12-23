@@ -1,0 +1,21 @@
+<section class="chapter" id="ch9" data-title="It was growing an ear">
+  <h2>It was growing an ear</h2>
+  <p>Here is a puzzle. If the push stayed as weak as it was at the start, a wave of frequency 16 would need more than a million steps of plain descent. Nine of our ten real networks needed fewer than seventy thousand.</p>
+  <figure class="figure">
+    <canvas id="c-frozen" class="mid" role="img" aria-label="Steps a network that never changes would need, next to the steps real networks needed, for waves 4, 8, 12 and 16"></canvas>
+    <p class="legend">Steps to learn a wave: <b>if the push never changed</b>, calculated for 12 random starts, and <span class="c-net">real networks</span>, 10 for each wave</p>
+    <figcaption>Fig. {{fig}}. For wave 4 the two agree. For wave 16 they are far apart (<a href="#e24">experiment 24</a>). The tenth network at wave 16 fell apart near step 40,000 and never recovered.</figcaption>
+  </figure>
+  <p>So we measured the push again and again during training.</p>
+  <figure class="figure">
+    <canvas id="c-ear" role="img" aria-label="How many times stronger each wave is pushed than at the start, at the chosen training step"></canvas>
+    <div class="readout" id="ro-ear" aria-live="polite"></div>
+    <div class="ctrls">
+      <div class="ctrl"><label for="s-ear"><span>training step</span><output id="s-earo"></output></label><input id="s-ear" type="range" min="0" max="{{ear_last}}" step="1" value="{{ear_start}}"></div>
+    </div>
+    <div class="row"><button type="button" class="act" id="b-ear">Train</button><span class="group" id="o-ear" role="group" aria-label="Learning rule"><button type="button" data-v="gd">Plain descent</button><button type="button" data-v="adam">Adam</button></span></div>
+    <figcaption>Fig. {{fig}}. The push on each wave compared with the start, the middle one of 5 networks (<a href="#e3">experiment 3</a>). The target contains waves 1 and 20 only.</figcaption>
+  </figure>
+  <p>Right at the ripple's own frequency the push becomes almost a thousand times stronger. The network was not just waiting. It was growing an ear for the one note it was missing.</p>
+  <aside class="aside">Theory likes very wide networks, where the push does not change. We went up to 2,048 neurons in a layer, and it still changed a lot (<a href="#e9">experiment 9</a>).</aside>
+</section>

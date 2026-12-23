@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto'
 import { expect, test } from '@playwright/test'
 
 // Every page that visitors can land on, including the 404 page.
-const PAGES = ['/', '/cv', '/ideas', '/ideas/function-approximation', '/privacy', '/legal', '/not-found']
+const PAGES = ['/', '/cv', '/ideas', '/ideas/function-approximation', '/ideas/spectral-bias', '/privacy', '/legal', '/not-found']
 
 // The favicon Nuxt ships in its starter template, which must never be served.
 const NUXT_STARTER_ICO_MD5 = '5c1028350a39fb9e5a9bfbe280326e28'

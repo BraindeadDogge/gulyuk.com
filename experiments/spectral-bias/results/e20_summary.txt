@@ -1,0 +1,5 @@
+k=1: E15 median 33, these 10 nets median 31, kept net 1 with 34
+k=4: E15 median 174, these 10 nets median 161, kept net 6 with 166
+k=8: E15 median 763, these 10 nets median 663, kept net 3 with 707
+k=16: E15 median 5233, these 10 nets median 3811, kept net 0 with 5330
+Fourier features sigma 10, seed 0: k=1 first < 0.1 at 15, k=20 at 27, for good from 39

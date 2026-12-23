@@ -1,0 +1,36 @@
+<section class="chapter" id="ch8" data-title="One little bend">
+  <h2>One little bend</h2>
+  <p>How much weaker the push gets for faster waves depends on one little bend. Every neuron has one. So when we push one point, the answer has a bend too: the top of the tent. Take that tent apart into waves, as we did with the city.</p>
+  <figure class="figure">
+    <canvas id="c-tent" class="small" role="img" aria-label="The answer to one push, a tent, and its copy made of the chosen number of waves"></canvas>
+    <canvas id="c-tent2" class="small" role="img" aria-label="How hard each wave is pushed compared with wave 1, next to the line one over k squared"></canvas>
+    <div class="readout" id="ro-tent" aria-live="polite"></div>
+    <div class="ctrls">
+      <div class="ctrl"><label for="s-tent"><span>waves used</span><output id="s-tento"></output></label><input id="s-tent" type="range" min="1" max="40" step="1" value="5"></div>
+    </div>
+    <div class="row"><button type="button" class="act" id="b-tent">Add waves</button></div>
+    <figcaption>Fig. {{fig}}. The input is on a circle, the tent is the average of 20 networks (<a href="#e24">experiment 24</a>). Lots of bass, hardly any treble.</figcaption>
+  </figure>
+  <p>For fast waves, twice the frequency means a push about four times weaker. On paper that means four times the wait. This is where \(k^2\) comes from.</p>
+  <details class="math"><summary>Math (skippable): why a bend gives 1/k²</summary>
+    <p>Take a function \(g\) on a circle that is smooth except for one bend at <span class="nb">\(0\),</span> where its slope jumps by <span class="nb">\(-D\).</span> Its amount of wave \(k\) is <span class="nb">\(\frac1\pi\int_{-\pi}^{\pi}g(x)\cos kx\,dx\).</span> Integrate by parts once. The ends cancel, because the circle closes:</p>
+    $$\int_{-\pi}^{\pi}g\cos kx\,dx=-\frac1k\int_{-\pi}^{\pi}g'\sin kx\,dx .$$
+    <p>Integrate by parts again, on each side of the bend. Now the jump of \(g'\) does not cancel:</p>
+    $$-\frac1k\int_{-\pi}^{\pi}g'\sin kx\,dx=\frac{D}{k^2}-\frac1{k^2}\int_{-\pi}^{\pi}g''\cos kx\,dx .$$
+    <p>The last integral goes to zero as \(k\) grows, so the bend gives <span class="nb">\(D/k^2\).</span> A smooth function has no jump and falls faster. A function with a jump of its own falls only as <span class="nb">\(1/k\).</span></p>
+    <p>With no fitted number, the size of the jump predicts the true speeds of our ReLU kernel to within 8 to 33% (<a href="#e12">experiment 12</a>). The kernel of tanh has no bend, and at the start it can hardly learn wave 20 at all. It learns it because it changes on the way, which is the next chapter.</p>
+  </details>
+  <p>The law is proved for an ideal network (Basri, Jacobs, Kasten and Kritchman, 2019). Ours breaks almost every condition:</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th scope="col"></th><th scope="col">The theorem</th><th scope="col">Our main network</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Layers</th><td>2</td><td>4</td></tr>
+      <tr><th scope="row">What is trained</th><td>the first layer</td><td>everything</td></tr>
+      <tr><th scope="row">Width</th><td>extremely large</td><td>128</td></tr>
+      <tr><th scope="row">Input</th><td>points on a circle</td><td>a number on a line</td></tr>
+      <tr><th scope="row">Rule</th><td>plain descent, tiny steps</td><td>Adam</td></tr>
+      <tr><th scope="row">Slope p</th><td>2 for high frequencies</td><td>2.31, measured</td></tr>
+    </tbody>
+  </table></div>
+  <p>That is why we measure. When we moved our network towards the theorem (circle, plain rule, 1,024 neurons), the slope was still 2.71. Part of the gap is that the law is about high frequencies, and the waves we used are not that high (<a href="#e19">experiment 19</a>). The rest we cannot fully explain.</p>
+</section>

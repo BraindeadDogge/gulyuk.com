@@ -1,0 +1,26 @@
+<section class="chapter" id="ch4" data-title="The exam">
+  <h2>The exam</h2>
+  <p>Has the network caught a wave yet, and how well? Think of a swing. Push in time with it and the pushes add up. Push at the wrong rhythm and they cancel out.</p>
+  <p>Do the same with a curve. Multiply it by a test wave and add everything up. If that wave is inside, the total grows. If it is not, everything cancels.</p>
+  <figure class="figure">
+    <canvas id="c-exam" class="mid" role="img" aria-label="A curve multiplied by a test wave: the parts that push forward and the parts that push back"></canvas>
+    <canvas id="c-exam2" class="small" role="img" aria-label="The spectrum of the curve: a bar for each wave from 1 to 25"></canvas>
+    <div class="readout" id="ro-exam" aria-live="polite"></div>
+    <p class="legend">Above: <span class="c-net">pushes that help</span> and <span class="c-fast">pushes against</span> · Below: the spectrum, one bar for each test wave</p>
+    <div class="ctrls">
+      <div class="ctrl"><label for="s-exam"><span>test wave</span><output id="s-examo"></output></label><input id="s-exam" type="range" min="1" max="25" step="1" value="1"></div>
+    </div>
+    <div class="row"><button type="button" class="act" id="b-exam">Try every wave</button><span class="group" id="o-exam" role="group" aria-label="Which curve"><button type="button" data-v="target">Target</button><button type="button" data-v="28">Network, step 28</button><button type="button" data-v="3000">Network, step 3,000</button></span></div>
+    <figcaption>Fig. {{fig}}. The target answers to two test waves only, 1 and 20. The network at step 28 answers to wave 1.</figcaption>
+  </figure>
+  <p>A wave counts as <strong>learned</strong> when it is within 10% of its goal. Ten percent of its own size, so the small ripple gets the same exam as the big wave. Being in the wrong place counts as an error too.</p>
+  <p>In code this is two short functions:</p>
+  {{code_error}}
+  <details class="math"><summary>Math (skippable): the exam in symbols</summary>
+    <p>The curve is known at 256 points of one full period, so each wave \(\sin kx\) falls into its own Fourier coefficient:</p>
+    $$c_k(g)=\frac{2}{256}\sum_{j}g(x_j)\,e^{-ikx_j},\qquad E_k=\frac{\lvert c_k(\text{network})-c_k(\text{target})\rvert}{\lvert c_k(\text{target})\rvert}.$$
+    <p>With this scale a wave \(a\sin kx\) has <span class="nb">\(\lvert c_k\rvert=a\).</span> The coefficient is a complex number, and its angle is the position of the wave. Wave \(k\) is learned when <span class="nb">\(E_k&lt;0.1\).</span></p>
+    <p>The 10% is our choice. A stricter exam makes every wave later. <a href="#ch6">Chapter 6</a> lets you change it.</p>
+  </details>
+  <aside class="aside flat">Now and then an error jumps back over 10% for a moment. The race counts the first time a wave passes. The tables of experiments 1 to 14 count the step after which it stays below.</aside>
+</section>

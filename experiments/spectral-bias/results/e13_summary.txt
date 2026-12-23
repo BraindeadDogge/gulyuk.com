@@ -1,0 +1,10 @@
+relu_adam (stays below): slope at thresholds [0.03, 0.05, 0.1, 0.2, 0.3]: [2.05, 2.04, 2.12, 2.38, 2.36]
+relu_adam (first crossing): slope at thresholds [0.03, 0.05, 0.1, 0.2, 0.3]: [2.04, 2.04, 2.12, 2.38, 2.36]
+tanh_adam (stays below): slope at thresholds [0.03, 0.05, 0.1, 0.2, 0.3]: [1.61, 1.78, 1.92, 2.06, 2.08]
+tanh_adam (first crossing): slope at thresholds [0.03, 0.05, 0.1, 0.2, 0.3]: [1.76, 1.83, 1.92, 2.18, 2.1]
+relu_gd (stays below): slope at thresholds [0.03, 0.05, 0.1, 0.2, 0.3]: [1.14, 1.46, 2.22, 2.71, 2.82]
+relu_gd (first crossing): slope at thresholds [0.03, 0.05, 0.1, 0.2, 0.3]: [1.94, 2.31, 2.73, 3.06, 3.04]
+Adam lr 0.0003: k -> median steps {1: 81.0, 2: 183.0, 4: 327.0, 8: 1314.0, 12: 5278.0, 16: 7472.0, 20: nan}; slope 1.90
+Adam lr 0.001: k -> median steps {1: 36.0, 2: 72.0, 4: 206.0, 8: 928.0, 12: 2634.0, 16: 3321.0, 20: 8390.0}; slope 2.04
+Adam lr 0.003: k -> median steps {1: 18.0, 2: 45.0, 4: 163.0, 8: 412.0, 12: 1171.0, 16: 3729.0, 20: 9420.0}; slope 2.20
+Adam lr 0.01: k -> median steps {1: 25.0, 2: 40.0, 4: 163.0, 8: 520.0, 12: 5278.0, 16: 2089.0, 20: 28359.0}; slope 2.57

@@ -1,0 +1,21 @@
+<section class="chapter" id="ch15" data-title="The faces again">
+  <h2>The faces again</h2>
+  <p>Chosen well, such waves helped networks turn ordinary photos into sharp three-dimensional scenes (Mildenhall and colleagues, 2020). So give them to our painter.</p>
+  <figure class="figure">
+    <canvas id="c-two" class="mid" role="img" aria-label="Two networks painting the same picture, one from the bare position, one from ready-made waves, at the same step"></canvas>
+    <div class="readout" id="ro-two" aria-live="polite"></div>
+    <div class="ctrls">
+      <div class="ctrl"><label for="s-two"><span>training step</span><output id="s-twoo"></output></label><input id="s-two" type="range" min="1" max="100" step="1" value="64"></div>
+    </div>
+    <div class="row"><button type="button" class="act" id="b-two">Train both</button></div>
+    <figcaption>Fig. {{fig}}. Two recorded networks of the same size with the same picture and the same number of steps (<a href="#e23">experiment 23</a>).</figcaption>
+  </figure>
+  <p>By step 60 the left one has not even learned to smile. The right one is already furious.</p>
+  <p>We told you there were two faces in this picture. We did not tell you that was everything. Look at the chin.</p>
+  <figure class="figure">
+    <canvas id="c-words" class="words" role="img" aria-label="The bottom of the picture"></canvas>
+    <div class="row" id="o-words" role="group" aria-label="Whose picture"><button type="button" data-v="0">Step 8,000</button><button type="button" data-v="1">Step 20,000</button><button type="button" data-v="2">Step 40,000</button><button type="button" data-v="3">Ready-made waves, step 600</button><button type="button" data-v="4">What they were shown</button></div>
+    <figcaption>Fig. {{fig}}. The strip under the mouth. The two faces are taken away and the contrast is raised, the same way for all five.</figcaption>
+  </figure>
+  <p>At step 8,000 you would have called the picture finished. So the next time a network looks finished, ask what it has not drawn yet.</p>
+</section>
