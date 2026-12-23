@@ -172,6 +172,36 @@ test.describe('pages', () => {
       expect(errors).toEqual([])
     })
 
+    test('the chapter list stands in the margin on a wide screen, clear of the metadata, and marks the chapter', async ({ page }) => {
+      for (const width of [1100, 1440]) {
+        await page.setViewportSize({ width, height: 900 })
+        await page.goto('/ideas/spectral-bias')
+        const rail = (await page.locator('.rail').boundingBox())!, toc = (await page.locator('#toc').boundingBox())!, text = (await page.locator('#ch0').boundingBox())!
+        expect(toc.y).toBeGreaterThan(rail.y + rail.height)
+        expect(toc.x + toc.width).toBeLessThan(text.x)
+      }
+      await page.locator('#toc a[href="#ch7"]').click()
+      await expect(page.locator('#toc a[href="#ch7"]')).toHaveAttribute('aria-current', 'true')
+      await expect(page.locator('#toc')).toBeInViewport()
+    })
+
+    test('a reader draws a line in the lab and the network learns its slow part', async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      await page.goto('/ideas/spectral-bias')
+      await page.locator('#o-labtarget [data-v="own"]').click()
+      await expect(page.locator('#b-lab')).toBeDisabled()
+      const canvas = page.locator('#c-lab')
+      await canvas.scrollIntoViewIfNeeded()
+      const box = (await canvas.boundingBox())!
+      await page.mouse.move(box.x + 2, box.y + box.height * 0.8)
+      await page.mouse.down()
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height * 0.2, { steps: 10 })
+      await page.mouse.move(box.x + box.width - 2, box.y + box.height * 0.8, { steps: 10 })
+      await page.mouse.up()
+      await page.locator('#b-lab').click()
+      await expect(page.locator('#ro-lab')).toContainText('slow part learned at', { timeout: 15_000 })
+    })
+
     test('both essays keep their own figures when a reader goes from one to the other', async ({ page }) => {
       await page.goto('/ideas/function-approximation')
       await expect(page.locator('#toc li')).toHaveCount(13)

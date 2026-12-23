@@ -96,5 +96,8 @@
   // How far wave k of the curve is from wave k of the target, as a share of its height there. Under 0.1 it counts as learned.
   const off = (y, target, k) => { const a = coef(y, k), b = coef(target, k); return Math.hypot(a[0] - b[0], a[1] - b[1]) / Math.hypot(b[0], b[1]); };
 
-  AP.net = { N, X, create, forward, backward, update, step, features, coef, size, off };
+  // The size of all the waves from lo to hi together. Wave 0 is the average height.
+  const band = (y, lo, hi) => { let s = 0; for (let k = lo; k <= hi; k++) s += size(y, k) ** 2; return Math.sqrt(s); };
+
+  AP.net = { N, X, create, forward, backward, update, step, features, coef, size, off, band };
 })(globalThis.AP = globalThis.AP || {});

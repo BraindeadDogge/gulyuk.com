@@ -1,4 +1,4 @@
-<section class="chapter" id="ch0" data-title="Two faces">
+<section class="chapter" id="ch0" data-title="A friendly face">
   <h2>A friendly face</h2>
   <p>A neural network is painting a picture. This is what it had after {{face_start}} steps of training. It looks finished. Press the button and let it run.</p>
   <figure class="figure">
@@ -7,7 +7,7 @@
     <div class="ctrls">
       <div class="ctrl"><label for="s-face"><span>training step</span><output id="s-faceo"></output></label><input id="s-face" type="range" min="0" max="30" step="1" value="18"></div>
     </div>
-    <div class="row"><button type="button" id="b-face">Keep training</button><span class="group" id="o-face" role="group" aria-label="Which picture"><button type="button" data-v="raw">First picture</button><button type="button" data-v="swap">Faces swapped</button></span></div>
+    <div class="row"><button type="button" class="act" id="b-face">Keep training</button><span class="group" id="o-face" role="group" aria-label="Which picture"><button type="button" data-v="raw">First picture</button><button type="button" data-v="swap">Faces swapped</button></span></div>
     <figcaption>Fig. {{fig}}. A recorded run (<a href="#e23">experiment 23</a>, and <a href="#e25">25</a> for the swapped faces). The network gets the position of a point and answers with a brightness. Nobody touched it or the picture while it trained.</figcaption>
   </figure>
   <p>There were two faces in the picture all along. The smile is made of slow, soft shapes. The frown is made of thin, fast lines. The network painted the slow shapes by step {{face_smile}}, and the thin lines only by step {{face_frown}}.</p>

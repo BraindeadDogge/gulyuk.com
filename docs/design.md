@@ -96,6 +96,9 @@ Node 22.22+ or 24.15+, pnpm.
 - **The essays** ("Machine learning is function approximation", "Neural networks learn the slow waves first") are built
   from `essays/<slug>/`. A build step turns the chapters into HTML with MathML (KaTeX) and a plain-text copy for the Markdown and `llms.txt` output;
   the figures are plain browser script, started only on that page.
+- **Reading a long essay.** In the second essay the contents stand in the left margin on a wide screen and mark the current
+  chapter. A button that starts something is filled and has a triangle; an outlined or black one is a choice. Plots that
+  can be dragged also have a slider, for the keyboard.
 - **The experiments** behind the second essay live in `experiments/spectral-bias/`. The page shows their results, plots and
   code from those files, so the page and the repository cannot disagree.
 - **LinkedIn posts** are click-to-load: nothing from LinkedIn runs until the visitor presses the button, and a plain

@@ -14,7 +14,8 @@ AP.chapters.push(function () {
     AP.$('ro-noise').innerHTML = `step <b>${AP.thousands(s[i()])}</b> · distance to the clean wave <b>${d[i()].toFixed(3)}</b> · that is <b>${(d[i()] / d[b]).toFixed(1)}</b> times the best`;
   });
   const redraw = () => { fig.invalidate(); dist.invalidate(); };
-  AP.slider('s-noise', (v) => AP.thousands(tr[which].steps[v]), redraw); AP.play(AP.$('b-noise'), 's-noise', { ms: 9000 });
+  AP.slider('s-noise', (v) => AP.thousands(tr[which].steps[v]), redraw); const halt = AP.play(AP.$('b-noise'), 's-noise', { ms: 9000 });
+  AP.drag(cd, (px, first) => { if (first) halt(); AP.$('s-noise').value = AP.nearest(tr[which].steps, cd._g.at(px)); AP.syncSlider('s-noise'); });
   AP.$('b-best').addEventListener('click', () => { AP.$('s-noise').value = best(Z[which].dist); AP.syncSlider('s-noise'); });
   AP.choice(AP.$('o-noise'), which, (v) => { which = v; AP.syncSlider('s-noise'); });
 });

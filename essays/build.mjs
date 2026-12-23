@@ -59,7 +59,8 @@ export function buildEssay({ root, nums, namespace = 'AP' }) {
     .replace(/\$\$([\s\S]+?)\$\$/g, (m, t) => { formulas++; return mathml(t, true); })
     .replace(/\\\(([\s\S]+?)\\\)/g, (m, t) => { formulas++; return mathml(t, false); });
 
-  const body = read('template.html').replace('<!--CHAPTERS-->', () => chapters);
+  const contents = [...chapters.matchAll(/<section class="chapter" id="([^"]+)" data-title="([^"]+)"/g)].map(([, id, title]) => `<li><a href="#${id}">${title}</a></li>`).join('');
+  const body = read('template.html').replace('<!--CONTENTS-->', () => contents).replace('<!--CHAPTERS-->', () => chapters);
   if (/\{\{\w+\}\}/.test(body)) throw new Error('An unresolved {{token}} is left in the output');
 
   // 3. Script: numerics first, then the figures. It runs in the browser only.

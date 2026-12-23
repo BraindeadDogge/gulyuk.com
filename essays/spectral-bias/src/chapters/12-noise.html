@@ -8,8 +8,8 @@
     <div class="ctrls">
       <div class="ctrl"><label for="s-noise"><span>training step</span><output id="s-noiseo"></output></label><input id="s-noise" type="range" min="0" max="{{noise_last}}" step="1" value="{{noise_best_i}}"></div>
     </div>
-    <div class="row"><button type="button" id="b-noise">Keep training</button><button type="button" id="b-best">Stop in time</button><span class="group" id="o-noise" role="group" aria-label="Input of the network"><button type="button" data-v="plain">Ordinary network</button><button type="button" data-v="waves">Without the bias</button></span></div>
-    <figcaption>Fig. {{fig}}. The curve is one network, the distance is the average of 5 (<a href="#e4">experiment 4</a>). <em>Without the bias</em> means that the input is a set of ready-made waves, see chapter 14.</figcaption>
+    <div class="row"><button type="button" class="act" id="b-noise">Keep training</button><button type="button" id="b-best">Stop in time</button><span class="group" id="o-noise" role="group" aria-label="Input of the network"><button type="button" data-v="plain">Ordinary network</button><button type="button" data-v="waves">Without the bias</button></span></div>
+    <figcaption>Fig. {{fig}}. Drag along the lower plot to choose the moment to stop. The curve is one network, the distance is the average of 5 (<a href="#e4">experiment 4</a>). <em>Without the bias</em> means that the input is a set of ready-made waves, see <a href="#ch14">chapter 14</a>.</figcaption>
   </figure>
   <p>At step {{noise_best}} it has drawn almost the clean wave. The noise is spread over all the frequencies, so almost all of it is faster than our wave, and the network has not got to it yet. Keep going and it learns the noise too: by step 30,000 it is {{noise_ratio}} times further from the clean wave.</p>
   <p>This is one reason an old trick of engineers works: stop the training early. The laziness that hid the ripples also kept out the noise. Take the bias away and even the best moment is worse, {{noise_waves}} away from the clean wave instead of {{noise_plain}}.</p>

@@ -30,6 +30,7 @@ AP.chapters.push(function () {
   // The first figure can switch the shape of the input. The second keeps the bare number, as in experiment 8.
   const all = () => { L = make(false); A = circle ? make(true) : L; one.invalidate(); two.invalidate(); };
   all(); AP.slider('s-push', (v) => 'point ' + (v + 1), one.invalidate); AP.slider('s-ask', (v) => 'wave ' + v, two.invalidate);
+  AP.drag(cv, (px) => { AP.$('s-push').value = cv._g.at(px); AP.syncSlider('s-push'); });
   AP.choice(AP.$('o-push'), 'circle', (v) => { circle = v === 'circle'; all(); });
   AP.$('b-push').addEventListener('click', () => { seed++; all(); });
 });

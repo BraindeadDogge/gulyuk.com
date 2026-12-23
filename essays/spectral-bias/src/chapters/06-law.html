@@ -1,4 +1,4 @@
-<section class="chapter" id="ch6" data-title="The law">
+<section class="chapter" id="ch6" data-title="Twice as fast, five times longer">
   <h2>Twice as fast, five times longer</h2>
   <p>Before we catch the suspect, let us measure what it does. Give each network just one wave, slow or fast, always the same height, and count the steps.</p>
   <figure class="figure">
@@ -11,7 +11,7 @@
     </div>
     <figcaption>Fig. {{fig}}. One dot is one network (<a href="#e15">experiment 15</a>). The line is fitted here, in your browser. Hollow dots are left out: wave 1, and any wave that some network did not learn, because keeping only the lucky ones would make fast waves look easy.</figcaption>
   </figure>
-  <p>On plain axes it looks like a cliff. Squeeze the axes, so that every mark to the right doubles the frequency, and the cliff becomes almost a straight line. That is a <strong>power law</strong>, \(T(k)=C\,k^{p}\), and its slope is \(p\).</p>
+  <p>On plain axes it looks like a cliff. Squeeze the axes, so that every mark to the right doubles the frequency, and the cliff becomes almost a straight line. That is a <strong>power law</strong>, <span class="nb">\(T(k)=C\,k^{p}\),</span> and its slope is <span class="nb">\(p\).</span></p>
   <p>For Adam the slope is {{law_adam}}. Double the frequency and you wait about {{law_double}} times longer. Double it again, and it is five times longer again. For plain descent the slope is {{law_gd}}.</p>
   <div class="tablewrap"><table>
     <thead><tr><th scope="col">Setup</th><th scope="col">Slope p</th><th scope="col">95% interval</th><th scope="col">Waves used</th></tr></thead>
@@ -26,5 +26,5 @@
       <tr><th scope="row">the same, 1,024 neurons wide</th><td>2.71</td><td>2.69 to 2.72</td><td>2 to 10</td></tr>
     </tbody>
   </table></div>
-  <p>You will often read that the time grows as \(k^2\). Our networks do not agree on one number. The slope goes from 1.9 to 3.0 and depends on the rule and on the neuron. What never changes is the order.</p>
+  <p>You will often read that the time grows as <span class="nb">\(k^2\).</span> Our networks do not agree on one number. The slope goes from 1.9 to 3.0 and depends on the rule and on the neuron. What never changes is the order.</p>
 </section>

@@ -11,6 +11,9 @@
     const X = scale(o.x || [0, 1], o.logx, l, W - r), Y = scale(o.y || [0, 1], o.logy, H - b, t);
     c.lineJoin = c.lineCap = 'round';
     const g = { c, W, H, X, Y, l, r, t, b, small: W < 520 };
+    const [x0, x1] = o.x || [0, 1]; // back from pixels to values, for dragging on the plot
+    g.at = (px) => { const u = Math.max(0, Math.min(1, (px - l) / (W - l - r))); return o.logx ? x0 * Math.pow(x1 / x0, u) : x0 + (x1 - x0) * u; };
+    cv._g = g;
     const col = (k) => (k.startsWith('--') ? css(k) : k);
     g.line = (pts, k, w = 2.5, dash) => {
       c.strokeStyle = col(k); c.lineWidth = w; c.setLineDash(dash || []); c.beginPath(); let pen = false;
@@ -42,10 +45,45 @@
   AP.rows = (y) => Array.from(y, (v, i) => [i, v]);
   AP.STEPS = [[1, '1'], [10, '10'], [100, '100'], [1000, '1,000'], [10000, '10,000'], [100000, '100,000']];
 
+  // A start button and its state. It keeps its width, so its neighbours stay in place, and the numbers that run while
+  // it plays are not read out one by one.
+  AP.running = (button, on, label) => {
+    if (on) button.style.minWidth = button.offsetWidth + 'px';
+    button.textContent = label; button.classList.toggle('on', on);
+    const ro = button.closest('.figure').querySelector('.readout'); if (ro) ro.setAttribute('aria-live', on ? 'off' : 'polite');
+  };
+
+  // Dragging on a plot. fn(px, first) gets the place under the pointer in the canvas's own pixels. A finger that moves up
+  // or down scrolls the page and changes nothing. Every plot that uses this also has a slider, for the keyboard.
+  AP.drag = (cv, fn) => {
+    let from = null, on = false;
+    const go = (e) => { fn(e.clientX - cv.getBoundingClientRect().left, !on); on = true; };
+    cv.classList.add('drag');
+    cv.addEventListener('pointerdown', (e) => { if (e.button) return; cv.setPointerCapture(e.pointerId); from = e.clientX; on = false; if (e.pointerType === 'mouse') go(e); });
+    cv.addEventListener('pointermove', (e) => { if (from !== null && (on || Math.abs(e.clientX - from) > 6)) go(e); });
+    cv.addEventListener('pointerup', (e) => { if (from !== null && !on) go(e); from = null; });
+    cv.addEventListener('pointercancel', () => { from = null; });
+  };
+  AP.nearest = (list, v) => list.reduce((b, s, i) => (Math.abs(Math.log((s + 1) / (v + 1))) < Math.abs(Math.log((list[b] + 1) / (v + 1))) ? i : b), 0);
+
+  // Drawing a line with the pointer into `y`, heights from -top to top. fn(done) after every change and at the end of a line.
+  AP.pen = (cv, y, top, fn) => {
+    let last = null;
+    const n = y.length - 1;
+    const put = (e) => {
+      const r = cv.getBoundingClientRect(), g = cv._g, x = Math.round(((e.clientX - r.left - g.l) / (g.W - g.l - g.r)) * n), v = top - ((e.clientY - r.top - g.t) / (g.H - g.t - g.b)) * 2 * top;
+      const [a, w] = last || [x, v], m = Math.max(1, Math.abs(x - a));
+      for (let j = 0; j <= m; j++) { const i = Math.round(a + ((x - a) * j) / m); if (i >= 0 && i <= n) y[i] = Math.max(-top, Math.min(top, w + ((v - w) * j) / m)); }
+      last = [x, v]; fn(false);
+    };
+    const end = () => { if (last) { last = null; fn(true); } };
+    return { down: (e) => { last = null; cv.setPointerCapture(e.pointerId); put(e); }, move: (e) => { if (last) put(e); }, end };
+  };
+
   // Moves a slider from where it is to its end, at a steady pace. The button that starts it also stops it.
   AP.play = (button, slider, o) => {
     const el = AP.$(slider), label = button.textContent; let raf = 0, t0 = 0, from = 0;
-    const stop = () => { cancelAnimationFrame(raf); raf = 0; button.textContent = label; };
+    const stop = () => { cancelAnimationFrame(raf); raf = 0; AP.running(button, false, label); };
     const set = (v) => { el.value = v; AP.syncSlider(slider); };
     const frame = (t) => {
       if (!t0) t0 = t;
@@ -57,9 +95,10 @@
       if (raf) { stop(); return; }
       if (o.start) o.start();
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) { set(el.max); if (o.end) o.end(); return; }
-      from = +el.value >= +el.max ? +(o.from ?? el.min) : +el.value; t0 = 0; button.textContent = 'Pause'; raf = requestAnimationFrame(frame);
+      from = +el.value >= +el.max ? +(o.from ?? el.min) : +el.value; t0 = 0; AP.running(button, true, 'Pause'); raf = requestAnimationFrame(frame);
     });
-    el.addEventListener('pointerdown', stop); AP.defer(stop);
+    for (const t of ['pointerdown', 'keydown']) el.addEventListener(t, stop);
+    AP.defer(stop);
     return stop;
   };
 

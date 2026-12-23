@@ -10,10 +10,10 @@
       <div class="ctrl"><label for="s-guess"><span>my guess</span><output id="s-guesso"></output></label><input id="s-guess" type="range" min="1.5" max="5" step="0.02" value="2.76"></div>
       <div class="ctrl"><label for="s-race"><span>training step</span><output id="s-raceo"></output></label><input id="s-race" type="range" min="0" max="{{race_last}}" step="1" value="{{race_start}}"></div>
     </div>
-    <div class="row"><button type="button" id="b-race">Start the race</button></div>
-    <figcaption>Fig. {{fig}}. One recorded network (<a href="#e17">experiment 17</a>): 3 layers of 128 neurons, 256 points, the Adam rule. The steps on the lower plot grow tenfold from line to line, and the race follows them, so the end is much faster than it looks.</figcaption>
+    <div class="row"><button type="button" class="act" id="b-race">Start the race</button></div>
+    <figcaption>Fig. {{fig}}. One recorded network (<a href="#e17">experiment 17</a>): 3 layers of 128 neurons, 256 points, the Adam rule. On the lower plot you can drag the guess line, or drag anywhere else to move through the training. The steps there grow tenfold from line to line, and the race follows them, so the end is much faster than it looks.</figcaption>
   </figure>
-  <p>The target is a sum of two waves, \(\sin x + 0.3\sin 20x\). The second one wiggles 20 times faster, so a fair first guess is that it takes 20 times longer: about {{race_naive}} steps. It took {{race_ripple}}, or {{race_ratio}} times longer than the big wave.</p>
+  <p>The target is a sum of two waves, <span class="nb">\(\sin x + 0.3\sin 20x\).</span> The second one wiggles 20 times faster, so a fair first guess is that it takes 20 times longer: about {{race_naive}} steps. It took {{race_ripple}}, or {{race_ratio}} times longer than the big wave.</p>
   <p>On a laptop the whole race lasts about three and a half seconds. The order is what matters, and the order does not change when you make the computer faster.</p>
   <details class="math"><summary>Math (skippable): why the loss stands still for a while</summary>
     <p>The network is trained on the mean squared error. For this target it falls quickly to about 0.045 and stays there between roughly steps 100 and 3,000. That number is not random. It is the energy of the missing ripple:</p>

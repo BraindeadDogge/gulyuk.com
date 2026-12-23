@@ -8,16 +8,16 @@
     <div class="ctrls">
       <div class="ctrl"><label for="s-tent"><span>waves used</span><output id="s-tento"></output></label><input id="s-tent" type="range" min="1" max="40" step="1" value="5"></div>
     </div>
-    <div class="row"><button type="button" id="b-tent">Add waves</button></div>
+    <div class="row"><button type="button" class="act" id="b-tent">Add waves</button></div>
     <figcaption>Fig. {{fig}}. The input is on a circle, the tent is the average of 20 networks (<a href="#e24">experiment 24</a>). Lots of bass, hardly any treble.</figcaption>
   </figure>
   <p>For fast waves, twice the frequency means a push about four times weaker. On paper that means four times the wait. This is where \(k^2\) comes from.</p>
   <details class="math"><summary>Math (skippable): why a bend gives 1/k²</summary>
-    <p>Take a function \(g\) on a circle that is smooth except for one bend at \(0\), where its slope jumps by \(-D\). Its amount of wave \(k\) is \(\frac1\pi\int_{-\pi}^{\pi}g(x)\cos kx\,dx\). Integrate by parts once. The ends cancel, because the circle closes:</p>
+    <p>Take a function \(g\) on a circle that is smooth except for one bend at <span class="nb">\(0\),</span> where its slope jumps by <span class="nb">\(-D\).</span> Its amount of wave \(k\) is <span class="nb">\(\frac1\pi\int_{-\pi}^{\pi}g(x)\cos kx\,dx\).</span> Integrate by parts once. The ends cancel, because the circle closes:</p>
     $$\int_{-\pi}^{\pi}g\cos kx\,dx=-\frac1k\int_{-\pi}^{\pi}g'\sin kx\,dx .$$
     <p>Integrate by parts again, on each side of the bend. Now the jump of \(g'\) does not cancel:</p>
     $$-\frac1k\int_{-\pi}^{\pi}g'\sin kx\,dx=\frac{D}{k^2}-\frac1{k^2}\int_{-\pi}^{\pi}g''\cos kx\,dx .$$
-    <p>The last integral goes to zero as \(k\) grows, so the bend gives \(D/k^2\). A smooth function has no jump and falls faster. A function with a jump of its own falls only as \(1/k\).</p>
+    <p>The last integral goes to zero as \(k\) grows, so the bend gives <span class="nb">\(D/k^2\).</span> A smooth function has no jump and falls faster. A function with a jump of its own falls only as <span class="nb">\(1/k\).</span></p>
     <p>With no fitted number, the size of the jump predicts the true speeds of our ReLU kernel to within 8 to 33% (<a href="#e12">experiment 12</a>). The kernel of tanh has no bend, and at the start it can hardly learn wave 20 at all. It learns it because it changes on the way, which is the next chapter.</p>
   </details>
   <p>The law is proved for an ideal network (Basri, Jacobs, Kasten and Kritchman, 2019). Ours breaks almost every condition:</p>

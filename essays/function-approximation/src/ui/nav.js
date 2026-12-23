@@ -4,7 +4,7 @@
   AP.initNav = function () {
     const chapters = [...document.querySelectorAll('section.chapter')];
     const toc = AP.$('toc'), ol = toc.querySelector('ol'), bar = AP.$('bar');
-    chapters.forEach((s) => {
+    if (!ol.children.length) chapters.forEach((s) => {
       const li = document.createElement('li'), a = document.createElement('a');
       a.href = '#' + s.id; a.textContent = s.dataset.title; li.append(a); ol.append(li);
     });
