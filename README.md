@@ -20,8 +20,9 @@
   an automatically drawn share picture for every idea.
 - **A graph as the home page.** Server-rendered SVG with a deterministic layout, so it is already settled when the page
   arrives. The plain list of the same pages is always there too, as the accessible and mobile version.
-- **An interactive essay.** *Machine learning is function approximation*: playable figures that fit curves in the
-  browser, maths rendered as MathML, and a plain-text copy served as Markdown and in `llms.txt`.
+- **Interactive essays.** *Machine learning is function approximation* and *Neural networks learn the slow waves first*:
+  playable figures that train models in the browser, maths rendered as MathML, and a plain-text copy served as Markdown
+  and in `llms.txt`. The second one comes with its [27 experiments](experiments/spectral-bias/), code and results.
 - **A CV** kept in one YAML file, rendered as a page with a print stylesheet and a downloadable PDF.
 - **Made to be found and shared.** Per-idea share cards, JSON-LD, sitemap, RSS, `llms.txt`, and a Markdown copy of
   every page.
@@ -41,10 +42,10 @@ pnpm dev            # http://localhost:3000
 
 | Command | What it does |
 |---|---|
-| `pnpm dev` | Dev server (builds the essay bundle first) |
+| `pnpm dev` | Dev server (builds the essay bundles first) |
 | `pnpm generate` | Static build into `.output/public` |
 | `pnpm test` | Unit tests (Vitest): graph, content schema, taxonomy, analytics logic |
-| `pnpm test:essay` | The essay's own tests (`node:test`) |
+| `pnpm test:essay` | The essays' own tests (`node:test`) |
 | `pnpm generate:test && pnpm test:e2e` | Playwright and axe against the static build, using your installed Chrome |
 | `pnpm taxonomy` | Regenerate the vocabulary tables in [NEW-IDEA-CHECKLIST.md](NEW-IDEA-CHECKLIST.md) |
 | `pnpm cv:pdf` | Rebuild the downloadable CV PDF |
@@ -87,7 +88,8 @@ of publishing a broken page.
 
 A demo is a Vue component in `app/components/content/`. A file named `MyDemo.vue` is used in Markdown as `::my-demo`
 followed by `::` on its own line. Give the root element `class="breakout"` to let it run wider than the text column.
-The essay is the full example: `FunctionApproximationEssay.vue`, built from `essays/function-approximation/`.
+The essays are the full examples: `FunctionApproximationEssay.vue`, built from `essays/function-approximation/`, and
+`SpectralBiasEssay.vue`.
 
 ### Add a LinkedIn post
 
@@ -109,7 +111,8 @@ change, shipping, and clearing the Cloudflare cache.
 | `app/` | Pages, components, composables and plugins (the Nuxt app) |
 | `app/components/OgImage/` | The share-card template |
 | `content/` | `ideas/*.md`, `cv.yml`, `taxonomy.yml` |
-| `essays/function-approximation/` | Source and build of the interactive essay |
+| `essays/` | Source and build of the interactive essays |
+| `experiments/spectral-bias/` | PyTorch code, results and plots behind the spectral-bias essay |
 | `shared/` | Pure, unit-tested logic: graph building, analytics rules, tagline helper |
 | `brand/` | The logo kit and usage rules |
 | `public/` | Icons, web manifest, fonts for share images, the CV PDF |

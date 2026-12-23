@@ -1,0 +1,26 @@
+relu: lam_k = b^T K b for unit sin/cos at k; k=1 418, k=20 0.794, ratio 525.7; log-log slope over k=3..40: -1.99
+tanh: lam_k = b^T K b for unit sin/cos at k; k=1 1.13e+03, k=20 1.28, ratio 881.6; log-log slope over k=3..40: -1.97
+relu GD, k=1: steps to err<0.1 actual 105, NTK-predicted 55
+relu GD, k=20: steps to err<0.1 actual 100000, NTK-predicted nan
+tanh GD, k=1: steps to err<0.1 actual 733, NTK-predicted nan
+tanh GD, k=20: steps to err<0.1 actual nan, NTK-predicted nan
+sweep relu GD k=1: measured [92.0, 71.0, 92.0, 105.0], NTK linear-dynamics 50, 1/lam_k estimate 7
+sweep relu GD k=2: measured [733.0, 201.0, 260.0, 201.0], NTK linear-dynamics 176, 1/lam_k estimate 36
+sweep relu GD k=4: measured [2063.0, 1593.0, 1229.0, 1399.0], NTK linear-dynamics 1381, 1/lam_k estimate 151
+sweep relu GD k=8: measured [9744.0, 9744.0, 9744.0, 9744.0], NTK linear-dynamics 20691, 1/lam_k estimate 596
+sweep relu GD k=12: measured [27428.0, 31216.0, 24100.0, 24100.0], NTK linear-dynamics 615848, 1/lam_k estimate 1522
+sweep relu GD k=16: measured [77204.0, 77204.0, 52372.0, 59604.0], NTK linear-dynamics 6412354, 1/lam_k estimate 2350
+sweep relu GD k=20: measured [35527.0, 87865.0, 24100.0, 14364.0], NTK linear-dynamics nan, 1/lam_k estimate 3710
+sweep relu GD k=24: measured [67836.0, 21175.0, 77204.0, 24100.0], NTK linear-dynamics nan, 1/lam_k estimate 5680
+kernel evolution relu_gd k=1: lam_k(end)/lam_k(init) per seed [4.6, 8.3, 6.2, 5.9, 7.0]
+kernel evolution relu_gd k=8: lam_k(end)/lam_k(init) per seed [136.9, 146.8, 152.4, 135.0, 132.6]
+kernel evolution relu_gd k=20: lam_k(end)/lam_k(init) per seed [758.5, 995.7, 949.9, 759.1, 1002.5]
+kernel evolution relu_gd k=40: lam_k(end)/lam_k(init) per seed [183.5, 309.7, 209.1, 151.9, 202.1]
+kernel evolution relu_adam k=1: lam_k(end)/lam_k(init) per seed [80.2, 71.5, 58.8, 48.9, 38.8]
+kernel evolution relu_adam k=8: lam_k(end)/lam_k(init) per seed [978.9, 929.6, 758.4, 751.8, 626.9]
+kernel evolution relu_adam k=20: lam_k(end)/lam_k(init) per seed [3980.5, 4326.9, 4089.4, 2899.1, 3963.4]
+kernel evolution relu_adam k=40: lam_k(end)/lam_k(init) per seed [1672.8, 1260.7, 1081.6, 1224.0, 1448.4]
+relu init, 10 seeds: slope of lam_k over k=3..40 -1.982 (min -1.991, max -1.973); lam_1/lam_20 [526.0, 453.0, 507.0, 501.0, 519.0, 551.0, 503.0, 456.0, 553.0, 520.0]
+relu: largest NTK eig 1908, 2*eta*lam_max/N = 1.49 (linear GD stable only if < 2)
+tanh init, 10 seeds: slope of lam_k over k=3..40 -1.973 (min -1.974, max -1.970); lam_1/lam_20 [882.0, 824.0, 844.0, 860.0, 871.0, 890.0, 809.0, 812.0, 900.0, 875.0]
+tanh: largest NTK eig 2771, 2*eta*lam_max/N = 2.17 (linear GD stable only if < 2)

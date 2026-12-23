@@ -1,0 +1,8 @@
+relu_adam  k= 1: steps to err<0.1 per seed = [36, 32, 36, 28, 32, 40, 36, 40, 40, 36]
+relu_adam  k=20: steps to err<0.1 per seed = [7472, 5927, 8390, 6655, 7472, 8390, 5927, 7472, 6655, 7472]
+tanh_adam  k= 1: steps to err<0.1 per seed = [51, 36, 45, 40, 40, 36, 45, 45, 40, 45]
+tanh_adam  k=20: steps to err<0.1 per seed = [9420, 11876, 13334, 11876, 11876, 13334, 14972, 13334, 13334, 13334]
+relu_gd    k= 1: steps to err<0.1 per seed = [105, 92, 92, 105, 92, 92, 92, 92, 136, 119]
+relu_gd    k=20: steps to err<0.1 per seed = [100000, nan, nan, nan, nan, nan, nan, nan, 100000, nan]
+tanh_gd    k= 1: steps to err<0.1 per seed = [733, 834, 733, 733, 1080, 733, 733, 733, 834, 733]
+tanh_gd    k=20: steps to err<0.1 per seed = [nan, nan, nan, nan, nan, nan, nan, nan, nan, nan]

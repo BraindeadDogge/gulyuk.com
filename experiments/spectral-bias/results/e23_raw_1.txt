@@ -1,0 +1,1 @@
+e23_raw_1, 10000 steps: first below 0.2: smile 134, frown 2703, words None; last errors [0.047, 0.055, 1.478]; words error when the frown gets below 0.2: 1.94

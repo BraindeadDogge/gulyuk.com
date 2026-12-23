@@ -1,0 +1,1 @@
+gd: params 33409; k=1: first<0.1 at 93, stays<0.1 from 93, first<0.5 at 2; k=20: first<0.1 at nan, stays<0.1 from nan, first<0.5 at nan; err20 at the end 0.961
