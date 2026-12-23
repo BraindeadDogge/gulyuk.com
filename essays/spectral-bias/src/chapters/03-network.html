@@ -1,0 +1,26 @@
+<section class="chapter" id="ch3" data-title="What a network is">
+  <h2>What a network is</h2>
+  <p>Each neuron knows exactly one trick: a straight line with a bend. Add a few neurons together and you get a line with a few bends.</p>
+  <figure class="figure">
+    <canvas id="c-bend" class="mid" role="img" aria-label="The target and the best line made of straight pieces with the chosen number of bends"></canvas>
+    <div class="readout" id="ro-bend" aria-live="polite"></div>
+    <div class="ctrls">
+      <div class="ctrl"><label for="s-bend"><span>bends</span><output id="s-bendo"></output></label><input id="s-bend" type="range" min="1" max="128" step="1" value="8"></div>
+    </div>
+    <div class="row"><button type="button" id="b-bend">Add bends</button></div>
+    <figcaption>Fig. {{fig}}. The best line with that many evenly spaced bends. This is a calculation, not training. It shows what a row of 128 neurons is able to draw.</figcaption>
+  </figure>
+  <p>With 128 bends you can draw every ripple. Our network is bigger still: three layers of 128 neurons and {{weights}} weights. Picture each weight as a little knob.</p>
+  <p>At first every knob is set at random. Then the network checks itself at 256 points and sees how far off it is. It turns every knob a tiny bit in the direction that helps. That is one step. Learning is just this, thousands of times.</p>
+  <p>Nobody told it to begin with the big wave. Here is the whole program. It needs nothing but PyTorch, and it runs in under a minute:</p>
+  {{code_first_run}}
+  <p>This is what it prints. It is a different random start from the race above, with the same order:</p>
+  {{out_first_run}}
+  <details class="math"><summary>Math (skippable): the network and one step</summary>
+    <p>A layer takes a list of numbers \(h\), mixes it and bends it. The bend is \(\mathrm{ReLU}(z)=\max(0,z)\):</p>
+    $$h_{l+1}=\mathrm{ReLU}\big(W_l h_l+b_l\big),\quad l=0,1,2,\qquad f_w(x)=W_3h_3+b_3,\qquad h_0=x .$$
+    <p>All the numbers in \(W_l\) and \(b_l\) together are the weights \(w\). The score is the mean squared error over the points \(x_1,\dots,x_{256}\), and one step of the plainest rule, gradient descent, is</p>
+    $$L(w)=\frac1{256}\sum_{j}\big(f_w(x_j)-y_j\big)^2,\qquad w\leftarrow w-\eta\,\nabla L(w).$$
+    <p>The race uses Adam, which gives every weight its own step size based on its recent gradients.</p>
+  </details>
+</section>

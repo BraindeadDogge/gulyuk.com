@@ -1,0 +1,23 @@
+<section class="chapter" id="ch1" data-title="The race">
+  <h2>The race</h2>
+  <p>To catch it in the act, make everything simpler. No faces, just one line: a place \(x\) goes in, a height comes out. The thin line is the target. The thick one is the network after only {{race_wave}} steps.</p>
+  <p>It has caught the big wave and none of the ripples. How many steps will the ripples take? Set your guess, then start the race.</p>
+  <figure class="figure">
+    <canvas id="c-race" class="mid" role="img" aria-label="The target curve, a big wave with twenty small ripples, and the network's curve at the chosen step"></canvas>
+    <canvas id="c-race2" class="small" role="img" aria-label="How far the big wave and the ripples are from their goals, step by step, with a line at ten percent"></canvas>
+    <div class="readout" id="ro-race" aria-live="polite"></div>
+    <div class="ctrls">
+      <div class="ctrl"><label for="s-guess"><span>my guess</span><output id="s-guesso"></output></label><input id="s-guess" type="range" min="1.5" max="5" step="0.02" value="2.76"></div>
+      <div class="ctrl"><label for="s-race"><span>training step</span><output id="s-raceo"></output></label><input id="s-race" type="range" min="0" max="{{race_last}}" step="1" value="{{race_start}}"></div>
+    </div>
+    <div class="row"><button type="button" id="b-race">Start the race</button></div>
+    <figcaption>Fig. {{fig}}. One recorded network (<a href="#e17">experiment 17</a>): 3 layers of 128 neurons, 256 points, the Adam rule. The steps on the lower plot grow tenfold from line to line, and the race follows them, so the end is much faster than it looks.</figcaption>
+  </figure>
+  <p>The target is a sum of two waves, \(\sin x + 0.3\sin 20x\). The second one wiggles 20 times faster, so a fair first guess is that it takes 20 times longer: about {{race_naive}} steps. It took {{race_ripple}}, or {{race_ratio}} times longer than the big wave.</p>
+  <p>On a laptop the whole race lasts about three and a half seconds. The order is what matters, and the order does not change when you make the computer faster.</p>
+  <details class="math"><summary>Math (skippable): why the loss stands still for a while</summary>
+    <p>The network is trained on the mean squared error. For this target it falls quickly to about 0.045 and stays there between roughly steps 100 and 3,000. That number is not random. It is the energy of the missing ripple:</p>
+    $$\frac{1}{2\pi}\int_{-\pi}^{\pi}\big(0.3\sin 20x\big)^2dx=\frac{0.3^2}{2}=0.045 .$$
+    <p>So a flat loss does not have to mean that training is over. It can mean that the next wave is still ahead (<a href="#e1">experiment 1</a>).</p>
+  </details>
+</section>

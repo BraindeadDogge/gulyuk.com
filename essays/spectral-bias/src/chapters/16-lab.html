@@ -1,0 +1,23 @@
+<section class="chapter" id="ch16" data-title="Train one yourself">
+  <h2>Train one yourself</h2>
+  <p>This one is not a recording. The network starts at random and trains in your browser, on your processor, when you press the button. Change one thing, train again, and compare.</p>
+  <figure class="figure">
+    <canvas id="c-lab" class="mid" role="img" aria-label="The target and the curve of the network that is training in your browser"></canvas>
+    <canvas id="c-lab2" class="small" role="img" aria-label="How far the big wave and the fast wave are from their goals while the network trains"></canvas>
+    <div class="readout" id="ro-lab"></div>
+    <div class="row"><button type="button" id="b-lab">Train</button><button type="button" id="b-labnew">New random start</button></div>
+    <div class="ctrls">
+      <div class="ctrl"><label for="s-labk"><span>fast wave</span><output id="s-labko"></output></label><input id="s-labk" type="range" min="2" max="20" step="1" value="8"></div>
+      <div class="ctrl"><label for="s-laba"><span>its height</span><output id="s-labao"></output></label><input id="s-laba" type="range" min="0.1" max="1" step="0.1" value="0.3"></div>
+    </div>
+    <div class="row knobs">
+      <span class="group" id="o-labinput" role="group" aria-label="Input"><button type="button" data-v="x">Bare x</button><button type="button" data-v="waves">Ready-made waves</button></span>
+      <span class="group" id="o-labrule" role="group" aria-label="Learning rule"><button type="button" data-v="adam">Adam</button><button type="button" data-v="gd">Plain descent</button></span>
+      <span class="group" id="o-labact" role="group" aria-label="Neuron"><button type="button" data-v="relu">ReLU</button><button type="button" data-v="tanh">tanh</button></span>
+      <span class="group" id="o-labwidth" role="group" aria-label="Neurons in a layer"><button type="button" data-v="32">32 wide</button><button type="button" data-v="64">64 wide</button><button type="button" data-v="128">128 wide</button></span>
+    </div>
+    <div class="tablewrap" id="t-lab" hidden><table><thead><tr><th scope="col">Your run</th><th scope="col">Target</th><th scope="col">Network</th><th scope="col">Big wave, step</th><th scope="col">Fast wave, step</th></tr></thead><tbody></tbody></table></div>
+    <figcaption>Fig. {{fig}}. 3 layers, 128 points, checked every 10 steps, stopped when both waves are learned or at 20,000 steps. It is a smaller cousin of the network in the race, so its numbers differ from ours.</figcaption>
+  </figure>
+  <p>Try to break the order. Make the fast wave faster, or taller, or take a wider network. Then switch to ready-made waves.</p>
+</section>

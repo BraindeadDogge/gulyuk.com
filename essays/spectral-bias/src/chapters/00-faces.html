@@ -1,0 +1,26 @@
+<section class="chapter" id="ch0" data-title="Two faces">
+  <h2>A friendly face</h2>
+  <p>A neural network is painting a picture. This is what it had after {{face_start}} steps of training. It looks finished. Press the button and let it run.</p>
+  <figure class="figure">
+    <canvas id="c-face" class="square" role="img" aria-label="The picture a neural network has painted so far. First a smiling face, later a frowning one."></canvas>
+    <div class="readout" id="ro-face" aria-live="polite"></div>
+    <div class="ctrls">
+      <div class="ctrl"><label for="s-face"><span>training step</span><output id="s-faceo"></output></label><input id="s-face" type="range" min="0" max="30" step="1" value="18"></div>
+    </div>
+    <div class="row"><button type="button" id="b-face">Keep training</button><span class="group" id="o-face" role="group" aria-label="Which picture"><button type="button" data-v="raw">First picture</button><button type="button" data-v="swap">Faces swapped</button></span></div>
+    <figcaption>Fig. {{fig}}. A recorded run (<a href="#e23">experiment 23</a>, and <a href="#e25">25</a> for the swapped faces). The network gets the position of a point and answers with a brightness. Nobody touched it or the picture while it trained.</figcaption>
+  </figure>
+  <p>There were two faces in the picture all along. The smile is made of slow, soft shapes. The frown is made of thin, fast lines. The network painted the slow shapes by step {{face_smile}}, and the thin lines only by step {{face_frown}}.</p>
+  <p>Maybe it just likes smiling? Press <em>Faces swapped</em>: a soft frown and a thin smile. It frowns first, in all three networks we trained.</p>
+  <p>Your eye does the same thing. Take the picture apart, then move away from it.</p>
+  <figure class="figure">
+    <canvas id="c-parts" class="square" role="img" aria-label="The picture the network was shown, whole or only its slow or fast waves, at a chosen size."></canvas>
+    <div class="readout" id="ro-parts"></div>
+    <div class="ctrls">
+      <div class="ctrl"><label for="s-parts"><span>your distance</span><output id="s-partso"></output></label><input id="s-parts" type="range" min="0" max="100" step="1" value="0"></div>
+    </div>
+    <div class="row" id="o-parts" role="group" aria-label="Which part of the picture"><button type="button" data-v="0">Whole picture</button><button type="button" data-v="1">Slow waves only</button><button type="button" data-v="2">Fast waves only</button></div>
+    <figcaption>Fig. {{fig}}. The finished picture is a frown up close and a smile from far away: at a small size the thin lines blur, and only the slow waves are left. Pictures like this are called hybrid images (Oliva, Torralba and Schyns, 2006).</figcaption>
+  </figure>
+  <p>This habit has a name, <strong>spectral bias</strong>: neural networks tend to learn the slow waves first. On this page you can watch it, measure it, find where it comes from and switch it off. Every trained network you see is a recorded run, and the <a href="#ch17">code and all the results</a> are at the end, ready to run on your own computer.</p>
+</section>

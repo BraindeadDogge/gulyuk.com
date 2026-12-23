@@ -1,0 +1,12 @@
+{
+  "numerics": ["data.json", "../../function-approximation/src/core/rng.js", "state.js", "fit/net.js", "ui/python.js"],
+  "ui": [
+    "../../function-approximation/src/ui/plot.js", "../../function-approximation/src/ui/figure.js", "ui/chart.js", "../../function-approximation/src/ui/nav.js", "../../function-approximation/src/ui/track.js",
+    "chapters/a-faces.js", "chapters/b-race.js", "chapters/c-waves.js", "chapters/d-bends.js", "chapters/e-exam.js", "chapters/f-suspects.js", "chapters/g-law.js", "chapters/h-push.js", "chapters/i-bend.js",
+    "chapters/j-ear.js", "chapters/k-hear.js", "chapters/l-wall.js", "chapters/m-noise.js", "chapters/n-few.js", "chapters/o-ready.js", "chapters/p-lab.js", "chapters/q-code.js", "main.js"
+  ],
+  "chapters": [
+    "00-faces.html", "01-race.html", "02-waves.html", "03-network.html", "04-exam.html", "05-suspects.html", "06-law.html", "07-push.html", "08-bend.html", "09-ear.html",
+    "10-hear.html", "11-wall.html", "12-noise.html", "13-twelve.html", "14-switch.html", "15-faces-again.html", "16-lab.html", "17-experiments.html", "18-limits.html"
+  ]
+}

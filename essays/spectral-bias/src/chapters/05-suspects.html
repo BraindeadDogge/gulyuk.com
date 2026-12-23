@@ -1,0 +1,13 @@
+<section class="chapter" id="ch5" data-title="The suspects">
+  <h2>The suspects</h2>
+  <p>Who is slowing the ripple down? Line up the suspects and change one thing at a time. Every dot is one trained network.</p>
+  <figure class="figure">
+    <canvas id="c-sus" class="strip" role="img" aria-label="When each network learned the big wave and the ripple, for the chosen change"></canvas>
+    <div class="readout prose" id="ro-sus" aria-live="polite"></div>
+    <p class="legend">Step at which <span class="c-net">the big wave</span> and <span class="c-fast">the ripple</span> were learned · “never” means not within the steps we gave it</p>
+    <div class="row" id="o-sus" role="group" aria-label="What to change"><button type="button" data-v="size">Size</button><button type="button" data-v="luck">Luck</button><button type="button" data-v="height">Ripple height</button><button type="button" data-v="rule">Learning rule</button><button type="button" data-v="depth">Depth</button><button type="button" data-v="pace">Step size</button><button type="button" data-v="bend">Shape of a neuron</button><button type="button" data-v="start">Random start</button></div>
+    <figcaption>Fig. {{fig}}. {{suspects_n}} networks from experiments <a href="#e1">1</a>, <a href="#e5">5</a>, <a href="#e10">10</a>, <a href="#e11">11</a>, <a href="#e13">13</a>, <a href="#e14">14</a>, <a href="#e16">16</a>, <a href="#e22">22</a> and <a href="#e26">26</a>.</figcaption>
+  </figure>
+  <p>It is not the size, not the luck and not the height. The learning rule alone does not do it either: a machine without neurons, just a row of waves with a knob on each, learned every wave we asked for in the same 22 steps, from wave 1 to wave 48. What is left is the way the neurons work together.</p>
+  <aside class="aside">Size is not innocent in every way. We kept the step size, and a wider network then moves more in one step, so part of the gain comes from there.</aside>
+</section>

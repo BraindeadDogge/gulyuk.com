@@ -22,7 +22,7 @@ the ideas) as the home page.
 | Graph | `d3-force` (only), plain CSS custom properties |
 | Hosting | `nuxt generate` to static files, served by Caddy in a container on Railway behind Cloudflare |
 | Statistics | self-hosted Umami, cookieless (see [analytics.md](analytics.md)) |
-| Tests | Vitest, `node:test` (the essay), Playwright with axe |
+| Tests | Vitest, `node:test` (the essays), Playwright with axe |
 
 Node 22.22+ or 24.15+, pnpm.
 
@@ -93,11 +93,15 @@ Node 22.22+ or 24.15+, pnpm.
 
 ## Interactive essays and embeds
 
-- **The essay** ("Machine learning is function approximation") is built from `essays/function-approximation/`. A build
-  step turns the chapters into HTML with MathML (KaTeX) and a plain-text copy for the Markdown and `llms.txt` output;
+- **The essays** ("Machine learning is function approximation", "Neural networks learn the slow waves first") are built
+  from `essays/<slug>/`. A build step turns the chapters into HTML with MathML (KaTeX) and a plain-text copy for the Markdown and `llms.txt` output;
   the figures are plain browser script, started only on that page.
+- **The experiments** behind the second essay live in `experiments/spectral-bias/`. The page shows their results, plots and
+  code from those files, so the page and the repository cannot disagree.
 - **LinkedIn posts** are click-to-load: nothing from LinkedIn runs until the visitor presses the button, and a plain
   link is the fallback.
+- **The film** (`::youtube-embed`) works the same way: a picture from this site first, YouTube only after the press. While
+  its `id` is empty, the page shows nothing in that place.
 
 ## SEO and sharing
 
@@ -130,7 +134,7 @@ Comments, a newsletter, a CMS, translations, WebGL, and client-side search.
 ## Testing
 
 - **Vitest:** graph building and layout, the content schema, the taxonomy, the analytics logic and the tagline helper.
-- **`node:test`:** the essay's numerics and its build.
+- **`node:test`:** the essays' numerics and their builds.
 - **Playwright and axe, against the static build:** smoke tests (home, the graph toggle, an idea, the CV, links with
   JavaScript off), icons and share cards, and the analytics events against a stub collector. The build fails on invalid
   frontmatter.

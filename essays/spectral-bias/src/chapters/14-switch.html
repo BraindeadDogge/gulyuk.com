@@ -1,0 +1,22 @@
+<section class="chapter" id="ch14" data-title="Switch it off">
+  <h2>Can we switch it off?</h2>
+  <p>Remember the fast squares that lit up at once? More than half of them got a different input. Instead of the bare position \(x\), they got a set of ready-made waves of \(x\). The rest have neurons shaped like a sine wave.</p>
+  <p>Both work. With ready-made waves around frequency 10 the big wave and the ripples both come by step {{ready_10}}. Then why not always do that? Hide half of the points and see what the network draws between the ones it can see.</p>
+  <figure class="figure">
+    <canvas id="c-ready" role="img" aria-label="A network trained on half of the points, drawn through the points it saw and the points that were hidden"></canvas>
+    <div class="readout" id="ro-ready" aria-live="polite"></div>
+    <p class="legend"><b>Points it saw</b> · <span class="c-fast">hidden points</span> · <span class="c-net">the network after 20,000 steps</span></p>
+    <div class="ctrls">
+      <div class="ctrl"><label for="s-ready"><span>frequency we hand it</span><output id="s-readyo"></output></label><input id="s-ready" type="range" min="0" max="5" step="1" value="3"></div>
+    </div>
+    <div class="row" id="o-ready" role="group" aria-label="How the waves get in"><button type="button" data-v="waves">Waves at the input</button><button type="button" data-v="sine">Sine neurons</button></div>
+    <figcaption>Fig. {{fig}}. 128 of 256 points are shown to the network (<a href="#e4">experiments 4</a> and <a href="#e11">11</a>). Steps and errors are the middle of 5 networks. The steps were counted with all the points.</figcaption>
+  </figure>
+  <p>With the right waves the network guesses the hidden points almost perfectly. Move the slider up to 100. It still hits every point it can see, and between them it draws garbage. A flat line would have done better.</p>
+  <p>So the bias is not a bug to remove. It is a guess about the world, that the world is mostly smooth. Ready-made waves let you change the guess, and then the guess has to be right.</p>
+  <details class="math"><summary>Math (skippable): what the ready-made waves are</summary>
+    <p>Take 64 random frequencies \(b_j\), normally distributed around zero with spread \(\sigma\), and give the network</p>
+    $$\gamma(x)=\big(\sin b_1x,\cos b_1x,\ \dots,\ \sin b_{64}x,\cos b_{64}x\big)$$
+    <p>instead of \(x\). These are random Fourier features (Tancik and colleagues, 2020). The slider sets \(\sigma\). A network with sine neurons, \(\sin(\omega_0 z)\) in place of \(\mathrm{ReLU}(z)\), is called SIREN (Sitzmann and colleagues, 2020), and \(\omega_0\) plays the same part as \(\sigma\). Our target is a sum of sines, so this test flatters both.</p>
+  </details>
+</section>

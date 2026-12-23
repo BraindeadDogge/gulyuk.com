@@ -1,0 +1,61 @@
+/* What the spectral-bias essay adds to essay.css: two named colours, the code blocks and the list of experiments. */
+
+/* From slow to fast: the network and slow waves, the middle, fast waves. AP.hue() blends them, so they stay hex. */
+:root { --net: #2b6c93; --mid: #77508f; --fast: #c2301a; }
+html.dark { --net: #6fc3dd; --mid: #b98ad0; --fast: #ff6b4a; }
+
+.spectral-bias .c-net { color: var(--net); font-weight: 600; }
+.spectral-bias .c-fast { color: var(--fast); font-weight: 600; }
+.spectral-bias .legend b { color: var(--ink); }
+
+.spectral-bias .figure canvas.square { height: min(420px, 92vw); }
+.spectral-bias .figure canvas.mid { height: 280px; }
+.spectral-bias .figure canvas.tall { height: 420px; }
+.spectral-bias .figure canvas.words { height: clamp(96px, 27vw, 222px); }
+.spectral-bias .group { display: inline-flex; flex-wrap: wrap; gap: 0.5rem; }
+.spectral-bias .group + .group, .spectral-bias button + .group, .spectral-bias .group + button { margin-left: 0.75rem; }
+.spectral-bias .readout.prose { font: 1rem/1.5 var(--font-body); color: var(--ink); max-width: var(--measure); min-height: 3em; }
+.spectral-bias .tablewrap table { min-width: min(100%, 34rem); }
+.spectral-bias #t-lab td { font: 0.8125rem/1.4 var(--font-mono); }
+
+/* ---------- Code ---------- */
+
+.spectral-bias .code { margin: 1.4rem 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); }
+.spectral-bias .chapter > .code, .spectral-bias .chapter > pre, .spectral-bias .chapter > details.src { max-width: var(--wide); }
+.spectral-bias .code .row { justify-content: space-between; margin: 0; font: 0.8125rem var(--font-mono); }
+.spectral-bias .code .copy { border-color: transparent; padding: 0 0.4rem; text-decoration: underline; text-underline-offset: 3px; }
+.spectral-bias pre { margin: 0; padding: 0.4rem 0 1rem; border: 0; background: none; overflow: auto; max-height: 34rem; font: 0.8125rem/1.6 var(--font-mono); white-space: pre; tab-size: 4; }
+.spectral-bias pre code { font: inherit; padding: 0; background: none; border: 0; }
+.spectral-bias pre i { font-style: normal; color: var(--muted); }
+.spectral-bias pre b { font-weight: 400; color: var(--net); }
+.spectral-bias pre.out { color: var(--muted); }
+
+/* ---------- The experiments ---------- */
+
+.spectral-bias .experiment { border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
+.spectral-bias .chapter > .experiment { max-width: var(--wide); margin-top: 0; }
+.spectral-bias h3 + .experiment { border-top-color: var(--ink); }
+.spectral-bias .experiment > summary { display: flex; align-items: baseline; gap: 0.75rem; padding: 0.7rem 0; min-height: 44px; cursor: pointer; font-weight: 600; }
+.spectral-bias .experiment > summary::-webkit-details-marker { display: none; }
+.spectral-bias .experiment > summary .n { flex: none; width: 2.6rem; font: 0.8125rem var(--font-mono); color: var(--muted); }
+.spectral-bias .experiment > summary .size { margin-left: auto; font: 0.8125rem var(--font-mono); color: var(--muted); text-align: right; }
+.spectral-bias .experiment > summary:hover, .spectral-bias .experiment[open] > summary { color: var(--accent); }
+.spectral-bias .experiment > :is(p, ul, h4) { max-width: var(--measure); }
+.spectral-bias .experiment img { display: block; width: 100%; max-width: 860px; height: auto; margin: 1.4rem 0; }
+.spectral-bias details.src { margin: 0 0 1rem; }
+.spectral-bias details.src > summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; font: 0.8125rem var(--font-mono); }
+.spectral-bias details.src > summary::before { content: '+'; width: 1.2rem; }
+.spectral-bias details.src[open] > summary::before { content: '−'; }
+.spectral-bias details.src > .code { margin: 0; }
+.spectral-bias li > ul, .spectral-bias li > p, .spectral-bias li > .tablewrap { margin: 0.5rem 0; }
+.spectral-bias code { overflow-wrap: anywhere; }
+.spectral-bias pre code { overflow-wrap: normal; }
+.spectral-bias .refs { font-size: 0.95rem; }
+
+@media (max-width: 700px) {
+  .spectral-bias .figure canvas.mid { height: 240px; }
+  .spectral-bias .figure canvas.tall { height: 520px; }
+  .spectral-bias .group + .group, .spectral-bias button + .group, .spectral-bias .group + button { margin-left: 0; }
+  .spectral-bias .experiment > summary { flex-wrap: wrap; }
+  .spectral-bias .experiment > summary .size { margin-left: 3.35rem; text-align: left; }
+}
