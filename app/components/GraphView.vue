@@ -76,17 +76,21 @@ function preferredSide(n: GraphNode) {
   if (n.kind === 'idea' && n.x > (w * 3) / 4) return -1
   return n.x < (hubOf.get(n.id)?.x ?? w / 2) ? -1 : 1
 }
-/** Labels moved to their node's other side because the preferred side had no room (see settleLabels). */
-const flipped = ref(new Set<string>())
+/** Labels moved to their node's other side, or under it, because the preferred side had no room (see settleLabels). */
+type Spot = 'side' | 'other' | 'below'
+const BELOW = 21 // from beside the node to under it, clear of a hub label level with the node
+const moved = ref(new Map<string, Spot>())
 function labelAttrs(n: GraphNode) {
+  const spot = moved.value.get(n.id)
   if (n.kind === 'topic') return { x: 0, y: n.r + 18, 'text-anchor': 'middle' }
-  const side = flipped.value.has(n.id) ? -preferredSide(n) : preferredSide(n)
+  if (spot === 'below') return { x: 0, y: 4 + n.r + BELOW, 'text-anchor': 'middle' }
+  const side = spot === 'other' ? -preferredSide(n) : preferredSide(n)
   return { x: side * (n.r + 10), y: 4, 'text-anchor': side < 0 ? 'end' : 'start' }
 }
 
 /**
  * Labels are written in full, so on a smaller map one can run into another or out of the plate. Measure them as
- * drawn and move each idea or CV label that does to the other side of its node, if it fits there. Hub labels stay put.
+ * drawn and move each idea or CV label that does to the other side of its node, or else under it. Hub labels stay put.
  */
 function settleLabels() {
   if (!svg.value) return
@@ -95,27 +99,36 @@ function settleLabels() {
   type Box = { left: number; right: number; top: number; bottom: number }
   const placed: Box[] = []
   const fits = (b: Box) => b.left >= plate.left && b.right <= plate.right && !placed.some(p => b.left < p.right && p.left < b.right && b.top < p.bottom && p.top < b.bottom)
-  const next = new Set<string>()
+  const next = new Map<string, Spot>()
   const movable = (el: Element) => !el.classList.contains('glabel--topic')
   const labels = [...svg.value.querySelectorAll<SVGTextElement>('text.glabel')].sort((a, b) => Number(movable(a)) - Number(movable(b)))
   for (const el of labels) {
-    const id = el.dataset.id!
-    let box: Box = el.getBoundingClientRect()
-    let onOtherSide = flipped.value.has(id)
+    const n = nodeById.get(el.dataset.id!)!
+    const now = moved.value.get(n.id) ?? 'side'
+    const drawn = el.getBoundingClientRect()
+    let box: Box = drawn
     if (movable(el) && !fits(box)) {
-      // The same label mirrored around its node's centre.
-      const body = el.parentElement!.querySelector('.body')!.getBoundingClientRect()
+      // The same label at the node's other spots, on the scale the map is drawn at.
+      const body = el.parentElement!.querySelector('.shape')!.getBoundingClientRect()
       const cx = body.left + body.width / 2
-      const mirrored = { left: 2 * cx - box.right, right: 2 * cx - box.left, top: box.top, bottom: box.bottom }
-      if (fits(mirrored)) {
-        box = mirrored
-        onOtherSide = !onOtherSide
+      const k = svg.value.getScreenCTM()?.a ?? 1
+      const at = (spot: Spot): Box => {
+        const top = drawn.top + (Number(spot === 'below') - Number(now === 'below')) * (n.r + BELOW) * k
+        const side = spot === 'other' ? -preferredSide(n) : preferredSide(n)
+        const left = spot === 'below' ? cx - drawn.width / 2 : side > 0 ? cx + (n.r + 10) * k : cx - (n.r + 10) * k - drawn.width
+        return { left, right: left + drawn.width, top, bottom: top + drawn.height }
       }
+      const spot = (['side', 'other', 'below'] as const).find(s => s !== now && fits(at(s)))
+      if (spot) {
+        box = at(spot)
+        next.set(n.id, spot)
+      }
+      else next.set(n.id, now)
     }
-    if (onOtherSide) next.add(id)
+    else next.set(n.id, now)
     placed.push(box)
   }
-  flipped.value = next
+  moved.value = next
 }
 
 /** Greedy word wrap for the preview's tagline: SVG text does not wrap by itself. */
@@ -516,6 +529,8 @@ onBeforeUnmount(() => {
 .node.is-active .shape--cv { fill: var(--accent); }
 .node.is-active .shape--idea { stroke: var(--accent); }
 
+/* The reduced-motion rule in main.css would let the new font size in one frame late, and settleLabels would measure the old one. */
+.glabel, .gcaption { transition-property: none; }
 .glabel {
   font: 500 calc(14px / var(--k)) var(--font-ui);
   fill: var(--ink);
