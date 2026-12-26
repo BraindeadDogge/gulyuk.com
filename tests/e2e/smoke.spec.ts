@@ -204,6 +204,14 @@ test.describe('pages', () => {
 
     test('a reader draws a line in the lab and the network learns its slow part', async ({ page }) => {
       await page.emulateMedia({ reducedMotion: 'reduce' })
+      // A busy browser reports several changes at once, oldest first. Every report here starts with a stale "off screen".
+      await page.addInitScript(() => {
+        window.IntersectionObserver = class extends IntersectionObserver {
+          constructor(cb: IntersectionObserverCallback, o?: IntersectionObserverInit) {
+            super((es, io) => cb(es.flatMap(e => [{ target: e.target, isIntersecting: false } as IntersectionObserverEntry, e]), io), o)
+          }
+        }
+      })
       await page.goto('/ideas/spectral-bias')
       await page.locator('#o-labtarget [data-v="own"]').click()
       await expect(page.locator('#b-lab')).toBeDisabled()
