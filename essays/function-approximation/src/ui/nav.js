@@ -33,7 +33,7 @@
     const links = [...ol.querySelectorAll('a')];
     chapters.forEach((s) => {
       const io = new IntersectionObserver((es) => {
-        if (!es[0].isIntersecting) return;
+        if (!es.at(-1).isIntersecting) return;
         links.forEach((a) => a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + s.id)));
         if (!userScrolled) return;
         try { history.replaceState(history.state, '', location.pathname + location.search + '#' + s.id); } catch (err) {}

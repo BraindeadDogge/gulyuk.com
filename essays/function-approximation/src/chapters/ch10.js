@@ -45,7 +45,7 @@ AP.chapters.push(function () {
   });
 
   const io10 = new IntersectionObserver((es) => {
-    if (!es[0].isIntersecting) return;
+    if (!es.at(-1).isIntersecting) return;
     if (!started) { started = true; if (!reduce) setPlaying(true); }
     else if (playing) { cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); }
   });

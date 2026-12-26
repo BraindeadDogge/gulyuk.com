@@ -46,7 +46,8 @@
     const fig = { cv, draw, dirty: true, visible: true };
     fig.invalidate = () => { fig.dirty = true; if (!raf) raf = requestAnimationFrame(frame); };
     const ro = new ResizeObserver(fig.invalidate); ro.observe(cv);
-    const io = new IntersectionObserver((es) => { fig.visible = es[0].isIntersecting; if (fig.visible) fig.invalidate(); }); io.observe(cv);
+    // Several changes can arrive at once, oldest first: only the last one is true now.
+    const io = new IntersectionObserver((es) => { fig.visible = es.at(-1).isIntersecting; if (fig.visible) fig.invalidate(); }); io.observe(cv);
     AP.defer(() => { ro.disconnect(); io.disconnect(); });
     figs.push(fig); fig.invalidate();
     return fig;

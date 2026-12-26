@@ -366,8 +366,8 @@ onMounted(() => {
   try {
     setup()
 
-    const io = new IntersectionObserver(([entry]) => {
-      visible = !!entry?.isIntersecting
+    const io = new IntersectionObserver((entries) => {
+      visible = !!entries.at(-1)?.isIntersecting
       syncLoop()
     })
     io.observe(svg.value!)
