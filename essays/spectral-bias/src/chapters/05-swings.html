@@ -1,0 +1,27 @@
+<section class="chapter" id="ch5" data-title="Twenty-four swings">
+  <h3>Twenty-four swings</h3>
+  <p>How much of each wave has the network caught? Think of a swing. Push in time with it and the pushes add up. Push at the wrong rhythm and they cancel out.</p>
+  <p>Now let the curve do the pushing. Here is one swing for every wave, each with its own rhythm. A dot runs along the curve, and its height is the push that all the swings get at that moment.</p>
+  <figure class="figure">
+    <canvas id="c-exam" class="swings" role="img" aria-label="A curve with a dot running along it, and under it twenty-four swings that the curve pushes, each with its own rhythm"></canvas>
+    <canvas id="c-exam2" class="small" role="img" aria-label="How far each of the twenty-four swings goes: the spectrum of the curve"></canvas>
+    <div class="readout" id="ro-exam" aria-live="polite"></div>
+    <p class="legend">Above: the curve pushes, the shaded part is how far a swing goes now · Below: the same as bars, with the goals dashed</p>
+    <div class="ctrls">
+      <div class="ctrl"><label for="s-exam"><span>how far the dot has run</span><output id="s-examo"></output></label><input id="s-exam" type="range" min="0" max="256" step="1" value="60"></div>
+    </div>
+    <div class="row"><button type="button" class="act" id="b-exam">Push</button><span class="group" id="o-exam" role="group" aria-label="Which curve pushes"><button type="button" data-v="target">Target</button><button type="button" data-v="28">Network, step 28</button><button type="button" data-v="3500">Network, step 3,500</button></span></div>
+    <figcaption>Fig. {{fig}}. Computed in your browser from the curves of the race (<a href="#e17">experiment 17</a>). If a wave is inside the curve, its swing gets going. At the end of the target only two are still swinging: 1 and 20.</figcaption>
+  </figure>
+  <p>A wave counts as <strong>learned</strong> when it is within 10% of its goal. Ten percent of its own size, so the small ripple gets the same exam as the big wave. The right height in the wrong place does not pass.</p>
+  <p>In code this is two short functions:</p>
+  {{code_error}}
+  <details class="math"><summary>Math (skippable): the exam in symbols</summary>
+    <p>Swing number \(k\) obeys \(\ddot s+k^2s=\tfrac{k}{\pi}f(t)\) and starts at rest. When the dot has run over the whole period, the swing goes exactly as far as wave \(k\) is high in <span class="nb">\(f\):</span> to \(\lvert c_k\rvert\) below. A wave with another whole rhythm leaves nothing behind, because \(\int_{-\pi}^{\pi}\sin(mx+\alpha)\sin(nx+\beta)\,dx=0\) for different whole \(m,n\ge1\) and any shifts <span class="nb">\(\alpha,\beta\).</span></p>
+    <p>The curve is known at 256 evenly spaced points of one full period, so each wave \(\sin kx\) falls into its own Fourier coefficient:</p>
+    $$c_k(g)=\frac{2}{256}\sum_{j}g(x_j)\,e^{-ikx_j},\qquad E_k=\frac{\lvert c_k(\text{network})-c_k(\text{target})\rvert}{\lvert c_k(\text{target})\rvert}.$$
+    <p>With this scale a wave \(a\sin kx\) has <span class="nb">\(\lvert c_k\rvert=a\).</span> The coefficient is a complex number, and its angle is the position of the wave. Wave \(k\) is learned when <span class="nb">\(E_k&lt;0.1\).</span></p>
+    <p>The 10% is our choice. A stricter exam makes every wave later. <a href="#ch6">Chapter 6</a> lets you change it.</p>
+  </details>
+  <aside class="aside flat">Now and then an error jumps back over 10% for a moment. The race counts the first time a wave passes. The tables of experiments 1 to 14, except 6, count the step after which it stays below.</aside>
+</section>

@@ -1,0 +1,8 @@
+relu: one GD step removes 30.643% of the error at k=1 (seeds: min 22.546%, max 42.640%); at that rate learning (err<0.1) takes ~8 steps
+relu: one GD step removes -4.343% of the error at k=20 (seeds: min -5.726%, max -3.089%); at that rate learning (err<0.1) takes ~-53 steps
+relu: pull ratio k=1 / k=20 = -7
+relu isolated pull: k=1 33.86%, k=20 0.0819%, ratio 413; log-log slope k=3..40 -2.06; steps to learn k=20 at that rate ~2812
+tanh: one GD step removes 135.372% of the error at k=1 (seeds: min 108.888%, max 154.006%); at that rate learning (err<0.1) takes ~2 steps
+tanh: one GD step removes -14.930% of the error at k=20 (seeds: min -16.707%, max -11.595%); at that rate learning (err<0.1) takes ~-15 steps
+tanh: pull ratio k=1 / k=20 = -9
+tanh isolated pull: k=1 142.10%, k=20 0.1684%, ratio 844; log-log slope k=3..40 -2.07; steps to learn k=20 at that rate ~1367

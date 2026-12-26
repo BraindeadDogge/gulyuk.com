@@ -1,0 +1,1 @@
+raw seed 0: error < 0.5: slow part at step 64, fast part at 1233; error < 0.3: slow part at step 132, fast part at 1998; error < 0.2: slow part at step 158, fast part at 3438; when the slow part gets below 0.2 (step 158), the fast part is still at 0.99

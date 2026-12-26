@@ -6,7 +6,7 @@ git-ignored planning notes (`docs/superpowers/`, `.claude/`): everything that st
 
 ## What this is
 
-gulyuk.com: a personal site (CV, "ideas" notes, an interactive essay on function approximation, a graph home page).
+gulyuk.com: a personal site (CV, "ideas" notes, interactive essays on function approximation and spectral bias, a graph home page).
 Nuxt 4 + Nuxt Content 3, generated to static files, served by Caddy in a container on Railway behind Cloudflare.
 The owner is Grigory Gulyuk. Pushing to `main` redeploys the site.
 
@@ -15,11 +15,11 @@ The owner is Grigory Gulyuk. Pushing to `main` redeploys the site.
 | Command | Use |
 |---|---|
 | `pnpm install` | Install (Node 22.22+ or 24.15+, pnpm 10) |
-| `pnpm dev` | Dev server on port 3000 (builds the essay bundle first) |
+| `pnpm dev` | Dev server on port 3000 (builds the essay bundles first) |
 | `pnpm generate` | Static build into `.output/public` |
 | `pnpm generate:test` | Same, with a stub analytics collector address baked in. **The e2e suite needs this build.** |
 | `pnpm test` | Vitest unit tests |
-| `pnpm test:essay` | The essay's `node:test` suite |
+| `pnpm test:essay` | The essays' `node:test` suites |
 | `pnpm test:e2e` | Playwright + axe against the static build (installed Chrome, one worker, starts its own servers) |
 | `pnpm taxonomy` | Regenerate the vocabulary tables in `NEW-IDEA-CHECKLIST.md` (tests fail if it is stale) |
 | `pnpm cv:pdf` | Rebuild the committed CV PDF (needs Chrome) |
@@ -34,8 +34,12 @@ The owner is Grigory Gulyuk. Pushing to `main` redeploys the site.
 - `app/` pages, components, composables, plugins. `app/components/OgImage/Idea.takumi.vue` is the share-card template.
 - `content/ideas/*.md` the notes; `content/taxonomy.yml` the fixed vocabulary; `content/cv.yml` the CV;
   `content.config.ts` the schemas (a bad field fails the build).
-- `essays/function-approximation/` the essay: `src/` chapters and figure scripts, `build.mjs` produces `dist/` (HTML with
-  MathML, a script, and a plain-text copy). `pnpm dev/build/generate` run it first.
+- `essays/<slug>/` the interactive essays: `src/` chapters and figure scripts, `build.mjs` produces `dist/` (HTML with
+  MathML, a script, and a plain-text copy) through the shared `essays/build.mjs`. `pnpm dev/build/generate` run it first.
+  Each essay has its own global (`AP`, `SB`), so one never overwrites the other in the single-page app.
+- `experiments/spectral-bias/` the PyTorch code, results and plots behind the spectral-bias essay, runnable after a clone.
+  The essay's build renders `RESULTS.md` on the page and copies the code, the plots and the pictures to
+  `public/spectral-bias/` (generated, not in git). Change the experiments there, never in the copy.
 - `shared/` pure, unit-tested logic: `graph/`, `analytics/` (privacy gate, sanitising, reading progress), `og/` (tagline).
 - `brand/` logo kit; `public/` icons, manifest, `og-image.png`, fonts for share images, the CV PDF.
 - `tests/unit/`, `tests/e2e/` (`stub-umami.mjs` is the fake analytics collector).
@@ -111,5 +115,5 @@ The owner is Grigory Gulyuk. Pushing to `main` redeploys the site.
   public). Revisit if the site starts selling anything.
 - The owner is based in Cyprus (GDPR and the Cyprus ePrivacy law apply). The contact address shown on the site is
   `grigory.gulyuk@gmail.com`.
-- Not done: a licence file for the public repository.
+- Not done: a licence file for the public repository. Only `experiments/spectral-bias/` has one (MIT).
 - The Positronic Robotics start month in `content/cv.yml` (`2026-10`) was inferred from a LinkedIn post; confirm it.

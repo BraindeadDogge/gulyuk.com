@@ -1,0 +1,25 @@
+<section class="chapter" id="ch15" data-title="Faces, scenes and a cat">
+  <h3>Faces, scenes and a cat</h3>
+  <p>Chosen well, such waves helped networks turn ordinary photos into sharp three-dimensional scenes (Mildenhall and colleagues, 2020). So give them to our painter.</p>
+  <figure class="figure">
+    <canvas id="c-two" class="mid" role="img" aria-label="Two networks painting the same picture, one from the bare position, one from ready-made waves, at the same step"></canvas>
+    <div class="readout" id="ro-two" aria-live="polite"></div>
+    <div class="ctrls">
+      <div class="ctrl"><label for="s-two"><span>training step</span><output id="s-twoo"></output></label><input id="s-two" type="range" min="1" max="100" step="1" value="64"></div>
+    </div>
+    <div class="row"><button type="button" class="act" id="b-two">Train both</button></div>
+    <figcaption>Fig. {{fig}}. Two recorded networks of the same size with the same picture and the same number of steps (<a href="#e23">experiment 23</a>).</figcaption>
+  </figure>
+  <p>By step 60 the left one has not even learned to smile. The right one is already furious.</p>
+  <p>The faces were made for this experiment, with a slow layer and a fast one. Does it also happen with a picture that nobody took apart?</p>
+  <figure class="figure">
+    <canvas id="c-cat" class="square" role="img" aria-label="The portrait of a cat that a network has painted so far"></canvas>
+    <div class="readout" id="ro-cat" aria-live="polite"></div>
+    <div class="ctrls">
+      <div class="ctrl"><label for="s-cat"><span>training step</span><output id="s-cato"></output></label><input id="s-cat" type="range" min="0" max="{{cat_last}}" step="1" value="{{cat_start}}"></div>
+    </div>
+    <div class="row"><button type="button" class="act" id="b-cat">Train</button><span class="group" id="o-cat" role="group" aria-label="What to show"><button type="button" data-v="net">The network</button><button type="button" data-v="photo">The photo</button></span></div>
+    <figcaption>Fig. {{fig}}. The first painter again, with the bare position (<a href="#e28">experiment 28</a>). The photo was made by an image generator. The network that paints it is a real recorded run.</figcaption>
+  </figure>
+  <p>First a gray lump, then ears, then stripes. At step 8,000 the cat still has no eyes. Slow waves first, here too.</p>
+</section>

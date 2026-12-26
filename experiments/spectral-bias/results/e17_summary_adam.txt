@@ -1,0 +1,1 @@
+adam: params 33409; k=1: first<0.1 at 28, stays<0.1 from 34, first<0.5 at 4; k=20: first<0.1 at 7141, stays<0.1 from 10942, first<0.5 at 2528; err20 at the end 0.035

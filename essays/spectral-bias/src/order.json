@@ -1,0 +1,13 @@
+{
+  "numerics": ["data.json", "../../function-approximation/src/core/rng.js", "state.js", "fit/net.js", "ui/python.js"],
+  "ui": [
+    "../../function-approximation/src/ui/plot.js", "../../function-approximation/src/ui/figure.js", "ui/chart.js", "../../function-approximation/src/ui/nav.js", "../../function-approximation/src/ui/track.js",
+    "chapters/a-faces.js", "chapters/b-race.js", "chapters/c-waves.js", "chapters/d-bends.js", "chapters/e-exam.js", "chapters/f-suspects.js", "chapters/g-law.js", "chapters/h-push.js", "chapters/i-bend.js", "chapters/j-ear.js",
+    "chapters/k-hear.js", "chapters/l-wall.js", "chapters/m-noise.js", "chapters/n-few.js", "chapters/o-ready.js", "chapters/p-lab.js", "chapters/q-code.js", "chapters/r-sheets.js", "chapters/s-cut.js", "chapters/t-list.js", "chapters/u-cat.js", "main.js"
+  ],
+  "chapters": [
+    "00-faces.html", "01-painter.html", "02-race.html", "03-network.html", "04-waves.html", "05-swings.html", "06-law.html", "07-hear.html",
+    "08-suspects.html", "09-push.html", "10-bend.html", "11-ear.html", "12-wall.html", "13-noise.html", "14-switch.html",
+    "15-painters.html", "16-closer.html", "17-lab.html", "18-twelve.html", "19-experiments.html", "20-limits.html"
+  ]
+}

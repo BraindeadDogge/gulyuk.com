@@ -33,6 +33,15 @@ a change makes stale.
 
 The site does not load anything from LinkedIn until a visitor presses the button on the post.
 
+## Add the film to the spectral bias essay
+
+1. Copy the video id from the YouTube link: the 11 characters after `watch?v=`.
+2. In `content/ideas/spectral-bias.md`, put it between the quotes of `id=""`. If the length changed, update `length`.
+3. Run `pnpm generate:test && pnpm test:e2e`. The test of the player runs as soon as there is an id.
+4. [Ship the change](#ship-the-change).
+
+While the id is empty, the page shows no player.
+
 ## When your job changes
 
 Everything the site says about your work comes from `content/cv.yml`. The site description, the RSS feed, the home
@@ -121,4 +130,5 @@ time and is not committed, so build again before a review.
 | `content/taxonomy.yml` | Topic pages and the graph hubs | Run `pnpm taxonomy`, rebuild the CV PDF |
 | `app/pages/cv.vue`, the print styles, the fonts or the colours | The site | Rebuild the CV PDF |
 | The logo in `brand/` | Nothing | Regenerate the icons and the share picture, as described in [brand/README.md](../brand/README.md) |
-| The essay source in `essays/` | The essay page and its Markdown copy | Ship and purge |
+| An essay's source in `essays/` | The essay page and its Markdown copy | Ship and purge |
+| Code, results or plots in `experiments/spectral-bias/` | The spectral-bias essay and the files it shows | Ship and purge, then clear `/spectral-bias/*` in Cloudflare: `pnpm purge` takes only pages from the sitemap |

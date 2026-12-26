@@ -1,0 +1,31 @@
+<section class="chapter" id="ch16" data-title="Look closer">
+  <h3>Look closer</h3>
+  <p>Go back to the picture from the beginning. The finished one is angry up close. Now move away from it.</p>
+  <figure class="figure">
+    <canvas id="c-parts" class="square" role="img" aria-label="The picture the network was shown, whole or only its slow or fast waves, at a chosen size."></canvas>
+    <div class="readout" id="ro-parts"></div>
+    <div class="ctrls">
+      <div class="ctrl"><label for="s-parts"><span>your distance</span><output id="s-partso"></output></label><input id="s-parts" type="range" min="0" max="100" step="1" value="0"></div>
+    </div>
+    <div class="row" id="o-parts" role="group" aria-label="Which part of the picture"><button type="button" data-v="0">Whole picture</button><button type="button" data-v="1">Slow waves only</button><button type="button" data-v="2">Fast waves only</button></div>
+    <figcaption>Fig. {{fig}}. At a small size the thin lines blur, and only the slow waves are left. From far away you are like the network. Pictures like this are called hybrid images (Oliva, Torralba and Schyns, 2006).</figcaption>
+  </figure>
+  <p>We told you there were two faces in this picture. We did not tell you that was everything. So we left the first network running. Look at the chin.</p>
+  <figure class="figure">
+    <canvas id="c-words" class="words" role="img" aria-label="The bottom of the picture"></canvas>
+    <div class="row" id="o-words" role="group" aria-label="Whose picture"><button type="button" data-v="0">Step 8,000</button><button type="button" data-v="1">Step 20,000</button><button type="button" data-v="2">Step 40,000</button><button type="button" data-v="3">Ready-made waves, step 600</button><button type="button" data-v="4">What they were shown</button></div>
+    <figcaption>Fig. {{fig}}. The strip under the mouth. The two faces are taken away and the contrast is raised, the same way for all five.</figcaption>
+  </figure>
+  <p>So the picture was never one picture. It is three, laid over one another. Walk around them.</p>
+  <figure class="figure fly">
+    <div class="stick">
+      <canvas id="c-fly" role="img" aria-label="The picture taken apart into three sheets that stand one behind another: a soft smile in front, the thin lines of a frown behind it, and at the back the words: look closer"></canvas>
+      <p class="legend"><span class="c-net">The smile</span>, learned by step {{face_smile}} · <span class="c-mid">the frown</span>, by step {{face_frown}} · <span class="c-fast">the words</span>, not learned by step 40,000</p>
+      <div class="ctrls">
+        <div class="ctrl"><label for="s-fly"><span>where you stand</span><output id="s-flyo"></output></label><input id="s-fly" type="range" min="0" max="200" step="1" value="0"></div>
+      </div>
+      <figcaption>Fig. {{fig}}. What one network was shown, layer by layer: slow waves in front, fast ones at the back. Learned means less than 20% off. The gaps between the sheets show the order, not the number of steps (<a href="#e23">experiment 23</a>).</figcaption>
+    </div>
+  </figure>
+  <p>At step 8,000 you would have called the picture finished. So if a network smiles at you, look closer.</p>
+</section>

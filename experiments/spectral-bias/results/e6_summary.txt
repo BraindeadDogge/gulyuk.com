@@ -1,0 +1,14 @@
+staircase k= 1: first below 0.1 at steps [17, 17, 24, 17, 19]; strict (never above again) [1148, 896, 46857, 36593, 25254]
+staircase k= 2: first below 0.1 at steps [15, 17, 36, 96, 17]; strict (never above again) [124, 85, 140, 96, 36593]
+staircase k= 4: first below 0.1 at steps [158, 158, 203, 203, 179]; strict (never above again) [36593, 158, 203, 203, 36593]
+staircase k= 8: first below 0.1 at steps [1299, 1148, 1470, 1470, 1470]; strict (never above again) [1299, 1148, 1470, 1470, 1470]
+staircase k=16: first below 0.1 at steps [7336, 10629, 12028, 15402, 7336]; strict (never above again) [7336, 10629, 12028, 15402, 7336]
+staircase k=32: first below 0.1 at steps [46857, 46857, 46857, 46857, 46857]; strict (never above again) [46857, 46857, 46857, 46857, 46857]
+staircase log-log slope of learning time vs k (k>=2): 2.87
+chirp: local frequency  2 (x=-2.87) first below threshold at [188.0, 188.0, 131.0, 269.0, 188.0]; strict [7553.0, 10796.0, 3697.0, 3697.0, 3697.0]
+chirp: local frequency  5 (x=-2.09) first below threshold at [269.0, 269.0, 188.0, 269.0, 212.0]; strict [7553.0, 10796.0, 3697.0, 3697.0, 212.0]
+chirp: local frequency 10 (x=-0.79) first below threshold at [341.0, 384.0, 212.0, 433.0, 188.0]; strict [433.0, 24844.0, 3697.0, 3697.0, 22055.0]
+chirp: local frequency 15 (x=+0.52) first below threshold at [550.0, 341.0, 550.0, 698.0, 550.0]; strict [7553.0, 24844.0, 4164.0, 5952.0, 22055.0]
+chirp: local frequency 20 (x=+1.84) first below threshold at [7553.0, 4164.0, 17382.0, 15430.0, 8508.0]; strict [10796.0, 24844.0, 35510.0, 31524.0, nan]
+chirp: local frequency 24 (x=+2.87) first below threshold at [19579.0, 19579.0, 27985.0, nan, nan]; strict [40000.0, 27985.0, 35510.0, nan, nan]
+chirp log-log slope of time vs local frequency (omega>2): 2.03

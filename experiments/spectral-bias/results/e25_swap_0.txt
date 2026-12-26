@@ -1,0 +1,1 @@
+swapped faces, seed 0, 8000 steps: first below 0.2: soft frown 164, thin smile 3071; smile error at the frown 0.98; last errors [0.037, 0.034]

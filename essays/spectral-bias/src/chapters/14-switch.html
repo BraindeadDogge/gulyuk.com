@@ -1,0 +1,37 @@
+<section class="chapter" id="ch14" data-title="Can we switch it off?">
+  <h3>Can we switch it off?</h3>
+  <p>Slow waves first: that is the bias. Remember the fast squares that lit up at once? More than half of them got a different input. Before, the network got one number: the place. Now it gets a whole list: how high each of many ready-made waves is at that place.</p>
+  <figure class="figure">
+    <canvas id="c-list" class="mid" role="img" aria-label="Eight ready-made waves with a line at the chosen place, and next to them the eight numbers the network gets there"></canvas>
+    <div class="readout" id="ro-list"></div>
+    <div class="ctrls">
+      <div class="ctrl"><label for="s-list"><span>the place x</span><output id="s-listo"></output></label><input id="s-list" type="range" min="0" max="255" step="1" value="150"></div>
+    </div>
+    <figcaption>Fig. {{fig}}. An example with eight waves. Drag the line. Our networks got 128 such numbers for each place, with frequencies chosen at random.</figcaption>
+  </figure>
+  <p>The fast waves are already in the list, so the network only has to mix them. Run the race again:</p>
+  <figure class="figure">
+    <canvas id="c-again" class="again" role="img" aria-label="The steps at which five networks learned the big wave and the ripples, with the bare position and with ready-made waves"></canvas>
+    <p class="legend">Learned: <span class="c-net">the big wave</span> · <span class="c-fast">the ripples</span></p>
+    <figcaption>Fig. {{fig}}. One dot is one network, five for each input (<a href="#e4">experiment 4</a>). The ready-made waves have random frequencies with spread 10.</figcaption>
+  </figure>
+  <p>Both waves come by step {{ready_10}}, almost together. The rest of the odd squares have neurons shaped like a sine wave, and that works too.</p>
+  <p>Then why not always do that? Hide half of the points and see what the network draws between the ones it can see.</p>
+  <figure class="figure">
+    <canvas id="c-ready" role="img" aria-label="A network trained on half of the points, drawn through the points it saw and the points that were hidden"></canvas>
+    <div class="readout" id="ro-ready" aria-live="polite"></div>
+    <p class="legend"><b>Points it saw</b> · <span class="c-fast">hidden points</span> · <span class="c-net">the network after 20,000 steps</span></p>
+    <div class="ctrls">
+      <div class="ctrl"><label for="s-ready"><span>frequency we hand it</span><output id="s-readyo"></output></label><input id="s-ready" type="range" min="0" max="5" step="1" value="3"></div>
+    </div>
+    <div class="row" id="o-ready" role="group" aria-label="How the waves get in"><button type="button" data-v="waves">Waves at the input</button><button type="button" data-v="sine">Sine neurons</button></div>
+    <figcaption>Fig. {{fig}}. 128 of 256 points are shown to the network (<a href="#e4">experiments 4</a> and <a href="#e11">11</a>). Steps and errors are the middle of 5 networks. The steps were counted with all the points.</figcaption>
+  </figure>
+  <p>With the right waves the network guesses the hidden points almost perfectly. Move the slider up to 100. It still hits every point it can see, and between them it draws garbage. A flat line would have done better.</p>
+  <p>So the bias is not a bug to remove. It is a guess about the world, that the world is mostly smooth. Ready-made waves let you change the guess, and then the guess has to be right.</p>
+  <details class="math"><summary>Math (skippable): what the ready-made waves are</summary>
+    <p>Take 64 random frequencies <span class="nb">\(b_j\),</span> normally distributed around zero with spread <span class="nb">\(\sigma\),</span> and give the network</p>
+    $$\gamma(x)=\big(\sin b_1x,\cos b_1x,\ \dots,\ \sin b_{64}x,\cos b_{64}x\big)$$
+    <p>instead of <span class="nb">\(x\).</span> These are random Fourier features (Tancik and colleagues, 2020). The slider sets <span class="nb">\(\sigma\).</span> A network with sine neurons, \(\sin(\omega_0 z)\) in place of <span class="nb">\(\mathrm{ReLU}(z)\),</span> is called SIREN (Sitzmann and colleagues, 2020), and \(\omega_0\) plays the same part as <span class="nb">\(\sigma\).</span> Our target is a sum of sines, so this test flatters both.</p>
+  </details>
+</section>

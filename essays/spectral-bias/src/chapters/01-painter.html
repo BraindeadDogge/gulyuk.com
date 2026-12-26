@@ -1,0 +1,17 @@
+<section class="chapter" id="ch1" data-title="From a picture to a line">
+  <h3>From a picture to a line</h3>
+  <p>The painter is a <strong>neural network</strong>: a program with {{painter_knobs}} little knobs. Give it a place, and it answers with a brightness. Learning means turning those knobs, a tiny bit at a time, until the answers match the picture.</p>
+  <p>A whole picture is a lot to watch. So cut it along one line and draw the brightness as a height: bright is high, dark is low.</p>
+  <figure class="figure">
+    <canvas id="c-cut" class="square cut" role="img" aria-label="What the network has painted so far, with a horizontal line where the picture is cut"></canvas>
+    <canvas id="c-cut2" class="small" role="img" aria-label="The brightness along the cut, in the picture and in the network's painting"></canvas>
+    <div class="readout" id="ro-cut" aria-live="polite"></div>
+    <div class="ctrls">
+      <!-- the cut stops above the hidden words: chapter 16 shows them --><div class="ctrl"><label for="s-cut"><span>where we cut</span><output id="s-cuto"></output></label><input id="s-cut" type="range" min="12" max="178" step="1" value="94"></div>
+      <div class="ctrl"><label for="s-cutt"><span>training step</span><output id="s-cutto"></output></label><input id="s-cutt" type="range" min="0" max="30" step="1" value="16"></div>
+    </div>
+    <div class="row"><button type="button" class="act" id="b-cut">Keep training</button></div>
+    <figcaption>Fig. {{fig}}. The painter of the first figure (<a href="#e23">experiment 23</a>). You can also press on the picture to cut it there. The heights are read from the pictures on this page.</figcaption>
+  </figure>
+  <p>Now the picture is a curve. Early on, the network has only the slow wave. The sharp teeth of the eyes and the brows come later.</p>
+</section>

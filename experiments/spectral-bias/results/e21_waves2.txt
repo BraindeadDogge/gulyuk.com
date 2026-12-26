@@ -1,0 +1,1 @@
+waves seed 2: error < 0.5: slow part at step 12, fast part at 24; error < 0.3: slow part at step 16, fast part at 38; error < 0.2: slow part at step 20, fast part at 53; when the slow part gets below 0.2 (step 20), the fast part is still at 0.60
