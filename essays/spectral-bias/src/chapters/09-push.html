@@ -1,6 +1,6 @@
-<section class="chapter" id="ch7" data-title="One push">
-  <h2>One push</h2>
-  <p>So why are fast waves slow to learn? Ask the network for a tiny favour: lift the curve at one point. Then let it take one step of training.</p>
+<section class="chapter" id="ch9" data-title="One push">
+  <h3>One push</h3>
+  <p>So watch the neurons work together. Ask the network for a tiny favor: lift the curve at one point. Then let it take one step of training.</p>
   <figure class="figure">
     <canvas id="c-push" class="mid" role="img" aria-label="How the whole curve moves after one training step that asked for a change at a single point"></canvas>
     <div class="readout" id="ro-push" aria-live="polite"></div>
@@ -10,8 +10,8 @@
     <div class="row"><button type="button" id="b-push">New random network</button><span class="group" id="o-push" role="group" aria-label="Shape of the input"><button type="button" data-v="circle">Points on a circle</button><button type="button" data-v="line">Points on a line</button></span></div>
     <figcaption>Fig. {{fig}}. Computed live: your browser holds a random network with 33 thousand weights and takes a real step of plain descent. Drag the arrow. The curve shows the change, scaled so that the largest move is 1. On a circle the right end joins the left one, and the top of the answer is at the push. On a line the ends are free, and one of them can swing even more.</figcaption>
   </figure>
-  <p>The whole curve moves, like a tablecloth. All the points share the same knobs, so when you turn them for one point you move its neighbours too.</p>
-  <p>For a slow wave that is great. The neighbours want to go the same way, and all the little pushes add up. For a fast ripple it is a disaster. This bit wants to go up, its neighbour wants to go down, and the pushes cancel. Ask for a whole wave and see how much of it you get.</p>
+  <p>The whole curve moves, like a tablecloth. All the points share the same knobs. Touch one, and you move them all.</p>
+  <p>For a slow wave that is great. The neighbors want to go the same way, and all the little pushes add up. For a fast ripple it is a disaster. This bit wants to go up, its neighbor wants to go down, and the pushes cancel. Ask for a whole wave and see how much of it you get.</p>
   <figure class="figure">
     <canvas id="c-ask" class="mid" role="img" aria-label="The wave we ask for and the part of it that one training step delivers"></canvas>
     <div class="readout" id="ro-ask" aria-live="polite"></div>
@@ -21,6 +21,7 @@
     <figcaption>Fig. {{fig}}. The same random start, with the bare number \(x\) as input. The average is from <a href="#e8">experiment 8</a>.</figcaption>
   </figure>
   <p>One step gives a third of the slow wave: {{pull_1}} on average. For wave 20 it gives {{pull_20}}, about {{pull_ratio}} times less.</p>
+  <p>That is why the frown came late. Its thin lines pull their neighbors in opposite directions.</p>
   <details class="math"><summary>Math (skippable): the kernel, and why one push moves everything</summary>
     <p>Let \(r=f_w-y\) be the error at the \(N\) points and \(J\) the table of slopes of every output with respect to every weight. One step of size \(\eta\) changes the weights by <span class="nb">\(-\tfrac{2\eta}{N}J^{\top}r\),</span> so to first order the curve changes by</p>
     $$\Delta f=-\frac{2\eta}{N}\,K\,r,\qquad K=JJ^{\top}.$$

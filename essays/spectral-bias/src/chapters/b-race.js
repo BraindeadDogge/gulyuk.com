@@ -1,4 +1,4 @@
-// Chapter 1: one line, one network, two waves.
+// One line, one network, two waves.
 AP.chapters.push(function () {
   const R = AP.track(AP.D.race), err = AP.D.race.err, wave = R.steps.indexOf(28), end = R.steps.indexOf(7141), cv = AP.$('c-race'), ce = AP.$('c-race2');
   const target = Array.from({ length: 1021 }, (_, i) => [i / 4, AP.target(-Math.PI + (2 * Math.PI * i) / 1024)]);

@@ -1,4 +1,4 @@
-// Chapter 12: a clean wave under noise.
+// A clean wave under noise.
 AP.chapters.push(function () {
   const Z = AP.D.noise, cv = AP.$('c-noise'), cd = AP.$('c-noise2'), y = Z.y, tr = { plain: AP.track(Z.plain), waves: AP.track(Z.waves) }; let which = 'plain';
   const i = () => +AP.$('s-noise').value, best = (d) => d.indexOf(Math.min(...d));

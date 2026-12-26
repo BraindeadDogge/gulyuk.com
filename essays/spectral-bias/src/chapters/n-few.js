@@ -1,4 +1,4 @@
-// Chapter 13: twelve points, your line, theirs, the truth. Then past the edge of the data.
+// Twelve points, your line, theirs, the truth. Then past the edge of the data.
 AP.chapters.push(function () {
   const F = AP.D.few, cv = AP.$('c-few'), y = Array.from(AP.xs, AP.target), lo = F.idx[0], hi = F.idx[11], mine = new Array(256).fill(null), on = { nets: false, poly: false, truth: false };
   const travel = () => { let s = 0, prev = null, n = 0; for (let i = lo; i <= hi; i++) if (mine[i] !== null) { if (prev !== null) s += Math.abs(mine[i] - prev); prev = mine[i]; n++; } return n > (hi - lo) * 0.8 ? s : null; };

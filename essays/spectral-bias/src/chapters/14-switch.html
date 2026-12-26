@@ -1,7 +1,22 @@
 <section class="chapter" id="ch14" data-title="Can we switch it off?">
-  <h2>Can we switch it off?</h2>
-  <p>Remember the fast squares that lit up at once? More than half of them got a different input. Instead of the bare position <span class="nb">\(x\),</span> they got a set of ready-made waves of <span class="nb">\(x\).</span> The rest have neurons shaped like a sine wave.</p>
-  <p>Both work. With ready-made waves around frequency 10 the big wave and the ripples both come by step {{ready_10}}. Then why not always do that? Hide half of the points and see what the network draws between the ones it can see.</p>
+  <h3>Can we switch it off?</h3>
+  <p>Slow waves first: that is the bias. Remember the fast squares that lit up at once? More than half of them got a different input. Before, the network got one number: the place. Now it gets a whole list: how high each of many ready-made waves is at that place.</p>
+  <figure class="figure">
+    <canvas id="c-list" class="mid" role="img" aria-label="Eight ready-made waves with a line at the chosen place, and next to them the eight numbers the network gets there"></canvas>
+    <div class="readout" id="ro-list"></div>
+    <div class="ctrls">
+      <div class="ctrl"><label for="s-list"><span>the place x</span><output id="s-listo"></output></label><input id="s-list" type="range" min="0" max="255" step="1" value="150"></div>
+    </div>
+    <figcaption>Fig. {{fig}}. An example with eight waves. Drag the line. Our networks got 128 such numbers for each place, with frequencies chosen at random.</figcaption>
+  </figure>
+  <p>The fast waves are already in the list, so the network only has to mix them. Run the race again:</p>
+  <figure class="figure">
+    <canvas id="c-again" class="again" role="img" aria-label="The steps at which five networks learned the big wave and the ripples, with the bare position and with ready-made waves"></canvas>
+    <p class="legend">Learned: <span class="c-net">the big wave</span> · <span class="c-fast">the ripples</span></p>
+    <figcaption>Fig. {{fig}}. One dot is one network, five for each input (<a href="#e4">experiment 4</a>). The ready-made waves have random frequencies with spread 10.</figcaption>
+  </figure>
+  <p>Both waves come by step {{ready_10}}, almost together. The rest of the odd squares have neurons shaped like a sine wave, and that works too.</p>
+  <p>Then why not always do that? Hide half of the points and see what the network draws between the ones it can see.</p>
   <figure class="figure">
     <canvas id="c-ready" role="img" aria-label="A network trained on half of the points, drawn through the points it saw and the points that were hidden"></canvas>
     <div class="readout" id="ro-ready" aria-live="polite"></div>

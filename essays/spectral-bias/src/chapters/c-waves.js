@@ -1,4 +1,4 @@
-// Chapter 2: mix a wave, hear it, build a city.
+// Mix a wave, hear it, build a city.
 AP.chapters.push(function () {
   const cv = AP.$('c-mix'), k = () => +AP.$('s-mixk').value, a = () => +AP.$('s-mixa').value;
   const fig = AP.figure(cv, () => {

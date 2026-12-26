@@ -6,6 +6,7 @@ html.dark { --net: #6fc3dd; --mid: #b98ad0; --fast: #ff6b4a; }
 
 .spectral-bias .c-net { color: var(--net); font-weight: 600; }
 .spectral-bias .c-fast { color: var(--fast); font-weight: 600; }
+.spectral-bias .c-mid { color: var(--mid); font-weight: 600; }
 .spectral-bias .nb { white-space: nowrap; } /* a formula and the full stop after it */
 .spectral-bias .legend b { color: var(--ink); }
 
@@ -13,6 +14,11 @@ html.dark { --net: #6fc3dd; --mid: #b98ad0; --fast: #ff6b4a; }
 .spectral-bias .figure canvas.mid { height: 280px; }
 .spectral-bias .figure canvas.tall { height: 420px; }
 .spectral-bias .figure canvas.words { height: clamp(96px, 27vw, 222px); }
+.essay-root.spectral-bias .fly canvas { height: min(56vh, 520px); }
+@media (prefers-reduced-motion: no-preference) and (min-height: 600px) { /* the page's own scroll moves the camera; otherwise the slider does */
+  .essay-root.spectral-bias .fly { height: 340vh; }
+  .essay-root.spectral-bias .fly .stick { position: sticky; top: max(0.5rem, calc(50vh - 22rem)); }
+}
 .spectral-bias .group { display: inline-flex; flex-wrap: wrap; gap: 0.5rem; }
 .spectral-bias .group + .group, .spectral-bias button + .group, .spectral-bias .group + button { margin-left: 0.75rem; }
 .spectral-bias .readout.prose { font: 1rem/1.5 var(--font-body); color: var(--ink); max-width: var(--measure); min-height: 3em; }
@@ -36,7 +42,7 @@ html.dark { --net: #6fc3dd; --mid: #b98ad0; --fast: #ff6b4a; }
 
 .essay-root.spectral-bias .contents a { display: block; padding: 0.2rem 0; }
 @media (max-width: 700px) {
-  .essay-root.spectral-bias .contents ol { columns: 2; column-gap: 1rem; padding-left: 2.1rem; font-size: 0.8125rem; line-height: 1.4; }
+  .essay-root.spectral-bias .contents ol { columns: 2; column-gap: 1.8rem; padding-left: 2.1rem; font-size: 0.8125rem; line-height: 1.4; }
   .essay-root.spectral-bias .contents li { break-inside: avoid; }
   .essay-root.spectral-bias .contents a { padding: 0.45rem 0.6rem 0.45rem 0; }
 }
@@ -93,3 +99,16 @@ html.dark { --net: #6fc3dd; --mid: #b98ad0; --fast: #ff6b4a; }
   .spectral-bias .experiment > summary { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); row-gap: 0.1rem; }
   .spectral-bias .experiment > summary .size { grid-column: 2; margin-left: 0; text-align: left; }
 }
+
+/* ---------- Four questions ---------- */
+
+.essay-root.spectral-bias .part { max-width: var(--measure); margin: 7rem 0 3rem; padding-top: 1.2rem; border-top: 1px solid var(--ink); scroll-margin-top: 1rem; }
+.essay-root.spectral-bias .part:first-child { margin-top: 0; }
+.essay-root.spectral-bias .part h2 { margin: 0 0 0.6rem; }
+.essay-root.spectral-bias .part p { margin: 0; }
+.essay-root.spectral-bias .chapter > h3 { margin: 0 0 0.9rem; font-size: 1.5rem; line-height: 1.2; }
+.essay-root.spectral-bias .contents .part { all: revert; list-style: none; counter-increment: list-item 0; margin-left: -2rem; font-weight: 600; }
+.essay-root.spectral-bias .contents .part:not(:first-child) { margin-top: 0.6rem; }
+.essay-root.spectral-bias .figure canvas.swings { height: 380px; }
+.essay-root.spectral-bias .figure canvas.again { height: 170px; }
+.essay-root.spectral-bias .figure canvas.cut { cursor: ns-resize; }

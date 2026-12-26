@@ -22,7 +22,7 @@
   arrives. The plain list of the same pages is always there too, as the accessible and mobile version.
 - **Interactive essays.** *Machine learning is function approximation* and *Neural networks learn the slow waves first*:
   playable figures that train models in the browser, maths rendered as MathML, and a plain-text copy served as Markdown
-  and in `llms.txt`. The second one comes with its [27 experiments](experiments/spectral-bias/), code and results.
+  and in `llms.txt`. The second one comes with its [28 experiments](experiments/spectral-bias/), code and results.
 - **A CV** kept in one YAML file, rendered as a page with a print stylesheet and a downloadable PDF.
 - **Made to be found and shared.** Per-idea share cards, JSON-LD, sitemap, RSS, `llms.txt`, and a Markdown copy of
   every page.

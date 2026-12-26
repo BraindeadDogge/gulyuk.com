@@ -81,9 +81,11 @@
   };
 
   // Moves a slider from where it is to its end, at a steady pace. The button that starts it also stops it.
+  // With o.stop (a sound that must fall silent when the reader interrupts) it also runs under reduced motion: the picture follows the sound.
   AP.play = (button, slider, o) => {
     const el = AP.$(slider), label = button.textContent; let raf = 0, t0 = 0, from = 0;
     const stop = () => { cancelAnimationFrame(raf); raf = 0; AP.running(button, false, label); };
+    const halt = () => { if (raf && o.stop) o.stop(); stop(); };
     const set = (v) => { el.value = v; AP.syncSlider(slider); };
     const frame = (t) => {
       if (!t0) t0 = t;
@@ -92,14 +94,14 @@
       if (u < 1) raf = requestAnimationFrame(frame); else { stop(); if (o.end) o.end(); }
     };
     button.addEventListener('click', () => {
-      if (raf) { stop(); return; }
+      if (raf) { halt(); return; }
       if (o.start) o.start();
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { set(el.max); if (o.end) o.end(); return; }
+      if (!o.stop && matchMedia('(prefers-reduced-motion: reduce)').matches) { set(el.max); if (o.end) o.end(); return; }
       from = +el.value >= +el.max ? +(o.from ?? el.min) : +el.value; t0 = 0; AP.running(button, true, 'Pause'); raf = requestAnimationFrame(frame);
     });
-    for (const t of ['pointerdown', 'keydown']) el.addEventListener(t, stop);
-    AP.defer(stop);
-    return stop;
+    for (const t of ['pointerdown', 'keydown']) el.addEventListener(t, halt);
+    AP.defer(halt);
+    return halt;
   };
 
   // Sound: made only after a press, quiet, and stopped when the reader leaves.

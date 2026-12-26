@@ -149,7 +149,7 @@ test.describe('pages', () => {
   test.describe('the spectral-bias essay', () => {
     test('is a real article in the page source, with its results and code', async ({ request }) => {
       const html = await (await request.get('/ideas/spectral-bias')).text()
-      for (const part of ['A friendly face', '7,141', '<math', 'id="e27"', 'torch.manual_seed']) expect(html).toContain(part)
+      for (const part of ['A friendly face', '7,141', '<math', 'id="e28"', 'torch.manual_seed']) expect(html).toContain(part)
       const md = await (await request.get('/ideas/spectral-bias.md')).text()
       expect(md).toContain('A friendly face')
     })
@@ -160,12 +160,12 @@ test.describe('pages', () => {
       page.on('console', m => m.type() === 'error' && errors.push(m.text()))
       await page.emulateMedia({ reducedMotion: 'reduce' }) // the race jumps to its end
       await page.goto('/ideas/spectral-bias')
-      await expect(page.locator('#toc li')).toHaveCount(19)
+      await expect(page.locator('#toc li')).toHaveCount(26)
       await page.locator('#b-race').click()
       await expect(page.locator('#ro-race')).toContainText('passed at step 7,141')
       await page.locator('#b-lab').click()
       await expect(page.locator('#ro-lab')).toContainText('big wave learned at', { timeout: 15_000 })
-      await page.locator('#ch1 a[href="#e17"]').click()
+      await page.locator('#ch2 a[href="#e17"]').click()
       await expect(page.locator('#e17')).toHaveAttribute('open', '')
       await page.locator('#e17 details.src > summary').click()
       await expect(page.locator('#e17 details.src code')).toContainText('import')
@@ -185,6 +185,23 @@ test.describe('pages', () => {
       await expect(page.locator('#toc')).toBeInViewport()
     })
 
+    test('the swings, the cut through the picture and the cat answer to their controls', async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      await page.goto('/ideas/spectral-bias')
+      await expect(page.locator('#toc .part')).toHaveText(['What happens?', 'How do we measure it?', 'Why does it happen?', 'Why does it matter?', 'Your turn'])
+      await expect(page.locator('#s-examo')).toHaveText('23%') // the figures have started
+      await page.locator('#b-exam').click()
+      await expect(page.locator('#ro-exam')).toContainText('swinging now: 1, 20 ·')
+      await page.locator('#o-exam [data-v="28"]').click()
+      await expect(page.locator('#ro-exam')).not.toContainText('20 ·')
+      await page.locator('#c-cut').click({ position: { x: 5, y: 40 } })
+      await expect(page.locator('#s-cuto')).toHaveText('9% down')
+      await page.locator('#o-cat [data-v="photo"]').click()
+      await expect(page.locator('#ro-cat')).toHaveText('the photo it was shown')
+      await page.locator('#b-cat').click()
+      await expect(page.locator('#ro-cat')).toHaveText('step 8,000')
+    })
+
     test('a reader draws a line in the lab and the network learns its slow part', async ({ page }) => {
       await page.emulateMedia({ reducedMotion: 'reduce' })
       await page.goto('/ideas/spectral-bias')
@@ -202,12 +219,48 @@ test.describe('pages', () => {
       await expect(page.locator('#ro-lab')).toContainText('slow part learned at', { timeout: 15_000 })
     })
 
+    test('scrolling walks through the three sheets, and with reduced motion the slider does it', async ({ page }) => {
+      await page.goto('/ideas/spectral-bias')
+      await expect(page.locator('#toc li')).toHaveCount(26)
+      const at = (share: number) => page.locator('.fly').evaluate((el, share) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY + share * el.clientHeight), share)
+      await at(-0.2)
+      await expect(page.locator('#s-flyo')).toHaveText('the picture')
+      await at(0.3)
+      await expect(page.locator('#s-flyo')).toHaveText('from the side')
+      await expect(page.locator('#c-fly')).toBeInViewport()
+      await at(0.9)
+      await expect(page.locator('#s-flyo')).toHaveText('the words')
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      expect(await page.locator('.fly').evaluate(el => el.clientHeight < 1.5 * innerHeight)).toBe(true)
+      await page.locator('#s-fly').fill('80')
+      await expect(page.locator('#s-flyo')).toHaveText('from the side')
+    })
+
+    for (const motion of ['no-preference', 'reduce'] as const) {
+      test(`the chord sounds after a press and falls silent when the reader takes the slider (${motion})`, async ({ page }) => {
+        await page.emulateMedia({ reducedMotion: motion })
+        await page.addInitScript(() => { // count the notes that are sounding
+          const live = new Set<object>(), start = OscillatorNode.prototype.start, stop = OscillatorNode.prototype.stop
+          OscillatorNode.prototype.start = function (t) { live.add(this); start.call(this, t) }
+          OscillatorNode.prototype.stop = function (t) { if (t === undefined) live.delete(this); stop.call(this, t) }
+          Object.assign(window, { notes: () => live.size })
+        })
+        const notes = () => page.evaluate(() => (window as unknown as { notes: () => number }).notes())
+        await page.goto('/ideas/spectral-bias')
+        await page.locator('#b-chord').click()
+        await page.waitForTimeout(300)
+        expect(await notes()).toBe(6)
+        await page.locator('#s-chord').press('ArrowRight')
+        expect(await notes()).toBe(0)
+      })
+    }
+
     test('both essays keep their own figures when a reader goes from one to the other', async ({ page }) => {
       await page.goto('/ideas/function-approximation')
       await expect(page.locator('#toc li')).toHaveCount(13)
       await page.getByRole('link', { name: 'ideas', exact: true }).first().click()
       await page.getByRole('link', { name: /Neural networks learn the slow waves first/ }).first().click()
-      await expect(page.locator('#toc li')).toHaveCount(19)
+      await expect(page.locator('#toc li')).toHaveCount(26)
       await page.getByRole('link', { name: 'ideas', exact: true }).first().click()
       await page.getByRole('link', { name: /Machine learning is function approximation/ }).first().click()
       await expect(page.locator('#toc li')).toHaveCount(13)

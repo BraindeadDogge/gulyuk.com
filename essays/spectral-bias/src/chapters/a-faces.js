@@ -1,4 +1,4 @@
-// Chapter 0: the picture with two faces.
+// The picture with two faces.
 AP.chapters.push(function () {
   const F = AP.D.faces, cv = AP.$('c-face'); let which = 'raw';
   const fig = AP.figure(cv, () => {

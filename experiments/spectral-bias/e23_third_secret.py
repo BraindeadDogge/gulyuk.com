@@ -13,7 +13,7 @@ import e21_two_faces as faces
 import sb
 
 M = 384; faces.M = M  # pixels per side; the drawing and the filters of E21 take M from the module
-WORDS, FONT = "you missed me", "/System/Library/Fonts/Supplemental/Arial Bold.ttf"
+WORDS, FONT = "look closer", "/System/Library/Fonts/Supplemental/Arial Bold.ttf"
 CUT = (8, 26)  # cycles per picture that separate the three layers
 
 

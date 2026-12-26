@@ -1,5 +1,9 @@
-<section class="chapter" id="ch12" data-title="Flaw or gift?">
-  <h2>Flaw or gift?</h2>
+<div class="part" id="part4" data-title="Why does it matter?">
+  <h2>Why does it matter?</h2>
+  <p>So far: all the points share the same knobs, so the pushes of a fast wave cancel. That habit can help you or hurt you, and you can change it.</p>
+</div>
+<section class="chapter" id="ch13" data-title="Flaw or gift?">
+  <h3>Flaw or gift?</h3>
   <p>The network leaves the details for last. Is that a flaw? Ruin the data and find out. Here is a plain wave, with random noise added to every point. The network never sees the clean wave.</p>
   <figure class="figure">
     <canvas id="c-noise" class="mid" role="img" aria-label="Noisy points, the clean wave behind them and the network's curve at the chosen step"></canvas>
@@ -12,5 +16,5 @@
     <figcaption>Fig. {{fig}}. Drag along the lower plot to choose the moment to stop. The curve is one network, the distance is the average of 5 (<a href="#e4">experiment 4</a>). <em>Without the bias</em> means that the input is a set of ready-made waves, see <a href="#ch14">chapter 14</a>.</figcaption>
   </figure>
   <p>At step {{noise_best}} it has drawn almost the clean wave. The noise is spread over all the frequencies, so almost all of it is faster than our wave, and the network has not got to it yet. Keep going and it learns the noise too: by step 30,000 it is {{noise_ratio}} times further from the clean wave.</p>
-  <p>This is one reason an old trick of engineers works: stop the training early. The laziness that hid the ripples also kept out the noise. Take the bias away and even the best moment is worse, {{noise_waves}} away from the clean wave instead of {{noise_plain}}.</p>
+  <p>This is one reason an old trick of engineers works: stop the training early. The habit that hid the ripples also kept out the noise. Take the bias away and even the best moment is worse, {{noise_waves}} away from the clean wave instead of {{noise_plain}}.</p>
 </section>

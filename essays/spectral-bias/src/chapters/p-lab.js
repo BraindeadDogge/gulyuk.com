@@ -1,4 +1,4 @@
-// Chapter 16: a network that trains in the page.
+// A network that trains in the page.
 AP.chapters.push(function () {
   const T = AP.net, cv = AP.$('c-lab'), ce = AP.$('c-lab2'), N = T.N, CAP = 20000;
   const S = { target: 'two', input: 'x', rule: 'adam', act: 'relu', width: '64' }, k = () => +AP.$('s-labk').value, a = () => +AP.$('s-laba').value;
@@ -33,6 +33,7 @@ AP.chapters.push(function () {
   };
   const stop = () => { cancelAnimationFrame(raf); raf = 0; run = false; AP.running(AP.$('b-lab'), false, 'Train'); };
   const frame = () => {
+    if (!fig.visible && !err.visible) { raf = requestAnimationFrame(frame); return; } // training waits while its plots are off screen
     const until = performance.now() + 11; // the rest of the frame is for the page
     do { T.step(net, f.rows, y, N, S.rule, S.rule === 'adam' ? 0.001 : 0.1); t++; if (t % 10 === 0) note(out()); } while (performance.now() < until && t < CAP && !over());
     if (t % 10) log.push([t, ...log[log.length - 1].slice(1)]);

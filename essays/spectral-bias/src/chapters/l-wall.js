@@ -1,4 +1,4 @@
-// Chapter 11: every network at once.
+// Every network at once.
 AP.chapters.push(function () {
   const W = AP.D.wall, N = W.k.length, cv = AP.$('c-wall'), step = () => Math.round(Math.pow(10, +AP.$('s-wall').value)); const odd = (i) => W.ready[i] || W.kinds[W.kind[i]].includes('SIREN'); let ready = false, pick = -1, geo = null;
   const NAME = [['e15_', 'one wave for each network, experiment 15'], ['e2_', 'one wave for each network, experiment 2'], ['e13_', 'step sizes, experiment 13'], ['e14_', 'depth, experiment 14'], ['e9_', 'width, experiment 9'], ['e1_', 'big wave and ripple, experiment 1'], ['e16_', 'ripple height, experiment 16'], ['e22_', 'size, experiment 22'], ['e10_', 'random start, experiment 10'], ['e11_', 'shape of a neuron, experiment 11'], ['e4a_', 'ready-made waves, experiment 4'], ['e6', 'the chord, experiment 6']];

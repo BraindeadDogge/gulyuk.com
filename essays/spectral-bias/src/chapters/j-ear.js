@@ -1,4 +1,4 @@
-// Chapter 9: how the push changes while the network learns.
+// How the push changes while the network learns.
 AP.chapters.push(function () {
   const cv = AP.$('c-ear'); let which = 'gd';
   const fig = AP.figure(cv, () => {

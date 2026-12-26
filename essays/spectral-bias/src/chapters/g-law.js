@@ -1,4 +1,4 @@
-// Chapter 6: how long a wave takes, measured one wave at a time.
+// How long a wave takes, measured one wave at a time.
 AP.chapters.push(function () {
   const L = AP.D.law, cv = AP.$('c-law'), T = ['0.03', '0.05', '0.1', '0.2', '0.3']; let which = 'relu_adam', log = true;
   const cur = () => { const d = L[which], t = d.t[T[+AP.$('s-law').value]]; return { d, t, f: AP.powerlaw(d.k, t) }; };

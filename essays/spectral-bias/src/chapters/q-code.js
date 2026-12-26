@@ -1,4 +1,4 @@
-// Chapter 17: code is fetched when a reader opens it, and a link to an experiment opens it.
+// Code is fetched when a reader opens it, and a link to an experiment opens it.
 AP.chapters.push(function () {
   document.querySelectorAll('details.src').forEach((d) => d.addEventListener('toggle', async () => {
     const pre = d.querySelector('pre'); if (!d.open || pre.dataset.done) return; pre.dataset.done = '1';

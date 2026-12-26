@@ -1,0 +1,1 @@
+e28_waves_0, 600 steps: first below 0.5: up to 8 cycles 18, up to 26 27, faster 478; below 0.3: [24, 39, None]; last errors [0.035, 0.032, 0.465]

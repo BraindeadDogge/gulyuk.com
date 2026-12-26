@@ -52,7 +52,7 @@ Fitted log-log slopes: steps ∝ k^2.12 (ReLU + Adam), k^1.92 (tanh + Adam), k^2
 
 So the delay comes from frequency, not from the component being small or hidden behind a large low-frequency term.
 
-- Side effect: with a = 1 or 3, the k=1 error sometimes rises again during the high-frequency phase. In 1 of 3 seeds k=1 was only stable after 7,472 steps (a = 1); in 2 of 3 seeds after 16,811 and 26,718 steps (a = 3).
+- Side effect: with a = 3, the k=1 error often rises again during the high-frequency phase. In 4 of 5 seeds k=1 was only stable after 9,420–23,796 steps.
 
 ## E3. Why: the neural tangent kernel (`e3_ntk.py`)
 
@@ -63,7 +63,7 @@ Theory in brief. Full-batch GD on MSE changes the network outputs, to first orde
   - ⚠ **Correction (found in E12).** This slope of ≈ −2 is partly a property of the interval, not the network. Any kernel that does not treat −π and π as the same point gives it, even a perfectly smooth Gaussian kernel (−2.11; the periodic Gaussian gives −10.9). Part of sin(kx), of weight ~1/k², looks like a smooth trend along the interval and is caught by the fast top modes.
   - For **ReLU** the k⁻² is also genuine: the kernel's true eigenvalues fall as ω^−2.1 because the kernel has a corner (E12).
   - For **tanh** the true eigenvalues at frequency 20 are ~10⁻¹⁷ of the largest. The init kernel essentially cannot learn sin 20x, and the tanh net learns it only because its kernel changes during training (below).
-- **A frozen kernel predicts low k well, high k badly.** Linear dynamics from the initial kernel predict learning times of 50, 176, 1,381 steps for k = 1, 2, 4 (measured 71–92, 228–436, 949–1,399). For k ≥ 8 they are far too slow: 616k predicted vs about 29k measured at k = 12, and 6.4M vs 60–88k at k = 16. → `e3_ntk_prediction.png`
+- **A frozen kernel predicts low k well, high k badly.** Linear dynamics from the initial kernel predict learning times of 50, 176, 1,381 steps for k = 1, 2, 4 (measured 71–105, 201–733, 1,229–2,063). For k ≥ 8 they are far too slow: 616k predicted vs 24–31k measured at k = 12, and 6.4M vs 52–77k at k = 16. → `e3_ntk_prediction.png`
   - ⚠ **One start is not enough for this number.** Over 12 random starts the frozen prediction at k = 16 runs from 1.05M to 61M steps (E24). The conclusion stays, the single value 6.4M should not be quoted.
 - **Reason: the kernel is not frozen** (width 128 is not the "lazy" infinite-width limit). Tracking λ_k during training on f (5 seeds, range shown) gives:
 
@@ -93,7 +93,7 @@ Theory in brief. Full-batch GD on MSE changes the network outputs, to first orde
 **Noisy labels (spectral bias as a regularizer).** Labels are sin x + N(0, 0.3²) on the full grid. Error is measured against the clean sin x.
 
 - Raw x: the best clean MSE is 0.0038 at step 81. Then the net slowly fits the noise (high frequencies), reaching clean MSE 0.052 by step 30k.
-- Fourier features (σ=10): the best clean MSE is only 0.023 (step 22). The net memorizes the noise to train MSE ≈ 0, ending at clean MSE 0.080.
+- Fourier features (σ=10): the best clean MSE is only 0.024 (step 45). The net memorizes the noise to train MSE ≈ 0, ending at clean MSE 0.083.
 - So spectral bias means "signal first, noise later", which is why early stopping works. Removing the bias removes that protection. → `figures/e4b_noisy_labels.png`
 
 ## E5. Control: is it the network or gradient descent? (`e5_control.py`)
@@ -109,7 +109,7 @@ A linear model g(x) = Σ θ_k φ_k(x) on a Fourier basis (k ≤ 64), trained by 
 Here "learned" means the **first** time the error drops below the threshold (`sb.t_first`). The strict "never again above" metric of E1–E2 breaks here: learning a new frequency briefly knocks older ones above 10% (cross-talk, see E8), and Adam produces global error spikes. Strict numbers are in `results/e6_summary.txt`.
 
 - **Staircase** 0.4·Σ sin(kx), k = 1, 2, 4, 8, 16, 32 (equal amplitudes, 5 seeds). First below 10% at about steps 17, 17, 180, 1,400, 7,000–15,000, 47,000. From k = 4 upwards the order is the same in every seed. The lowest pair (k = 1 and 2) is learned almost together: k = 2 comes first in 2 of 5 seeds, k = 1 in 2, one tie. Each octave costs 4.5–8× more steps, an exponent of ≈2.7–2.9, steeper than for single sines. → `e6_staircase.png`, `e6_staircase_snapshots.png`
-- **Chirp** sin φ(x), local frequency 1 → 25 from left to right (3 seeds). Error is measured locally along x. A learning front moves left to right.
+- **Chirp** sin φ(x), local frequency 1 → 25 from left to right (5 seeds). Error is measured locally along x. A learning front moves left to right.
   - First time local error < 10% (5 seeds): local frequency 2 at 131–269 steps, 10 at 188–433, 15 at 341–698, 20 at 4,164–17,382, 24 at 19,579–27,985 (2 of 5 seeds not within 40k).
   - Not a clean k² law: up to ~15 the chirp is learned faster than a pure sine of the same frequency, then time rises steeply.
   - Hypothesis, untested: a local oscillation is cheaper for a ReLU net than a global one. → `e6_chirp.png`
@@ -132,7 +132,7 @@ One real GD step (lr 0.1) at initialization.
 Widths 32 … 2048, ReLU, depth 3, plain GD, 30k steps, on the Apple GPU. The step size is set per width so that 2ηλ_max/N = 1 at init (main run) or 0.2 `python e9_width.py low`. With PyTorch's default init the NTK grows with width (λ_max 618 → 19,000), so a fixed lr would diverge. Kernels are computed with an exact Jacobian-free formula (`sb.ntk`, checked against J Jᵀ to 3·10⁻⁷).
 
 - **Spectral bias at every width.** The initial kernel's Rayleigh λ_k ∝ k^-1.97…-1.98 for all widths 32–2048 (first-step speed, see the E3 correction). → `e9_width_init_spectrum.png`
-- **The frozen-kernel theory describes the start only.** For the first ~100 steps actual and predicted per-frequency errors agree at every width, including the initial rise of the k=20 error above 1 (1.08 vs 1.08). So the cross-talk of E8 is already a linear, kernel-level effect. From ~1,000 steps they diverge. Narrow nets overtake the prediction (sin 8x at width 128: final error 0.03 vs 0.16 predicted). Wide nets lag behind it (f, k=20 at width 2048: 0.95 vs 0.13).
+- **The frozen-kernel theory describes the start only.** For the first ~100 steps actual and predicted per-frequency errors agree at every width, including the initial rise of the k=20 error above 1 (1.08 vs 1.08). So the cross-talk of E8 is already a linear, kernel-level effect. From ~1,000 steps they diverge. Narrow nets overtake the prediction (sin 8x at width 128: final error 0.03 vs 0.13 predicted). Wide nets lag behind it (f, k=20 at width 2048: 0.95 vs 0.13).
 - **No lazy regime up to width 2048.** Relative kernel change |K_end − K_init|/|K_init| falls only like width^-0.20 (main) or ^-0.30 (low lr), and is still 2.4× (main) or 6.7× (low) at width 2048. The change of the kernel's shape (scale removed) falls from 0.85 to 0.49 (main).
 - **Edge of stability.** In the main run 2ηλ_max/N climbs from 0.7–0.9 to exactly 2.00 at every width: GD stiffens the network up to the stability limit, where linear theory fails ("edge of stability", Cohen et al., ICLR 2021). With the 5× smaller step, wide nets stay below it (1.19 at width 2048), but the k=20 prediction still fails (0.985 actual vs 0.58 predicted). So the edge of stability is not the (only) reason wide nets lag. **Open question.**
 - **Kernel adaptation weakens with width.** λ_20 grows ×113 at width 32 vs ×4 at 2048 (main run). Wider nets learn the high frequency no faster.
@@ -169,7 +169,7 @@ Same target, same optimizer (Adam 1e-3), same width/depth (3×128), 20k steps. S
 - **Closed-form kernel.** The infinite-width NTK of our ReLU net (PyTorch init, arc-cosine recursion) matches real nets: normalized shape differs by 0.19–0.23 at width 128, 0.06–0.09 at 512, 0.02–0.05 at 2048–4096. Scale is within 0.8% at 4096. Keeping the 1/width (bias) terms makes it match at depths 1–8 and widths 128–2048 too (needed for deep nets: with PyTorch init the signal shrinks ~6× per layer, so biases dominate).
 - **The corner.** A row of the ReLU kernel, K(x0, ·), has a sharp corner at x0 like |x − x0|, with the same slope jump D = 0.00884 everywhere. A kernel with a corner acts like the inverse of −d²/dx², so its eigenvalues are ≈ N·D/(2π ω²) for an eigenvector of frequency ω. Against the true eigenvalues this law is within 8–33% (i = 10 … 120), with no fitted parameters. **This is the simple reason for k⁻² in ReLU nets.** The tanh kernel has no corner.
 - **Control: the Rayleigh slope of −2 on sin(kx) is partly an edge effect** (see the E3 correction). Gaussian kernel: −2.11. Periodic Gaussian: −10.9. Laplace (corner): −1.94. ReLU NTK: −1.98. tanh NTK (float64): −1.97, while its true eigenvalues at ω = 20 are 7·10⁻¹⁷ of the largest.
-- Literature: Basri et al. (NeurIPS 2019) predict learning time ∝ k² in 1-D and measured exponents 1.93–2.15. Ours are 1.92–2.22.
+- Literature: Basri et al. (NeurIPS 2019) predict learning time ∝ k² in 1-D and measured exponents 1.93–2.15. Ours are 1.92–2.22 in E2 and 1.93–3.04 in E15.
 → `e12_theory.png`
 
 ## E13. Is the k² law an artefact of our choices? (`e13_robust.py`)
@@ -271,10 +271,11 @@ Same target and optimizer as E1, 1,024 neurons per layer instead of 128 (63 time
 - Medians: ripple 7,850 → 1,910 steps (4.1 times sooner), wave 40 → 30. The ripple still comes 64 times later than the wave. With the same learning rate a wider network also takes larger effective steps, so this is not a pure effect of capacity.
 
 ## E23. The third secret (`e23_third_secret.py`)
-One 384 × 384 picture made of three layers: a smile (slow waves), a frown (fast waves), the words "you missed me" (the fastest lines). Network 4 × 256, ReLU, Adam. Errors are relative, per layer.
-- **Bare x, y, network 0, 40,000 steps:** smile below 0.2 at step 160, frown at 2,235. At the end: smile 0.013, frown 0.013, words 0.809 (1.12 at step 20,068). By eye: nothing up to 12,000, a smudged line at 18,000–24,000, "yo…" at 30,000, fragments "yo_ m…d me" at 40,000. The words are **not** learned.
-- **Bare x, y, networks 1 and 2, 10,000 steps:** smile 134 / 150, frown 2,703 / 2,560, no trace of the words.
-- **Random Fourier features (σ = 10), 600 steps, 3 networks:** smile ~20, frown 42–44. The error of the words is still 0.84–0.85, yet all three pictures are readable by eye.
+One 384 × 384 picture made of three layers: a smile (slow waves), a frown (fast waves), the words "look closer" (the fastest lines). Network 4 × 256, ReLU, Adam. Errors are relative, per layer.
+- **Bare x, y, network 0, 40,000 steps:** smile below 0.2 at step 160, frown at 2,873. At the end: smile 0.005, frown 0.010, words 0.956 (1.22 at step 20,068). By eye: a smudged bar where the words are at 20,000, the same bar with a few notches at 40,000, not a single letter. The words are **not** learned.
+- **Bare x, y, networks 1 and 2, 10,000 steps:** smile 134 / 150, frown 2,424 / 2,560, no trace of the words.
+- **Random Fourier features (σ = 10), 600 steps, 3 networks:** smile ~20, frown 42–44. The error of the words is still 0.88–0.91, yet all three pictures are readable by eye.
+- **The same picture with other words** ("you missed me", the first version of this experiment): smile 160, frown 2,235, and at step 40,000 fragments of letters could be read. How far the third layer gets depends on the words; the order of the layers does not.
 
 ## E24. The tent and the frozen network (`e24_tent_and_frozen.py`)
 - **How hard each wave is pushed** (first-step response on a circle, mean of 20 networks, relative to k = 1): 0.224, 0.075, 0.037, 0.022 for k = 2…5, then 0.0050 (k = 10) and 0.0012 (k = 20). Doubling the frequency makes the push 4.31 times weaker from 5 to 10 and 4.06 times from 10 to 20. The theory says 4 for high k.
@@ -291,14 +292,21 @@ With equal heights (eleven waves, k = 1…48, height 1 each) Adam learns every w
 ## E27. Laptop time of the race (`e27_laptop_time.py`)
 The 7,141 Adam steps of E17 without recording: 3.46, 3.45 and 3.55 seconds on the laptop's CPU.
 
+## E28. The painter on a photo (`e28_photo.py`, 3 seeds)
+The network of E23 on an ordinary picture that nobody split into layers: a portrait of a cat, 384 × 384, grey. The photo is generated (Gemini Nano Banana 3); the networks are real runs. Errors are relative, in three bands of waves: up to 8 cycles per picture, 8–26, and faster.
+- **Bare x, y:** first step with an error below 0.5: slow band 56 / 55 / 55, middle band 2,618 / 2,219 / 2,219, fast band never. At step 295 the slow band is at 0.22–0.24, the middle one still at 0.91–0.92.
+- **By eye, network 0:** a grey shape with two faint ears at step 170, clear ears and the first stripes at 2,000. At step 8,000 the big stripes are there, but the eyes, the fur and all but a few whiskers are not: the fast band is still off by 0.87 (middle 0.23, slow 0.13). Networks 1 and 2 stopped at step 4,000 with 0.93 and 0.92.
+- **Random Fourier features (σ = 10), one network, 600 steps:** below 0.5 at steps 18, 27 and 478. At the end 0.04, 0.03 and 0.47, with eyes and whiskers.
+- The errors of a band can go up for a while: in network 0 the slow band is at 0.05 at step 4,007 and at 0.13 at step 8,000.
+
 ## Repeated runs (2026-12-23)
 E1, E5, E8, E17 (Adam and GD), E18 and E20 were run again from scratch: every saved array is bit-identical. E7 and E6 differ when PyTorch gets 2 CPU threads instead of the default number: rounding depends on how the sums are split, and Adam amplifies it. With the default number E7 is identical too. Under 2 threads the chord (E6) keeps its order in all five networks, most steps stay the same, the largest move is one network at k = 16 (15,402 → 10,629). With the default number of threads E4 (30 of 30 arrays) and E6 (5 of 5) are identical as well.
 
 ## Caveats
 
 - Seeds: 10 in E1, E7-few-points and the E3 init spectrum; 5 in E2 (4 for GD), E3 kernel evolution, E4, E6, E7-extrapolation, E10, E11; 3 per width in E9, per lr in E13, per depth in E14; 20 in E8 and E18; 10 in E15 (4 at width 1024) and E16; 1 in E17.
-- 1-D inputs, full-batch training except one series in E15. Width 128 and depth 3 unless stated (E9 widths, E14 depths).
-- E9, E11, E15 and E16 run on the Apple GPU (MPS), all others on CPU. Results are not bit-identical across devices (float32 rounding amplified by training), so each series stays on one device.
+- 1-D inputs (pictures in E21, E23, E25 and E28), full-batch training except one series in E15. Width 128 and depth 3 unless stated (E9 widths, E14 depths).
+- E9, E11, E15, E16, E21, E22, E23, E25 and E28 run on the Apple GPU (MPS), all others on CPU. Results are not bit-identical across devices (float32 rounding amplified by training), so each series stays on one device.
 - The "learned" threshold (relative error < 0.1) is a choice, and so is strict vs first-crossing (E6 uses first-crossing). The ordering of frequencies doesn't depend on either; the exact step counts do. E13 measures how much: little for Adam, a lot for GD.
 - Rows marked "not within budget" are censored, not infinite.
 

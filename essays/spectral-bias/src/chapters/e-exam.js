@@ -1,19 +1,34 @@
-// Chapter 4: push the curve with a test wave.
+// The curve pushes twenty-four swings; a swing that keeps swinging is a wave inside the curve.
 AP.chapters.push(function () {
-  const R = AP.track(AP.D.race), cv = AP.$('c-exam'), cb = AP.$('c-exam2'), curves = { target: Float32Array.from(AP.xs, AP.target) };
-  for (const s of [28, 3000]) { const i = R.steps.reduce((b, v, j) => (Math.abs(v - s) < Math.abs(R.steps[b] - s) ? j : b), 0); curves[s] = R.row(i); }
-  let which = 'target'; const k = () => +AP.$('s-exam').value;
+  const R = AP.track(AP.D.race), cv = AP.$('c-exam'), cb = AP.$('c-exam2'), curves = { target: Float32Array.from(AP.xs, AP.target) }, N = 24;
+  for (const s of [28, 3500]) curves[s] = R.row(R.steps.indexOf(s));
+  const runs = Object.fromEntries(Object.entries(curves).map(([name, y]) => [name, Array.from({ length: N }, (_, i) => AP.net.swing(y, i + 1))]));
+  let which = 'target'; const at = () => +AP.$('s-exam').value;
   const fig = AP.figure(cv, () => {
-    const g = AP.stage(cv); if (!g) return;
-    const y = curves[which], prod = AP.rows(y).map(([i, v]) => [i, v * Math.sin(k() * AP.xs[i])]), zero = [[0, 0], [255, 0]];
-    g.line(AP.rows(y), '--ink', 1.25); g.fill(prod.map(([i, v]) => [i, Math.max(0, v)]), zero, '--net', 0.55); g.fill(prod.map(([i, v]) => [i, Math.min(0, v)]), zero, '--fast', 0.55);
-    AP.$('ro-exam').innerHTML = `test wave <b>${k()}</b> · the pushes add up to <b>${Math.abs((2 * prod.reduce((s, q) => s + q[1], 0)) / 256).toFixed(2)}</b> ` + (AP.net.size(y, k()) > 0.02 ? '· this wave is inside, about that high' : '· they cancel, this wave is not inside');
+    const g = AP.chart(cv, { x: [0, 256], y: [-1.5, 1.5], pad: [4, 4, 6, cv.clientHeight * 0.56] }); if (!g) return;
+    const c = g.c, y = curves[which], j = at(), top = g.H * 0.52, len = g.H * 0.36, side = g.small ? 14 : 36, gap = (g.W - 2 * side) / N; // room for the widest swing
+    g.rule(g.l, g.Y(0), g.W - g.r, g.Y(0)); g.line(AP.rows(y), '--ghost', 1.5); g.line(AP.rows(y).slice(0, j + 1), '--ink', 2.5);
+    const d = Math.min(j, 255); g.rule(g.X(j), g.Y(0), g.X(j), g.Y(y[d]), '--ink', 1.5); g.dot(g.X(j), g.Y(y[d]), 6, '--ink');
+    g.rule(0, top, g.W, top, '--ink', 1.5);
+    runs[which].forEach((s, i) => {
+      const x = side + gap * (i + 0.5), col = AP.hue(i / (N - 1)), a = 0.9 * s.lean(j), w = Math.min(1.2, 0.9 * s.reach(j));
+      c.globalAlpha = 0.22; c.fillStyle = col; c.beginPath(); c.moveTo(x, top); c.arc(x, top, len, Math.PI / 2 - w, Math.PI / 2 + w); c.fill(); c.globalAlpha = 1;
+      const bx = x + len * Math.sin(a), by = top + len * Math.cos(a); g.rule(x, top, bx, by, col, 1.5); g.dot(bx, by, g.small ? 4 : 6, col);
+      if (!g.small || [1, 5, 10, 15, 20].includes(i + 1)) g.text(String(i + 1), x, g.H - 6, '--muted', { align: 'center', bare: true });
+    });
+    const going = runs[which].flatMap((s, i) => (s.reach(j) > 0.05 ? [i + 1] : []));
+    AP.$('ro-exam').innerHTML = !j ? 'all the swings are at rest' : `swinging now: <b>${going.length > 6 ? going.length + ' of 24' : going.join(', ') || 'none'}</b>` + (j === 256 ? ' · the curve is over, so these are the waves inside it' : '');
   });
   const bars = AP.figure(cb, () => {
-    const g = AP.chart(cb, { x: [0.4, 25.6], y: [0, 1.1], pad: [36, 4, 8, 22], xt: [], yt: [[0, '0'], [0.3, '0.3'], [1, '1']] }); if (!g) return;
-    const w = Math.max(3, (g.X(2) - g.X(1)) * 0.6);
-    for (let j = 1; j <= 25; j++) { const v = AP.net.size(curves[which], j); g.bar(g.X(j) - w / 2, g.Y(v), w, g.Y(0) - g.Y(v) + 1, j === k() ? '--ink' : '--ghost'); if ([1, 5, 10, 15, 20, 25].includes(j)) g.text(String(j), g.X(j), g.H - 6, j === k() ? '--ink' : '--muted', { align: 'center' }); }
+    const g = AP.chart(cb, { x: [0.5, N + 0.5], y: [0, 1.1], pad: cb.clientWidth < 520 ? [14, 14, 8, 22] : [36, 36, 8, 22] }); if (!g) return;
+    const w = (g.X(2) - g.X(1)) * 0.6; g.rule(0, g.Y(0), g.W, g.Y(0), '--ink');
+    for (let k = 1; k <= N; k++) {
+      const v = Math.min(1.1, runs[which][k - 1].reach(at())), goal = runs.target[k - 1].reach(256), x = g.X(k);
+      g.bar(x - w / 2, g.Y(v), w, g.Y(0) - g.Y(v), AP.hue((k - 1) / (N - 1)));
+      if (goal > 0.02) { const y = g.Y(goal); g.rule(x - w, y, x + w, y, '--ink', 1.5, [4, 3]); g.text(goal.toFixed(1), x + w + 3, y + 4, '--ink'); }
+      if ([1, 5, 10, 15, 20].includes(k)) g.text(String(k), x, g.H - 6, '--muted', { align: 'center' });
+    }
   });
   const redraw = () => { fig.invalidate(); bars.invalidate(); };
-  AP.slider('s-exam', null, redraw); AP.play(AP.$('b-exam'), 's-exam', { ms: 9000 }); AP.choice(AP.$('o-exam'), 'target', (v) => { which = v; redraw(); });
+  AP.slider('s-exam', (v) => Math.round((100 * v) / 256) + '%', redraw); AP.play(AP.$('b-exam'), 's-exam', { ms: 9000 }); AP.choice(AP.$('o-exam'), 'target', (v) => { which = v; redraw(); });
 });

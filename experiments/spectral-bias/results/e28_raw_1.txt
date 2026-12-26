@@ -1,0 +1,1 @@
+e28_raw_1, 4000 steps: first below 0.5: up to 8 cycles 55, up to 26 2219, faster None; below 0.3: [200, None, None]; last errors [0.109, 0.359, 0.929]

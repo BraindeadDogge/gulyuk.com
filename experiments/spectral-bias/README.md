@@ -41,7 +41,7 @@ The word `plot` works for E1 to E8, E10, E11, E13 and E14. `e15_powerlaw.py` and
 them no arguments and train when you name a series. Scripts that need arguments list them in their first lines.
 
 All experiments together take about 5 to 6 hours on an M1 Max laptop. Measured on its processor: E1 takes 22 minutes, E2 28,
-E3 5, E4 14, E6 4 and E7 5. E9, E11, E15, E16 and E21 to E25 use the graphics card if there is one.
+E3 5, E4 14, E6 4 and E7 5. E9, E11, E15, E16, E21 to E25 and E28 use the graphics card if there is one.
 
 ## What is in `results/`
 
@@ -49,7 +49,7 @@ The full results take 471 MB, so this folder keeps a smaller copy:
 
 - the summary (`.txt`) of every experiment, complete;
 - the saved curves, with long arrays rounded to 16-bit numbers. The plots and the learning steps come out the same;
-- for the pictures (E21, E23, E25), the errors at every recorded step and about 27 frames of one network;
+- for the pictures (E21, E23, E25, E28), the errors at every recorded step and about 27 frames of one network;
 - nothing but the summary for E9 and E12, whose kernels are large. Run `e9_width.py` before `e24_tent_and_frozen.py` and
   `wall.py`, because they read its output.
 

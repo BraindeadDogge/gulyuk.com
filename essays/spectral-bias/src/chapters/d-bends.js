@@ -1,4 +1,4 @@
-// Chapter 3: one neuron is one bend.
+// One neuron is one bend.
 AP.chapters.push(function () {
   const cv = AP.$('c-bend'), y = Array.from(AP.xs, AP.target);
   const fig = AP.figure(cv, () => {

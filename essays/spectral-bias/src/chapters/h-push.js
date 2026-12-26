@@ -1,4 +1,4 @@
-// Chapter 7: one step of plain descent, computed live by the same network as in the experiments.
+// One step of plain descent, computed live by the same network as in the experiments.
 AP.chapters.push(function () {
   const T = AP.net, N = 256, cv = AP.$('c-push'); let seed = 1, circle = true, A, L;
   const inputs = (round) => (round ? Float32Array.from({ length: 2 * N }, (_, i) => (i % 2 ? Math.sin(AP.xs[i >> 1]) : Math.cos(AP.xs[i >> 1]))) : Float32Array.from(AP.xs));

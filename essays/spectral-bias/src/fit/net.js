@@ -92,6 +92,12 @@
     for (let i = 0; i < n; i++) { const a = -Math.PI * k + (2 * Math.PI * k * i) / n; s += y[i] * Math.sin(a); c += y[i] * Math.cos(a); }
     return [(2 * s) / n, (2 * c) / n];
   }
+  // Swing k obeys s'' + k²s = (k/π)·y and starts at rest. lean(j) is where it is after j points, reach(j) how far it swings;
+  // after the whole period the reach is size(y, k).
+  const swing = (y, k) => {
+    const N = y.length, C = [0], S = [0]; for (let j = 0; j < N; j++) { const a = (2 * Math.PI * k * j) / N; C.push(C[j] + (2 * y[j] * Math.cos(a)) / N); S.push(S[j] + (2 * y[j] * Math.sin(a)) / N); }
+    return { lean: (j) => { const a = (2 * Math.PI * k * j) / N; return Math.sin(a) * C[j] - Math.cos(a) * S[j]; }, reach: (j) => Math.hypot(C[j], S[j]) };
+  };
   const size = (y, k) => Math.hypot(...coef(y, k));
   // How far wave k of the curve is from wave k of the target, as a share of its height there. Under 0.1 it counts as learned.
   const off = (y, target, k) => { const a = coef(y, k), b = coef(target, k); return Math.hypot(a[0] - b[0], a[1] - b[1]) / Math.hypot(b[0], b[1]); };
@@ -99,5 +105,5 @@
   // The size of all the waves from lo to hi together. Wave 0 is the average height.
   const band = (y, lo, hi) => { let s = 0; for (let k = lo; k <= hi; k++) s += size(y, k) ** 2; return Math.sqrt(s); };
 
-  AP.net = { N, X, create, forward, backward, update, step, features, coef, size, off, band };
+  AP.net = { N, X, create, forward, backward, update, step, features, coef, size, swing, off, band };
 })(globalThis.AP = globalThis.AP || {});

@@ -1,4 +1,4 @@
-// Chapter 8: the tent taken apart into waves.
+// The tent taken apart into waves.
 AP.chapters.push(function () {
   const B = AP.D.bars, tent = AP.D.tent, cv = AP.$('c-tent'), cb = AP.$('c-tent2'), n = () => +AP.$('s-tent').value;
   const amp = tent.reduce((s, v, i) => s + v * Math.cos((2 * Math.PI * (i - 128)) / 256), 0) / 128, mean = tent.reduce((s, v) => s + v, 0) / 256;

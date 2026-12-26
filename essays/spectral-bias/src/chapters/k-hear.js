@@ -1,4 +1,4 @@
-// Chapter 10: the chord of six octaves, played as the network learns it.
+// The chord of six octaves, played as the network learns it.
 AP.chapters.push(function () {
   const C = AP.D.chord, cv = AP.$('c-chord'), notes = [1, 2, 4, 8, 16, 32], n = C.steps.length; let stop = () => {}, halt = () => {};
   const fig = AP.figure(cv, () => {
@@ -10,7 +10,6 @@ AP.chapters.push(function () {
   const hz = (k) => 82.4 * k, loud = (k) => 0.55 / Math.sqrt(k);
   AP.slider('s-chord', (i) => AP.thousands(C.steps[i]), fig.invalidate);
   const MS = 14000;
-  halt = AP.play(AP.$('b-chord'), 's-chord', { ms: MS, from: 0, start: () => { stop(); AP.$('s-chord').value = 0; stop = AP.tone(notes.map((k, j) => [hz(k), C.amp.map((a, i) => [0.05 + ((MS / 1000) * i) / (n - 1), loud(k) * Math.min(1.2, a[j])])]), MS / 1000 + 0.6); } });
-  AP.$('b-chord').addEventListener('click', () => { if (AP.$('b-chord').textContent !== 'Pause') stop(); });
+  halt = AP.play(AP.$('b-chord'), 's-chord', { ms: MS, from: 0, stop: () => stop(), start: () => { stop(); AP.$('s-chord').value = 0; stop = AP.tone(notes.map((k, j) => [hz(k), C.amp.map((a, i) => [0.05 + ((MS / 1000) * i) / (n - 1), loud(k) * Math.min(1.2, a[j])])]), MS / 1000 + 0.6); } });
   AP.$('b-goal').addEventListener('click', () => { halt(); stop(); stop = AP.tone(notes.map((k) => [hz(k), loud(k)]), 2.4); });
 });

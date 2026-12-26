@@ -34,7 +34,7 @@ def track(steps, out):
 
 # the race: one network, denser where it moves faster
 adam, gd = load("e17_live_adam"), load("e17_live_gd")
-i = np.unique(np.r_[0:60:2, np.geomspace(60, 7141, 150).astype(int), 7141, 9000, 12000]); D["race"] = dict(track(i, adam["out"][i]), err=R(adam["err"][i], 4))
+i = np.unique(np.r_[0:60:2, np.geomspace(60, 7141, 150).astype(int), 3500, 7141, 9000, 12000]); D["race"] = dict(track(i, adam["out"][i]), err=R(adam["err"][i], 4))
 j = np.unique(np.r_[0:60:6, np.geomspace(60, 12000, 40).astype(int)]); D["gd"] = dict(track(j, gd["out"][j]), err=R(gd["err"][j], 4))
 
 # one change at a time: when the big wave and the ripple get within 10%. For good, as in the tables of RESULTS.md; E16 and E22 count the first time
@@ -112,6 +112,8 @@ near = lambda d, want: np.unique([np.abs(d["steps"] - w).argmin() for w in want]
 G = np.r_[0, np.geomspace(6, 8000, 30)]
 for name, d, want in (("raw", raw, np.r_[G, 20000, 40000]), ("swap", swap, G), ("waves", waves, np.r_[0:12:2, np.geomspace(12, 600, 17)])):
     i = near(d, want); err = d["err"][i][:, :2]; D["faces"][name] = dict(sprite(f"faces-{name}", d["out"][i], 224), steps=d["steps"][i].tolist(), err=R(err))
+cat = load("e28_raw_0"); i = near(cat, G); D["cat"] = dict(sprite("cat", [*cat["out"][i], cat["pic"]], 288), steps=cat["steps"][i].tolist())
+D["faces"]["raw"]["first"] = [num(sb.t_first(raw["steps"], raw["err"][:, j], 0.2)) for j in (0, 1)]
 sprite("faces-parts", [raw["pic"], raw["low"], raw["high"], raw["tiny"], swap["pic"], swap["low"], swap["high"]], 384, 80)
 # the hidden words: the same strip of three pictures, the two faces taken away and the contrast raised equally
 rest = raw["pic"].astype(float) - raw["tiny"]; box = slice(286, 360), slice(56, 328); at = lambda d, s: d["out"][np.abs(d["steps"] - s).argmin()].astype(float)

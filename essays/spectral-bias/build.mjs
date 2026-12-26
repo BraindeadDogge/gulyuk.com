@@ -33,7 +33,7 @@ const sections = Object.fromEntries(read('RESULTS.md').split(/^## /m).slice(1).m
 const part = (name) => { const k = Object.keys(sections).find((t) => t.startsWith(name)); if (!k) throw new Error('RESULTS.md has no section ' + name); return toHtml(sections[k]); };
 const figures = fs.readdirSync(path.join(lab, 'figures'));
 const list = Object.entries(sections).map(([title, text]) => { const m = title.match(/^E(\d+)\. (.*?) \(`([\w.]+)`(?:, (.*))?\)$/); return m && { n: +m[1], name: m[2], file: m[3], size: m[4], text }; }).filter(Boolean);
-if (list.length !== 27) throw new Error(`RESULTS.md: ${list.length} experiments read, not 27`);
+if (list.length !== 28) throw new Error(`RESULTS.md: ${list.length} experiments read, not 28`);
 const experiments = list.map((e) => {
   const plots = figures.filter((f) => new RegExp(`^e${e.n}[a-z]?_`).test(f)), src = read(e.file);
   return `<details class="experiment" id="e${e.n}"><summary><span class="n">E${e.n}</span> <span>${e.name}</span>${e.size ? ` <span class="size">${e.size}</span>` : ''}</summary>

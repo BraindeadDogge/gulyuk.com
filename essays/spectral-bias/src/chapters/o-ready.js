@@ -1,4 +1,4 @@
-// Chapter 14: other inputs and other neurons, trained on half of the points.
+// Other inputs and other neurons, trained on half of the points.
 AP.chapters.push(function () {
   const Q = AP.D.ready, cv = AP.$('c-ready'), y = Array.from(AP.xs, AP.target), seen = new Set(AP.D.half); let kind = 'waves';
   const list = () => Q.filter((q) => q.kind === kind), cur = () => { const l = list(); return l[Math.min(+AP.$('s-ready').value, l.length - 1)]; };
@@ -10,7 +10,7 @@ AP.chapters.push(function () {
   AP.slider('s-ready', () => cur().name, fig.invalidate);
   AP.choice(AP.$('o-ready'), kind, (v) => { kind = v; AP.$('s-ready').max = list().length - 1; AP.syncSlider('s-ready'); });
 });
-// Chapter 15: the painter with ready-made waves, and the third layer of the picture.
+// The painter with ready-made waves, and the third layer of the picture.
 AP.chapters.push(function () {
   const F = AP.D.faces, cv = AP.$('c-two'), step = () => Math.round(Math.pow(600, +AP.$('s-two').value / 100)) - 1, near = (m, s) => m.steps.reduce((b, v, j) => (Math.abs(v - s) < Math.abs(m.steps[b] - s) ? j : b), 0);
   const fig = AP.figure(cv, () => {

@@ -39,7 +39,7 @@ test('the exam reads the height of a wave', () => {
 test('the lab splits any curve into a slow and a fast part, and the network finds the slow part first', () => {
   const y = Float32Array.from(T.X, (x) => 0.5 + Math.sin(2 * x) + 0.4 * Math.sin(10 * x));
   assert.ok(Math.abs(T.band(y, 0, 3) - Math.hypot(1, 1)) < 1e-4 && Math.abs(T.band(y, 8, 63) - 0.4) < 1e-4 && T.band(y, 4, 7) < 1e-4);
-  // A drawn-looking line, a hill with square teeth, and the city of chapter 2. After 300 steps the slow part is far ahead.
+  // A drawn-looking line, a hill with square teeth, and the city of chapter 4. After 300 steps the slow part is far ahead.
   const hill = Float32Array.from(T.X, (x, i) => 1.2 * Math.exp(-x * x) + (i % 10 < 5 ? 0.3 : 0)), C = D.city, city = Float32Array.from({ length: T.N }, (_, i) => 2.4 * (C.y[4 * i] - C.mean));
   for (const [name, goal] of [['hill', hill], ['city', city]]) for (const seed of [1, 2, 3]) {
     const net = T.create([1, 64, 64, 64, 1], 'relu', seed), rows = Float32Array.from(T.X);
@@ -47,4 +47,9 @@ test('the lab splits any curve into a slow and a fast part, and the network find
     const d = T.forward(net, rows, T.N).at(-1).map((v, i) => v - goal[i]), slow = T.band(d, 0, 3) / T.band(goal, 0, 3), fast = T.band(d, 8, 63) / T.band(goal, 8, 63);
     assert.ok(slow < 0.4 && fast > 0.75, `${name} ${seed}: slow part off by ${slow}, fast part by ${fast}`);
   }
+});
+
+test('a swing pushed by the curve ends up going as far as its wave is high', () => {
+  const y = Float32Array.from(AP.xs, (x) => Math.sin(x) + 0.3 * Math.sin(20 * x + 1));
+  for (const [k, v] of [[1, 1], [7, 0], [20, 0.3]]) { const s = T.swing(y, k); assert.ok(Math.abs(s.reach(256) - v) < 1e-4 && Math.abs(s.reach(256) - T.size(y, k)) < 1e-6 && Math.abs(s.lean(256)) <= s.reach(256) + 1e-9, `swing ${k}`); }
 });

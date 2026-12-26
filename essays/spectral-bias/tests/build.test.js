@@ -17,8 +17,8 @@ test('every canvas has a name', () => { for (const [tag] of html.matchAll(/<canv
 
 test('the script keeps to its own namespace and carries its data', () => { assert.doesNotMatch(js, /globalThis\.AP\b/); assert.match(js, /globalThis\.SB/); assert.match(js, /"race":/); });
 
-test('all 27 experiments are on the page with their code and plots', () => {
-  for (let n = 1; n <= 27; n++) assert.ok(ids.includes('e' + n), 'e' + n);
+test('all 28 experiments are on the page with their code and plots', () => {
+  for (let n = 1; n <= 28; n++) assert.ok(ids.includes('e' + n), 'e' + n);
   for (const [, f] of html.matchAll(/data-file="([^"]+)"/g)) assert.deepEqual(fs.readFileSync(path.join(pub, 'code', f)), fs.readFileSync(path.join(lab, f)), f);
   for (const [, f] of html.matchAll(/src="\/spectral-bias\/([^"]+)"/g)) assert.ok(fs.existsSync(path.join(pub, f)), f);
   for (const f of fs.readdirSync(path.join(lab, 'figures'))) assert.ok(html.includes('figures/' + f), f + ' is not shown');
@@ -29,5 +29,5 @@ test('Markdown: nested lists, tables, code and links to experiments', () => {
   assert.equal(toHtml('- a **b** `x|y`\n  - c\n- d'), '<ul><li>a <strong>b</strong> <code>x|y</code><ul><li>c</li></ul></li><li>d</li></ul>');
   assert.match(toHtml('| a | b |\n|---|---|\n| 1 | 2 < 3 |'), /<th scope="row">1<\/th><td>2 &lt; 3<\/td>/);
   assert.equal(toHtml('See E15.'), '<p>See <a href="#e15">E15</a>.</p>');
-  assert.doesNotMatch(html.slice(html.indexOf('id="e1"'), html.indexOf('id="ch18"')).replace(/<(pre|code)[\s\S]*?<\/\1>/g, ''), /\*\*|^\s*\|/m, 'unconverted Markdown is left on the page');
+  assert.doesNotMatch(html.slice(html.indexOf('id="e1"'), html.indexOf('id="ch20"')).replace(/<(pre|code)[\s\S]*?<\/\1>/g, ''), /\*\*|^\s*\|/m, 'unconverted Markdown is left on the page');
 });
